@@ -87,7 +87,6 @@ c$$$      real*8 C_1g(10),C_2g(49),C_3g(9)
       common/qedORDER/ord
       common/charinput/model,eventlimiter,store,storefile,outfile
       common/eventlsv/eventlimitersv
-      common/realinput/anpoints,sdifmax
       common/nmaxphalpha/nphmaxalpha
 
       integer counter
@@ -177,3 +176,31 @@ c$$$      real*8 C_1g(10),C_2g(49),C_3g(9)
       double precision fhmax
 
       integer errflag
+
+!     Common needed, please never change, add if necessary
+      common/eventsaccepted_numb/npoints,k,naccepted,ngrad
+     >     ,naccepted3
+      common/xsecs/xsec,sump,sum2p,fractions,
+     >     xsecp,varp,var,nover,nneg,hitpmiss,hit,noverdelta
+      common/wrapping/sumover,sum2over,sumneg,ieb,ie,
+     >     hitneg,sum2neg,sezneg,istopsearch
+      common/wrapping1/pcm
+      common/massesprocess/am1,am2
+      common/spinsxsec/sum2born,sumborn,sum,sumb,sumf,sum2,
+     >     xsecborn,varborn,in_conf_spin
+      common/deltamaxrad/deltamax,deltamin
+      common/maximumnumber/nphmax
+      common/condexppsrad/condps,condpsa,condfs,condexp,condnlo
+      common/realinput/anpoints,sdifmax,wnpoints,fmax
+      common/sumvvv/sumv,sum2v,xsecv,varv,
+     >     diffv
+      common/timecounter/starttime,endtime,truestarttime,tmptime
+      common/timecounter1/itime,itime2,kwritenow,kwritelast,idk,dit
+      common/sumvvt/sumvt,sum2vt,xsecvt,
+     >     varvt,diffvt
+      common/unwmodel/modelunw
+!     
+
+
+
+      

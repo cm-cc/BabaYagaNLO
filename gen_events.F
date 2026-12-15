@@ -5,9 +5,9 @@
 #endif
       implicit double precision (a-h,o-z)
 #include "commonmain.F"
-
       counterbefore=counterg4
-
+      sdifoutput = 0.d0
+      
 ccc   call rluxut(isvec)
 
 ****  THE FOLLOWING LINES BETWEEN "*[[ start" AND "* end ]]" MUST
@@ -402,6 +402,7 @@ c     -----------------------------    c
             call getrnd(csi,1)
             if (fmax*csi(1).lt.sdif) then
                hit = hit + 1.d0
+               sdifoutput = 1.d0
                if (store.eq.'yes'.and.eventlimiter.eq.'unw')
      .              call eventstorage_unweightedneg(k,+1.d0,p1cut,
      >              p2cut,qphcut)
@@ -411,6 +412,7 @@ c     -----------------------------    c
                call getrnd(csi,1)
                if (fmax*csi(1).lt.-1.d0*sdif) then
                   hitneg = hitneg + 1.d0
+                  sdifoutput = -1.d0
                   if (store.eq.'yes'.and.eventlimiter.eq.'unw') then
                      call eventstorage_unweightedneg(k,-1.d0,p1cut,
      >                    p2cut,qphcut)
@@ -508,7 +510,8 @@ c     -----------------------------    c
                      weightunw = sign(1.d0, sdif) * abs(sdif)
      >                    / thresh_eff
                endif
-                  hit = hit + 1.d0*weightunw                                                                             
+               hit = hit + 1.d0*weightunw
+               sdifoutput = weightunw
                  
 c$$$                  if (icalc.eq.1.and.ie.eq.0) then
 c$$$                     call distributions(weightunw*fmax,k-nsearch,p1cut
@@ -637,6 +640,8 @@ c               goto 12345
             endif
          endif
 
+
+         if (eventlimiter.eq.'w') sdifoutput = sdif
 *[[[  START VP PARAMETRIC UNCERTAINTY
          if (iteubn.eq.0) then
             if (invp.gt.0) then

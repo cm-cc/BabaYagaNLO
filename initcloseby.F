@@ -114,6 +114,7 @@ c$$$      C_3g =1.d0/9.d0
       prodmax      = 0.d0
       elmmax       = 0.d0
       nover        = 0
+      noverdelta   = 0 
       hitpmiss     = 0.d0
       hit          = 0.d0
       istopsearch  = 0
@@ -168,10 +169,15 @@ c      close(16)
 	mmax=0.d0
         eventlimitersv=eventlimiter
 
-        condexp=eventlimiter.eq.'unw'.and.model.eq.'matched'
-     >       .and.ord.eq.'exprad'
+        condexp=(eventlimiter.eq.'unw'.and.model.eq.'matched')
+     >       .and.(ord.eq.'exprad'.or.ord.eq.'exp')
         condnlo=eventlimiter.eq.'unw'.and.model.eq.'matched'
      >       .and.ord.eq.'a_rad'
+        if(condexp) then
+           if(ord.eq.'exprad') modelunw='psrad'
+           if(ord.eq.'exp')    modelunw='ps'
+        endif
+        
         end
 
 

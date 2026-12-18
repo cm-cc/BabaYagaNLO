@@ -316,6 +316,8 @@ c$$$      C_3g =1.d0/9.d0
 
       k = 0
       wnpoints = npoints
+      if (eventlimiter.eq.'unw') wnpoints = 1.d13
+
       do j = 0,3
          do ki = 1,mph
             qph(ki,j) = 0.d0
@@ -1357,9 +1359,9 @@ c     >           'max invariant XX mass =',amassainvmax,' GeV'
 
          endif
 **[[END WRITING OUTPUT]]
-         if (eventlimiter.eq.'unw') wnpoints = npoints
+         if (eventlimiter.eq.'unw') wnpoints = 1.d13
          if (eventlimiter.eq.'unw'.and.hit.ge.npoints) goto 100
-
+         
          k=kbck
       enddo
  100  continue

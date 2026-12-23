@@ -1,4 +1,4 @@
-       Z1_=1/(kp1*kp2*me2*mp2 + p3p4*kp1*kp2*me2 + p1p2*kp1*kp2*mp2 + 
+       Z1_=1/(kp1*kp2*me2*mp2 + p3p4*kp1*kp2*me2 + p1p2*kp1*kp2*mp2 +
      & p1p2*p3p4*kp1*kp2)
       Z2_=1/(kp1*kp2*kp4*me2*mp2 + p3p4*kp1*kp2*kp4*me2 + p1p2*kp1*kp2*
      & kp4*mp2 + p1p2*p3p4*kp1*kp2*kp4)
@@ -336,7 +336,7 @@
       Z8_=Z8_ + 1.D0/2.D0*Z25_
       Z8_=Z1_*Z8_
       Z4_=1.D0/2.D0*Z4_ + Z8_
-      elmat= - C1aex12e0ee*Z6_ - C12aex12e0ee*Z6_ - C11aex12e0ee*Z6_ + 
+      elmat= - C1aex12e0ee*Z6_ - C12aex12e0ee*Z6_ - C11aex12e0ee*Z6_ +
      & C0aex12e0ee*Z33_ + C00aex12e0ee*Z30_ + B0ax12ee*Z5_ + B0ae0e*Z7_
      &  + Z4_
 

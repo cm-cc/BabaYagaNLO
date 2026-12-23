@@ -51,7 +51,7 @@ c$$$      real*8 C_1g(10),C_2g(49),C_3g(9)
       common/lt/ltint,quadevents,ilt
       integer ltint,quadevents,ilt
 
-      
+
       common/gvmdchecks/iscoll,fscoll
       integer iscoll,fscoll
 
@@ -102,12 +102,12 @@ c$$$      real*8 C_1g(10),C_2g(49),C_3g(9)
       common/radoption/ifisrfsr
       integer ifisrfsr,ifisrfsrbck
 
-      
+
       integer iffpi
       character*10 what_ffpi
       common/ffpioption/iffpi,what_ffpi
 
-      
+
       logical condps,condpsa,condfs,condexp,condnlo,condmod
       common/idebugging/idebug
       common/regolatori/regulator1,regulator2
@@ -177,6 +177,7 @@ c$$$      real*8 C_1g(10),C_2g(49),C_3g(9)
 
       integer errflag
 
+
 !     Common needed, please never change, add if necessary
       common/eventsaccepted_numb/npoints,k,naccepted,ngrad
      >     ,naccepted3
@@ -199,8 +200,5 @@ c$$$      real*8 C_1g(10),C_2g(49),C_3g(9)
       common/sumvvt/sumvt,sum2vt,xsecvt,
      >     varvt,diffvt
       common/unwmodel/modelunw
-!     
+!
 
-
-
-      

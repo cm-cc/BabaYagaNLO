@@ -1,4 +1,4 @@
-*      
+*
 *      cisrp= (+im)*1.d0/((pp-k)^2-me2)/(qp+qm)^2      !c1 phase: +i
 *      cisrm= (+im)*1.d0/((pm-k)^2-me2)/(qp+qm)^2      !c2 phase: +i
 *
@@ -9,38 +9,7 @@ c$$$      cisrp2= abs((+im)*1.d0/ppmk2mme2/qppqm2)              !c1 phase: +i
 c$$$      cisrm2= abs((+im)*1.d0/pmmk2mme2/qppqm2)              !c2 phase: +i
       cisrp2= cisrp*cisrp
       cisrm2= cisrm*cisrm
-      
-c$$$      interf =
-c$$$     &  + cisrp2*vp342 * ( 32*me4*mpi2 - 32*pm_pp*qm_qp*me2 + 32*pm_pp*
-c$$$     &    me2*mpi2 - 32*pm_qm*pp_qm*me2 + 32*pm_qm*pp_qp*me2 + 32*pm_qm
-c$$$     &    *pp_k*qm_k - 32*pm_qm*pp_k*qp_k + 32*pm_qm*qm_k*me2 - 32*
-c$$$     &    pm_qm*qp_k*me2 + 32*pm_qp*pp_qm*me2 - 32*pm_qp*pp_qp*me2 - 32
-c$$$     &    *pm_qp*pp_k*qm_k + 32*pm_qp*pp_k*qp_k - 32*pm_qp*qm_k*me2 + 
-c$$$     &    32*pm_qp*qp_k*me2 + 32*pm_k*pp_k*qm_qp - 32*pm_k*pp_k*mpi2 + 
-c$$$     &    32*pm_k*qm_qp*me2 - 32*pm_k*me2*mpi2 + 32*pp_k*qm_qp*me2 - 32
-c$$$     &    *pp_k*me2*mpi2 - 32*qm_qp*me4 )
-c$$$      interf = interf + cisrm2*vp342 * ( 32*me4*mpi2 - 32*pm_pp*qm_qp*
-c$$$     &    me2 + 32*pm_pp*me2*mpi2 - 32*pm_qm*pp_qm*me2 + 32*pm_qm*pp_qp
-c$$$     &    *me2 + 32*pm_qp*pp_qm*me2 - 32*pm_qp*pp_qp*me2 + 32*pm_k*
-c$$$     &    pp_qm*qm_k - 32*pm_k*pp_qm*qp_k - 32*pm_k*pp_qp*qm_k + 32*
-c$$$     &    pm_k*pp_qp*qp_k + 32*pm_k*pp_k*qm_qp - 32*pm_k*pp_k*mpi2 + 32
-c$$$     &    *pm_k*qm_qp*me2 - 32*pm_k*me2*mpi2 + 32*pp_qm*qm_k*me2 - 32*
-c$$$     &    pp_qm*qp_k*me2 - 32*pp_qp*qm_k*me2 + 32*pp_qp*qp_k*me2 + 32*
-c$$$     &    pp_k*qm_qp*me2 - 32*pp_k*me2*mpi2 - 32*qm_qp*me4 )
-c$$$      interf = interf + cisrm*cisrp*vp342 * ( 64*pm_pp*pm_qm*pp_qm - 64
-c$$$     &    *pm_pp*pm_qm*pp_qp - 32*pm_pp*pm_qm*qm_k + 32*pm_pp*pm_qm*
-c$$$     &    qp_k - 64*pm_pp*pm_qp*pp_qm + 64*pm_pp*pm_qp*pp_qp + 32*pm_pp
-c$$$     &    *pm_qp*qm_k - 32*pm_pp*pm_qp*qp_k - 64*pm_pp*pm_k*qm_qp + 64*
-c$$$     &    pm_pp*pm_k*mpi2 - 32*pm_pp*pp_qm*qm_k + 32*pm_pp*pp_qm*qp_k
-c$$$     &     + 32*pm_pp*pp_qp*qm_k - 32*pm_pp*pp_qp*qp_k - 64*pm_pp*pp_k*
-c$$$     &    qm_qp + 64*pm_pp*pp_k*mpi2 + 64*pm_pp*qm_qp*me2 - 64*pm_pp*
-c$$$     &    me2*mpi2 + 64*pm_pp2*qm_qp - 64*pm_pp2*mpi2 - 64*pm_qm*
-c$$$     &    pm_qp*pp_k - 32*pm_qm*pm_k*pp_qm + 32*pm_qm*pm_k*pp_qp - 32*
-c$$$     &    pm_qm*pp_qm*pp_k + 32*pm_qm*pp_qp*pp_k + 32*pm_qm2*pp_k + 
-c$$$     &    32*pm_qp*pm_k*pp_qm - 32*pm_qp*pm_k*pp_qp + 32*pm_qp*pp_qm*
-c$$$     &    pp_k - 32*pm_qp*pp_qp*pp_k + 32*pm_qp2*pp_k - 64*pm_k*pp_qm
-c$$$     &    *pp_qp + 32*pm_k*pp_qm2 + 32*pm_k*pp_qp2 + 64*qm_k*qp_k*
-c$$$     &    me2 - 32*qm_k2*me2 - 32*qp_k2*me2 )
+
 
       Z1_=pm_pp
       Z2_=qm_qp

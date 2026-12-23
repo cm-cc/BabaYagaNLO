@@ -5,9 +5,10 @@
 #endif
       implicit double precision (a-h,o-z)
 #include "commonmain.F"
+
       counterbefore=counterg4
       sdifoutput = 0.d0
-      
+
 ccc   call rluxut(isvec)
 
 ****  THE FOLLOWING LINES BETWEEN "*[[ start" AND "* end ]]" MUST
@@ -113,14 +114,13 @@ ccc   call rluxut(isvec)
 *
 ** end of initial state radiation
 *******************************************
-         fsbck=fs
-         if(fs.eq.'er') then
 
-            fs='ee'
-         endif
-         if (fs.ne.'gg') then
+         if (fs.ne.'gg'.and.fs.ne.'er') then
             call phasespaceCRF(pbeam1p,pbeam2p,p1,p2,qph,ng,am1,am2
      .           ,esoft,cth,w,phsp,ie)
+         elseif(fs.eq.'er') then
+            call phasespace_t_channel(pbeam1p,pbeam2p,p1,p2,qph,ng,am1,
+     >           am2,esoft,cth,w,phsp,ie)
          else
 
             call phasespaceStrong2020(pbeam1p,pbeam2p,p1,p2,qph,ng,
@@ -128,8 +128,6 @@ ccc   call rluxut(isvec)
 
 
          endif
-
-         fs=fsbck
 
          ie = ie + ieb          ! ieb if beam energy spread fails
          if (ieb.gt.0) phsp = 0.d0
@@ -231,6 +229,8 @@ ccc   call rluxut(isvec)
          irepeat = 0
          bck  = emtx
 
+         in_conf_spin = 4
+
          emtx = emtx/in_conf_spin ! divided by initial spin conf.
          emtx = emtx*convfac/flux ! divided by the flux
 
@@ -269,7 +269,7 @@ ccc   call rluxut(isvec)
                  ltint=1
                fscoll =1
                iscoll =1
-!     If dispersive pions we want to evaluate the same s',s'', so we reset isvec to the one before svfactor 
+!     If dispersive pions we want to evaluate the same s',s'', so we reset isvec to the one before svfactor
                call rndreset(isvec)
                call svfactor(model,ng,ecms,p1,p2,eps,
      >              sv,deltasv,q,qph)
@@ -319,11 +319,11 @@ ccc   call rluxut(isvec)
 
 c     -----------------------------    c
 c     Radiative phi decays for pr      c
-c     -----------------------------    c     
+c     -----------------------------    c
 c     This correction is  only for     c
 c             radiative pions          c
 c     -----------------------------    c
-         
+
 !     Occhio al reweighting, deltasv ora è relativo al solo pezzo puro sQED e approssimazioni varie nel loop
          indexcorr = 100*indexbr+10*indexphires+indexdres
          sdifnophi = sdif
@@ -438,9 +438,9 @@ c     -----------------------------    c
 !!!   HERE I INCREASE FMAX TO 1.2D0*FMAX DUE TO DE FACT THAT THE PRELIMINARY RUN IS DONE IN PSRAD
 !!!   and deltasv è al max dell'ordine di 0.2
 
-         
+
 *****************I PUT WEIGHTS TO ZERO IN THE PRE RUN
-         
+
          if (k.le.nsearch.and.condexp) then
             sdif=0.d0
          endif
@@ -463,28 +463,28 @@ c     -----------------------------    c
 
                if(ord.eq.'exprad'.or.ord.eq.'exp') then
 
-                  call getrndstatus(isvec) 
+                  call getrndstatus(isvec)
                   call svfactor(model,ng,ecms,p1,p2,
      >                 eps,sv,deltasv,q,qph)
 
-                 
+
 !     To avoid instabilities
                  if(abs(deltasv).ge.2.d0) then
                      ltint=1
                     fscoll =1
                     iscoll =1
-!     If dispersive pions we want to evaluate the same s',s'', so we reset isvec to the one before svfactor 
+!     If dispersive pions we want to evaluate the same s',s'', so we reset isvec to the one before svfactor
                     call rndreset(isvec)
                     call svfactor(model,ng,ecms,p1,p2,eps,
      >                   sv,deltasv,q,qph)
                      ltint=0
                  endif
-                 
+
 !!!   If phi decays active (checked that even with this correction abs(deltasv).le.0.5d0 at KLOE)
                  if(indexcorr.ne.0) then
                     deltasv = sdifnophi*deltasv/sdif
                  endif
-                 
+
                   sdif=sdif*(1d0+deltasv)
                endif
                if (sdif.gt.sdifmax) then
@@ -496,11 +496,11 @@ c     -----------------------------    c
                if((1d0+deltasv).le.deltamin) deltamin=1d0+deltasv
 *--------------UNWEIGHTING
 
-               if(fmax*csi(1).lt.abs(sdif)) then                                                               
+               if(fmax*csi(1).lt.abs(sdif)) then
 
 !     Peso (+1 o -1)
-                  weightunw = sign(1.d0, sdif)                                                                 
-                                                                                                               
+                  weightunw = sign(1.d0, sdif)
+
 !     Peso corretto legato ai vari bias possibili introdotti
                   thresh_filt = sdifapprox * wfilt
                   thresh_eff  = min(thresh_filt, fmax)
@@ -512,17 +512,13 @@ c     -----------------------------    c
                endif
                hit = hit + 1.d0*weightunw
                sdifoutput = weightunw
-                 
-c$$$                  if (icalc.eq.1.and.ie.eq.0) then
-c$$$                     call distributions(weightunw*fmax,k-nsearch,p1cut
-c$$$     >                    ,p2cut,qphcut)
-c$$$                  endif
+
 
                   if (store.eq.'yes'.and.eventlimiter.eq.'unw') then
                      call eventstorage_unweightedneg(k,weightunw,
      >                    p1cut,p2cut,qphcut)
                   endif
-                  
+
 !     1. COUNTER NEGATIVE
                if (sdif.lt.-1.d-20) then
                   nneg  = nneg  + 1
@@ -539,7 +535,7 @@ c$$$                  endif
                   endif
 
                endif
-                              
+
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
                corrfact=1.d0/(sdifapprox*wfilt/fmax)
                if(corrfact.ge.1.d0) then
@@ -639,8 +635,6 @@ c               goto 12345
 12345          continue
             endif
          endif
-
-
          if (eventlimiter.eq.'w') sdifoutput = sdif
 *[[[  START VP PARAMETRIC UNCERTAINTY
          if (iteubn.eq.0) then
@@ -828,7 +822,7 @@ c     >           'max invariant XX mass =',amassainvmax,' GeV'
             write(10,'(1x,A,f16.8,A,f16.8,A)')
      :           'total:   ',xsec,' +-',var,' nb'
             write(10,*)' '
-            
+
             write(10,'(1x,A,i12,A,f20.0)')
      :           'n. ',k,' of ',wnpoints
             eff = (1.d0*naccepted)/k

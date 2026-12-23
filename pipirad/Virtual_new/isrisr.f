@@ -2697,42 +2697,42 @@
       Z19_=Z8_*Z19_
       Z18_=Z18_ + Z19_
       Z18_=Z40_ + 1.D0/2.D0*Z18_ + Z104_
-      elmat=D3aeex340x12x25e0ee*Z31_ + D3aeex340x12x15e0ee*Z43_ + 
-     & D2aeex340x12x25e0ee*Z81_ + D2aeex340x12x15e0ee*Z84_ + 
-     & D23aeex340x12x25e0ee*Z139_ + D23aeex340x12x15e0ee*Z99_ + 
-     & D233aeex340x12x25e0ee*Z17_ - D233aeex340x12x15e0ee*Z17_ - 
-     & D22aeex340x12x25e0ee*Z103_ - D22aeex340x12x15e0ee*Z103_ + 
-     & D223aeex340x12x25e0ee*Z138_ - D223aeex340x12x15e0ee*Z138_ + 
-     & D1aeex340x12x25e0ee*Z119_ + D1aeex340x12x15e0ee*Z113_ + 
-     & D13aeex340x12x25e0ee*Z120_ + D13aeex340x12x15e0ee*Z140_ + 
-     & D133aeex340x12x25e0ee*Z161_ + D133aeex340x12x15e0ee*Z175_ + 
-     & D12aeex340x12x25e0ee*Z182_ + D12aeex340x12x15e0ee*Z16_ + 
-     & D123aeex340x12x25e0ee*Z33_ + D123aeex340x12x15e0ee*Z96_ - 
-     & D122aeex340x12x25e0ee*Z152_ - D122aeex340x12x15e0ee*Z152_ + 
-     & D11aeex340x12x25e0ee*Z87_ + D11aeex340x12x15e0ee*Z137_ + 
-     & D113aeex340x12x25e0ee*Z130_ + D113aeex340x12x15e0ee*Z109_ + 
-     & D112aeex340x12x25e0ee*Z67_ + D112aeex340x12x15e0ee*Z12_ + 
-     & D111aeex340x12x25e0ee*Z82_ + D111aeex340x12x15e0ee*Z112_ + 
-     & D0aeex340x12x25e0ee*Z24_ + D0aeex340x12x15e0ee*Z124_ + 
-     & D00aeex340x12x25e0ee*Z54_ + D00aeex340x12x15e0ee*Z29_ - 
-     & D003aeex340x12x25e0ee*Z50_ + D003aeex340x12x15e0ee*Z50_ - 
-     & D002aeex340x12x25e0ee*Z92_ + D002aeex340x12x15e0ee*Z92_ + 
-     & D001aeex340x12x25e0ee*Z111_ + D001aeex340x12x15e0ee*Z70_ + 
-     & C2aex25x34e0e*Z44_ + C2aex250e0e*Z181_ + C2aex15x34e0e*Z38_ - 
-     & C2aex150e0e*Z179_ - C22aex25x34e0e*Z98_ + C22aex15x34e0e*Z98_ + 
-     & C1ax25x34e0ee*Z32_ + C1ax15x34e0ee*Z39_ + C1aex25x34e0e*Z42_ + 
-     & C1aex250e0e*Z91_ + C1aex15x34e0e*Z36_ + C1aex150e0e*Z28_ + 
-     & C1aex12e0ee*Z53_ + C12aex25x34e0e*Z63_ + C12aex15x34e0e*Z26_ + 
-     & C11aex25x34e0e*Z74_ + C11aex250e0e*Z61_ + C11aex15x34e0e*Z34_ + 
-     & C11aex150e0e*Z71_ + C0ax25x34e0ee*Z15_ - C0ax250e0ee*Z181_ + 
-     & C0ax15x34e0ee*Z23_ + C0ax150e0ee*Z179_ + C0aex25x34e0e*Z62_ + 
-     & C0aex250e0e*Z65_ + C0aex15x34e0e*Z37_ + C0aex150e0e*Z58_ + 
-     & C0aex12e0ee*Z53_ + C0a0x12x34eee*Z11_ + C00aex25x34e0e*Z52_ + 
-     & C00aex250e0e*Z73_ + C00aex15x34e0e*Z22_ + C00aex150e0e*Z60_ + 
+      elmat=D3aeex340x12x25e0ee*Z31_ + D3aeex340x12x15e0ee*Z43_ +
+     & D2aeex340x12x25e0ee*Z81_ + D2aeex340x12x15e0ee*Z84_ +
+     & D23aeex340x12x25e0ee*Z139_ + D23aeex340x12x15e0ee*Z99_ +
+     & D233aeex340x12x25e0ee*Z17_ - D233aeex340x12x15e0ee*Z17_ -
+     & D22aeex340x12x25e0ee*Z103_ - D22aeex340x12x15e0ee*Z103_ +
+     & D223aeex340x12x25e0ee*Z138_ - D223aeex340x12x15e0ee*Z138_ +
+     & D1aeex340x12x25e0ee*Z119_ + D1aeex340x12x15e0ee*Z113_ +
+     & D13aeex340x12x25e0ee*Z120_ + D13aeex340x12x15e0ee*Z140_ +
+     & D133aeex340x12x25e0ee*Z161_ + D133aeex340x12x15e0ee*Z175_ +
+     & D12aeex340x12x25e0ee*Z182_ + D12aeex340x12x15e0ee*Z16_ +
+     & D123aeex340x12x25e0ee*Z33_ + D123aeex340x12x15e0ee*Z96_ -
+     & D122aeex340x12x25e0ee*Z152_ - D122aeex340x12x15e0ee*Z152_ +
+     & D11aeex340x12x25e0ee*Z87_ + D11aeex340x12x15e0ee*Z137_ +
+     & D113aeex340x12x25e0ee*Z130_ + D113aeex340x12x15e0ee*Z109_ +
+     & D112aeex340x12x25e0ee*Z67_ + D112aeex340x12x15e0ee*Z12_ +
+     & D111aeex340x12x25e0ee*Z82_ + D111aeex340x12x15e0ee*Z112_ +
+     & D0aeex340x12x25e0ee*Z24_ + D0aeex340x12x15e0ee*Z124_ +
+     & D00aeex340x12x25e0ee*Z54_ + D00aeex340x12x15e0ee*Z29_ -
+     & D003aeex340x12x25e0ee*Z50_ + D003aeex340x12x15e0ee*Z50_ -
+     & D002aeex340x12x25e0ee*Z92_ + D002aeex340x12x15e0ee*Z92_ +
+     & D001aeex340x12x25e0ee*Z111_ + D001aeex340x12x15e0ee*Z70_ +
+     & C2aex25x34e0e*Z44_ + C2aex250e0e*Z181_ + C2aex15x34e0e*Z38_ -
+     & C2aex150e0e*Z179_ - C22aex25x34e0e*Z98_ + C22aex15x34e0e*Z98_ +
+     & C1ax25x34e0ee*Z32_ + C1ax15x34e0ee*Z39_ + C1aex25x34e0e*Z42_ +
+     & C1aex250e0e*Z91_ + C1aex15x34e0e*Z36_ + C1aex150e0e*Z28_ +
+     & C1aex12e0ee*Z53_ + C12aex25x34e0e*Z63_ + C12aex15x34e0e*Z26_ +
+     & C11aex25x34e0e*Z74_ + C11aex250e0e*Z61_ + C11aex15x34e0e*Z34_ +
+     & C11aex150e0e*Z71_ + C0ax25x34e0ee*Z15_ - C0ax250e0ee*Z181_ +
+     & C0ax15x34e0ee*Z23_ + C0ax150e0ee*Z179_ + C0aex25x34e0e*Z62_ +
+     & C0aex250e0e*Z65_ + C0aex15x34e0e*Z37_ + C0aex150e0e*Z58_ +
+     & C0aex12e0ee*Z53_ + C0a0x12x34eee*Z11_ + C00aex25x34e0e*Z52_ +
+     & C00aex250e0e*Z73_ + C00aex15x34e0e*Z22_ + C00aex150e0e*Z60_ +
      & B0ax250e*Z14_ + B0ax150e*Z20_ - B0ae0e*Z10_ + B0a0ee*Z10_ + A0ae
      & *Z13_ + Z18_
-     
-     
+
+
 *** STATS: original	510P 45952M 8643A : 55615
 *** STATS: optimized 2P 1493M 1774A : 3271
 

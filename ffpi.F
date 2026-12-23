@@ -156,7 +156,7 @@
          m_n(4) = 2.320153904230950d0
          m_n(5) = 2.565026652070740d0
 
-         
+
          !! Widths of vector mesons(GeV)
          g_n(0) = 0.1470530254686560d0
          g_n(1) = 0.4290884148991568d0
@@ -415,9 +415,9 @@
       double precision ampi
       common/hparam/ampi
 
-      
+
       common/resonancesgvmd/nres
-      
+
       integer i,nres
       double precision m_n(1:9),g_n(1:9)
       double precision mod_n(1:9),arg_n(1:9)
@@ -499,9 +499,9 @@
       double precision ampi
       common/hparam/ampi
 
-      
+
       common/resonancesgvmd/nres
-      
+
       integer i,nres
       double precision m_n(1:9),g_n(1:9)
       double precision mod_n(1:9),arg_n(1:9)
@@ -594,7 +594,7 @@
 
       common/resonancesgvmd/nres
 
-      
+
       integer i,nres
       double precision m_n(1:9),g_n(1:9)
       double precision mod_n(1:9),arg_n(1:9)
@@ -614,13 +614,13 @@
       !! Maximum safe q^2 (GeV^2)
       s_max = 9.d0
 !      call ffpi_warning(q2,s_max)
-       
+
       !! Charged pion mass (GeV)
       m_pi = ampi
 
       !! Number of resonances
       nres = 6
-      
+
       !! Masses of vector mesons (GeV)
       m_n(1) = 7.55179041d-1 ! rho
       m_n(2) = 7.81812114d-1 ! omega
@@ -644,14 +644,14 @@
       mod_n(4) =  2.39521811d-1
       mod_n(5) =  8.76050044d-2
       mod_n(6) =  6.35239511d-3
-      
+
       arg_n(2) = 4.81760780d0
       arg_n(3) = 5.58334149d0
       arg_n(4) = 3.09486368d0
       arg_n(5) = 5.44703822d-1
       arg_n(6) = -2.9881100d-1
 
-      
+
       a_n(1) = (1.d0,0.d0)
       a_sum = a_n(1)
       do i=2,nres
@@ -1123,39 +1123,6 @@
       !! Input: squared momentum (q2)
       !! Output: squared form factor (ff2)
       !! Energy range: 4*m_pi^2 < s < 4 GeV^2
-      subroutine ffpi_bern(q2,ff,ff2)
-
-      implicit none
-
-      double precision q2,ff2
-      double complex ff
-
-      double complex ffpi_table,ffpi_interpolate
-      character*50 input_file
-
-      integer nitems,interpol
-
-      !! Input file location
-      input_file = 'ffpi_bern_input.txt'
-
-      !! Number of items in the input table (< 2000)
-      nitems = 1000
-
-      !! Flag to activate the linear interpolation of the input table
-      interpol = 1
-
-      !! Pion form factor
-      if (interpol.eq.1) then
-         ff = ffpi_interpolate(sqrt(q2),input_file,nitems)
-      else
-         ff = ffpi_table(sqrt(q2),input_file,nitems)
-      endif
-
-      !! Squared pion form factor
-      ff2 = real(ff)**2 + aimag(ff)**2
-
-      return
-      end
 
       !!==============================================================!!
 
@@ -1312,58 +1279,6 @@
       !! The value is selected according to the closest momentum
       !! Input: squared momentum (q2), input file name (file_name),
       !!        number of elements in the table (nitems)
-      double complex function ffpi_table(sqs0,file_name,nitems)
-
-      implicit none
-
-      double precision sqs0
-      character*50 file_name
-      integer nitems
-
-      !! Maximum number of items allowed in the input table
-      integer nitems_max
-      parameter (nitems_max = 2000)
-
-      double precision sqs(1:nitems_max)
-      double precision ffpi_re(1:nitems_max),ffpi_im(1:nitems_max)
-      double precision ffpi_re_tmp(0:0),ffpi_im_tmp(0:0)
-      integer i
-
-      integer ifirst
-      common/ffpitablecmn/sqs,ffpi_re,ffpi_im,ifirst
-      data ifirst /0/
-
-      if(nitems.gt.nitems_max) then
-         print*, 'Error: Input table with too many items (nitems_max =',
-     &           nitems_max, ')'
-      endif
-
-      !! The input table must have 3 columns:
-      !!    1) Momentum (GeV)
-      !!    2) Real part of the form factor
-      !!    2) Imaginary part of the form factor
-      if (ifirst.eq.0) then
-         open(12,file=file_name,status='old')
-         do i=1,nitems
-            read(12,*) sqs(i),ffpi_re(i),ffpi_im(i)
-         enddo
-         close(12)
-         ifirst = 1
-      endif
-
-      if (sqs0.lt.minval(sqs).or.sqs0.gt.maxval(sqs)) then
-         print*, 'Error: Pion form factor out of energy range'
-         stop
-      endif
-
-      !! Closest value
-      ffpi_re_tmp = ffpi_re(minloc(abs(sqs-sqs0)))
-      ffpi_im_tmp = ffpi_im(minloc(abs(sqs-sqs0)))
-
-      ffpi_table = cmplx(ffpi_re_tmp(0),ffpi_im_tmp(0))
-
-      return
-      end
 
       !!==============================================================!!
 
@@ -1371,137 +1286,12 @@
       !! The value is selected through linear interpolation
       !! Input: squared momentum (q2), input file name (file_name),
       !!        number of elements in the table (nitems)
-      double complex function ffpi_interpolate(sqs0,file_name,nitems)
-
-      implicit none
-
-      double precision sqs0
-      character*50 file_name
-      integer nitems
-
-      !! Maximum number of items allowed in the input table
-      integer nitems_max
-      parameter (nitems_max = 2000)
-
-      double precision sqs(1:nitems_max),sqs_loc,sqs_diff
-      double precision ffpi_re(1:nitems_max),ffpi_im(1:nitems_max)
-      double complex ffpi_t(1:nitems_max)
-      double complex ffpi_tmp(0:0),ffpi_tmp2(0:0)
-      double precision sqs_tmp(0:0),sqs_tmp2(0:0)
-      double precision x1,x2
-      double complex y1,y2
-      integer i
-
-      integer ifirst
-      common/ffpiintcmn/sqs,ffpi_re,ffpi_im,ffpi_t,ifirst
-      data ifirst /0/
-
-      double complex im
-      im = (0.d0,1.d0)
-
-      if(nitems.gt.nitems_max) then
-         print*, 'Error: Input table with too many items (nitems_max =',
-     &           nitems_max, ')'
-      endif
-
-      !! The input table must have 3 columns:
-      !!    1) Momentum (GeV)
-      !!    2) Real part of the form factor
-      !!    2) Imaginary part of the form factor
-      if (ifirst.eq.0) then
-         open(12,file=file_name,status='old')
-         do i=1,nitems
-            read(12,*) sqs(i),ffpi_re(i),ffpi_im(i)
-            ffpi_t(i) = ffpi_re(i) + im*ffpi_im(i)
-         enddo
-         close(12)
-         ifirst = 1
-      endif
-
-      if (sqs0.lt.minval(sqs).or.sqs0.gt.maxval(sqs)) then
-         print*, 'Error: Pion form factor out of energy range'
-         stop
-      endif
-
-      !! Closest value
-      ffpi_tmp = ffpi_t(minloc(abs(sqs-sqs0)))
-      sqs_tmp = sqs(minloc(abs(sqs-sqs0)))
-
-      sqs_loc = sqs_tmp(0)
-      sqs_diff = sqs0 - sqs_loc
-
-      x1 = sqs_loc
-      y1 = ffpi_tmp(0)
-
-      !! Linear interpolation
-      if(sqs_diff.gt.0) then
-         sqs_tmp2 = sqs(minloc(abs(sqs-sqs0))+1)
-         x2 = sqs_tmp2(0)
-         ffpi_tmp2 = ffpi_t(minloc(abs(sqs-sqs0))+1)
-         y2 = ffpi_tmp2(0)
-         ffpi_interpolate = y1 + (sqs0-x1)*(y2-y1)/(x2-x1)
-      else
-         sqs_tmp2 = sqs(minloc(abs(sqs-sqs0))-1)
-         x2 = sqs_tmp2(0)
-         ffpi_tmp2 = ffpi_t(minloc(abs(sqs-sqs0))-1)
-         y2 = ffpi_tmp2(0)
-         ffpi_interpolate = y1 + (sqs0-x1)*(y2-y1)/(x2-x1)
-      endif
-
-      return
-      end
 
       !!==============================================================!!
 
       !! Verify the form factor sum rule for the dispersive approach
       !! Input: maximum squared momentum in GeV^2 (q2max)
       !! Output: dispersive sum rule integral (sum)
-      subroutine sum_rule(q2max,sum)
-
-      implicit none
-
-      double precision q2min,q2max,sum
-
-      integer iffpi
-      character*10 what_ffpi
-      common/ffpioption/iffpi,what_ffpi
-
-      double precision ampi
-      common/hparam/ampi
-
-      double complex ffx
-      double precision x,ffx2,func
-      integer j,nstep
-
-      double precision pi
-      double complex i
-
-      pi = 4.d0*atan(1.d0)
-      i = (0.d0,1.d0)
-
-      !! Numerical integral with the Simpson rule from 4*mpi^2 to q2max
-      nstep = int(100*q2max)
-      sum = 0.d0
-      q2min = 4.d0*ampi**2 + 1d-12 ! Add 1 keV^2 for safety
-
-      do j=0,nstep
-
-         x = q2min + j*(q2max - q2min)/nstep
-         call ffpi(x,ffx,ffx2)
-         func = aimag(ffx)/x/pi
-
-         if (j.eq.0) then
-            sum = sum + (q2max-q2min)/(3.d0*nstep)*func
-         elseif (mod(j,2).ne.0) then
-            sum = sum + 4.d0*(q2max-q2min)/(3.d0*nstep)*func
-         elseif (mod(j,2).eq.0.and.j.ne.0) then
-            sum = sum + 2.d0*(q2max-q2min)/(3.d0*nstep)*func
-         endif
-
-      enddo
-
-      return
-      end
 
       !!==============================================================!!
 
@@ -1523,9 +1313,9 @@
          if(q2.gt.q2_max.and.iffpiwarning.lt.warn_max) then
             print*, 'Warning: Pion form factor out of energy range (s ='
      &           ,q2, 'GeV^2 > s_max =', q2_max, 'GeV^2)'
-            
+
             iffpiwarning = iffpiwarning + 1
-            
+
             if(iffpiwarning.eq.warn_max) then
                print*, 'Suppressing further warnings on the pion form ',
      &              'factor range... be careful!'

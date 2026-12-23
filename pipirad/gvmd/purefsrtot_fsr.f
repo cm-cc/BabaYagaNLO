@@ -4,11 +4,11 @@
       Z2_=1/(kp3**3*me4 - 2*kp2*kp3**2*me4 + kp2**2*kp3*me4 - 2*kp1*
      & kp3**2*me4 + 2*kp1*kp2*kp3*me4 + kp1**2*kp3*me4 + 2*p1p2*kp3**3*
      & me2 - 4*p1p2*kp2*kp3**2*me2 + 2*p1p2*kp2**2*kp3*me2 - 4*p1p2*kp1
-     & *kp3**2*me2 + 4*p1p2*kp1*kp2*kp3*me2 + 2*p1p2*kp1**2*kp3*me2 + 
+     & *kp3**2*me2 + 4*p1p2*kp1*kp2*kp3*me2 + 2*p1p2*kp1**2*kp3*me2 +
      & p1p2**2*kp3**3 - 2*p1p2**2*kp2*kp3**2 + p1p2**2*kp2**2*kp3 - 2*
      & p1p2**2*kp1*kp3**2 + 2*p1p2**2*kp1*kp2*kp3 + p1p2**2*kp1**2*kp3)
       Z3_=1/( - kp3**3*me4 + kp2*kp3**2*me4 + kp1*kp3**2*me4 - 2*p1p2*
-     & kp3**3*me2 + 2*p1p2*kp2*kp3**2*me2 + 2*p1p2*kp1*kp3**2*me2 - 
+     & kp3**3*me2 + 2*p1p2*kp2*kp3**2*me2 + 2*p1p2*kp1*kp3**2*me2 -
      & p1p2**2*kp3**3 + p1p2**2*kp2*kp3**2 + p1p2**2*kp1*kp3**2)
       Z4_=1/(2*kp3**3*me4 - 4*kp2*kp3**2*me4 + 2*kp2**2*kp3*me4 - 4*kp1
      & *kp3**2*me4 + 4*kp1*kp2*kp3*me4 + 2*kp1**2*kp3*me4 + 4*p1p2*
@@ -2817,32 +2817,32 @@
       Z29_=Z15_*Z66_
       Z33_=Z16_*Z57_
       Z18_=Z38_ + Z33_ + Z29_ + Z18_ + Z25_ + 2*Z20_ + Z28_
-      elmat2=D3ap0x12px45x34m1ppp*Z85_ + D3ap0x12px35x34m1ppp*Z177_ - 
-     & D33ap0x12px45x34m1ppp*Z121_ - D33ap0x12px35x34m1ppp*Z39_ + 
-     & D2ap0x12px45x34m1ppp*Z45_ + D2ap0x12px35x34m1ppp*Z196_ + 
-     & D23ap0x12px45x34m1ppp*Z27_ + D23ap0x12px35x34m1ppp*Z65_ + 
-     & D22ap0x12px45x34m1ppp*Z182_ + D22ap0x12px35x34m1ppp*Z219_ + 
-     & D1ap0x12px45x34m1ppp*Z91_ + D1ap0x12px35x34m1ppp*Z157_ + 
-     & D13ap0x12px45x34m1ppp*Z86_ + D13ap0x12px35x34m1ppp*Z86_ + 
-     & D12ap0x12px45x34m1ppp*Z62_ + D12ap0x12px35x34m1ppp*Z94_ - 
-     & D11ap0x12px45x34m1ppp*Z39_ - D11ap0x12px35x34m1ppp*Z121_ + 
-     & D0ap0x12px45x34m1ppp*Z109_ + D0ap0x12px35x34m1ppp*Z69_ + 
-     & D00ap0x12px45x34m1ppp*Z128_ + D00ap0x12px35x34m1ppp*Z128_ + 
+      elmat2=D3ap0x12px45x34m1ppp*Z85_ + D3ap0x12px35x34m1ppp*Z177_ -
+     & D33ap0x12px45x34m1ppp*Z121_ - D33ap0x12px35x34m1ppp*Z39_ +
+     & D2ap0x12px45x34m1ppp*Z45_ + D2ap0x12px35x34m1ppp*Z196_ +
+     & D23ap0x12px45x34m1ppp*Z27_ + D23ap0x12px35x34m1ppp*Z65_ +
+     & D22ap0x12px45x34m1ppp*Z182_ + D22ap0x12px35x34m1ppp*Z219_ +
+     & D1ap0x12px45x34m1ppp*Z91_ + D1ap0x12px35x34m1ppp*Z157_ +
+     & D13ap0x12px45x34m1ppp*Z86_ + D13ap0x12px35x34m1ppp*Z86_ +
+     & D12ap0x12px45x34m1ppp*Z62_ + D12ap0x12px35x34m1ppp*Z94_ -
+     & D11ap0x12px45x34m1ppp*Z39_ - D11ap0x12px35x34m1ppp*Z121_ +
+     & D0ap0x12px45x34m1ppp*Z109_ + D0ap0x12px35x34m1ppp*Z69_ +
+     & D00ap0x12px45x34m1ppp*Z128_ + D00ap0x12px35x34m1ppp*Z128_ +
      & C2ax45px12pm1p*Z111_ + C2ax35px12pm1p*Z181_ + C2apx45x12pm1p*
-     & Z198_ + C2apx35x12pm1p*Z237_ + C22ax45px12pm1p*Z262_ + 
+     & Z198_ + C2apx35x12pm1p*Z237_ + C22ax45px12pm1p*Z262_ +
      & C22ax35px12pm1p*Z245_ + C22apx45x12pm1p*Z246_ + C22apx35x12pm1p*
-     & Z236_ + C1ax45x12pm1pp*Z74_ + C1ax35x12pm1pp*Z53_ + 
-     & C1ax12x340ppp*Z184_ + C1apx450pm1p*Z31_ + C1apx350pm1p*Z32_ + 
+     & Z236_ + C1ax45x12pm1pp*Z74_ + C1ax35x12pm1pp*Z53_ +
+     & C1ax12x340ppp*Z184_ + C1apx450pm1p*Z31_ + C1apx350pm1p*Z32_ +
      & C1apx12x45m1pp*Z102_ + C1apx12x35m1pp*Z138_ + C12ax45x12pm1pp*
-     & Z54_ + C12ax35x12pm1pp*Z110_ + C12apx350pm1p*Z139_ + 
+     & Z54_ + C12ax35x12pm1pp*Z110_ + C12apx350pm1p*Z139_ +
      & C12apx12x45m1pp*Z34_ + C12apx12x35m1pp*Z26_ - C12a0x34x12ppp*
-     & Z36_ + C12a0x12x34ppp*Z36_ + C11ax45x12pm1pp*Z37_ + 
+     & Z36_ + C12a0x12x34ppp*Z36_ + C11ax45x12pm1pp*Z37_ +
      & C11ax35x12pm1pp*Z35_ + C11ax12x340ppp*Z30_ + C11apx12x45m1pp*
-     & Z49_ + C11apx12x35m1pp*Z52_ + C0apx45x12pm1p*Z60_ + 
+     & Z49_ + C11apx12x35m1pp*Z52_ + C0apx45x12pm1p*Z60_ +
      & C0apx35x12pm1p*Z72_ + C0apx12x45m1pp*Z70_ + C0apx12x35m1pp*Z56_
      &  + C0appx34pm1p*Z19_ - C00apx45x12pm1p*Z77_ - C00apx35x12pm1p*
-     & Z77_ + C00apx12x45m1pp*Z99_ + C00apx12x35m1pp*Z129_ + 
-     & C00a0x12x34ppp*Z134_ + B0ax45pm1*Z21_ + B0ax35pm1*Z17_ + 
+     & Z77_ + C00apx12x45m1pp*Z99_ + C00apx12x35m1pp*Z129_ +
+     & C00a0x12x34ppp*Z134_ + B0ax45pm1*Z21_ + B0ax35pm1*Z17_ +
      & B0ax34pp*Z22_ + B0appm1*Z23_ + A0ap*Z24_ + A0am1*Z18_
 
 *** STATS: original	1332P 95103M 17917A : 115684

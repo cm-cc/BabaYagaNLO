@@ -2,8 +2,8 @@ fs: ee | arun: off | iffpi: 0 | ord: born | phidec: 000 | xsec: 6855.73694170 0.
 fs: ee | arun: nsk | iffpi: 0 | ord: born | phidec: 000 | xsec: 6977.13191863 1.06521342
 fs: ee | arun: off | iffpi: 0 | ord: alpha | phidec: 000 | xsec: 5660.03393397 354.21540416
 fs: ee | arun: nsk | iffpi: 0 | ord: alpha | phidec: 000 | xsec: 5888.79549318 355.28795881
-fs: ee | arun: off | iffpi: 0 | ord: exp | phidec: 000 | xsec: 6220.98353267 238.00295712
-fs: ee | arun: nsk | iffpi: 0 | ord: exp | phidec: 000 | xsec: 6321.62814992 241.50480804
+fs: ee | arun: off | iffpi: 0 | ord: exp | phidec: 000 | xsec: 6220.90799795 237.98160043
+fs: ee | arun: nsk | iffpi: 0 | ord: exp | phidec: 000 | xsec: 6321.54141600 241.48222109 
 fs: mm | arun: off | iffpi: 0 | ord: born | phidec: 000 | xsec: 76.29495905 0.03141871
 fs: mm | arun: nsk | iffpi: 0 | ord: born | phidec: 000 | xsec: 85.06987861 0.03503227
 fs: mm | arun: off | iffpi: 0 | ord: alpha | phidec: 000 | xsec: 69.37966560 2.36790674
@@ -22,7 +22,7 @@ fs: pp | arun: off | iffpi: 3 | ord: born | phidec: 000 | xsec: 52.36093842 0.00
 fs: pp | arun: off | iffpi: 1 | ord: alpha | phidec: 000 | xsec: 52.77323050 3.19022890
 fs: pp | arun: off | iffpi: 2 | ord: alpha | phidec: 000 | xsec: 52.67245189 3.18210608
 fs: pp | arun: off | iffpi: 3 | ord: alpha | phidec: 000 | xsec: 49.90367029 3.01750629
-fs: pp | arun: off | iffpi: 1 | ord: exp | phidec: 000 | xsec: 48.85707478 2.34859906
+fs: pp | arun: off | iffpi: 1 | ord: exp | phidec: 000 | xsec: 48.85801108 2.34881718
 fs: pp | arun: off | iffpi: 2 | ord: exp | phidec: 000 | xsec: 48.69969857 2.34465068
 fs: pp | arun: off | iffpi: 3 | ord: exp | phidec: 000 | xsec: 54.24027811 3.25124107
 fs: mr | arun: off | iffpi: 0 | ord: born | phidec: 000 | xsec: 19.99779601 1.27157026
@@ -38,9 +38,21 @@ fs: pr | arun: off | iffpi: 1 | ord: alpha | phidec: 000 | xsec: 38.48923234 3.1
 fs: pr | arun: off | iffpi: 2 | ord: alpha | phidec: 000 | xsec: 38.53010812 3.14264641
 fs: pr | arun: off | iffpi: 3 | ord: alpha | phidec: 000 | xsec: 40.20783471 3.30398544
 fs: pr | arun: off | iffpi: 1 | ord: exp | phidec: 000 | xsec: 45.05921973 3.63315123
-fs: pr | arun: off | iffpi: 1 | ord: exp | phidec: 100 | xsec: 45.10802455 3.63712092
+fs: pr | arun: off | iffpi: 1 | ord: exp | phidec: 100 | xsec: 45.10802455 3.63712092 
 fs: pr | arun: off | iffpi: 1 | ord: exp | phidec: 030 | xsec: 45.38494207 3.63322560
 fs: pr | arun: off | iffpi: 1 | ord: exp | phidec: 001 | xsec: 45.14446001 3.63682424
-fs: pr | arun: off | iffpi: 1 | ord: exp | phidec: 131 | xsec: 45.46670839 3.63797359
+fs: pr | arun: off | iffpi: 1 | ord: exp | phidec: 131 | xsec: 45.46670839 3.63797359 
 fs: pr | arun: off | iffpi: 2 | ord: exp | phidec: 000 | xsec: 44.95828404 3.64974814
 fs: pr | arun: off | iffpi: 3 | ord: exp | phidec: 000 | xsec: 41.95527261 2.42942771
+fs: er | arun: off | iffpi: 0 | ord: a_rad | chtag: 3 | phidec: 000 | xsec: 22.680854910559027 1.448913503498960 
+fs: er | arun: nsk | iffpi: 0 | ord: a_rad | chtag: 3 | phidec: 000 | xsec: 23.233464365730129 1.529123009248305 
+fs: er | arun: off | iffpi: 0 | ord: a_rad | chtag: 1 | phidec: 000 | xsec: 23.262954733647479 1.348078165914146 
+fs: er | arun: nsk | iffpi: 0 | ord: a_rad | chtag: 1 | phidec: 000 | xsec: 23.881230368685472 1.416277824647879 
+fs: er | arun: off | iffpi: 0 | ord: a_rad | chtag: 2 | phidec: 000 | xsec: 40.097294711079293 1.513093277156401 
+fs: er | arun: nsk | iffpi: 0 | ord: a_rad | chtag: 2 | phidec: 000 | xsec: 41.101747016470327 1.572394561154082 
+fs: er | arun: off | iffpi: 0 | ord: exprad | chtag: 3 | phidec: 000 | xsec: 21.180599508535671 1.347957723293931 
+fs: er | arun: nsk | iffpi: 0 | ord: exprad | chtag: 3 | phidec: 000 | xsec: 21.242521717363385 1.350868762456719 
+fs: er | arun: nsk | iffpi: 0 | ord: exprad | chtag: 1 | phidec: 000 | xsec: 25.269867583408079 1.305082028513972 
+fs: er | arun: off | iffpi: 0 | ord: exprad | chtag: 1 | phidec: 000 | xsec: 24.031161185716783 1.276433526215085 
+fs: er | arun: off | iffpi: 0 | ord: exprad | chtag: 2 | phidec: 000 | xsec: 41.206100685933954 1.446430334576212 
+fs: er | arun: nsk | iffpi: 0 | ord: exprad | chtag: 2 | phidec: 000 | xsec: 43.288691101166833 1.489136561667166 

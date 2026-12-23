@@ -1,0 +1,18 @@
+c ---- pent.F, righe 1843-1852
+c$$$      do i=1,5
+c$$$         do j=i,5
+c$$$            aux=dot(mom(i,:)+mom(j,:),mom(i,:)+mom(j,:))
+c$$$!            print*,'x',i,j,aux
+c$$$            if(abs((aux-x)/x).le.1.d-9) then
+c$$$               closetomasscd=aux
+c$$$               return
+c$$$            endif
+c$$$         enddo
+c$$$      enddo
+
+c ---- pent.F, righe 2669-2672
+c$$$      print*,'MOMENTI RED'
+c$$$      print*,k1
+c$$$      print*,k2
+c$$$      print*,k3
+

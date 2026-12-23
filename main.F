@@ -18,12 +18,14 @@ c$$$      real*8 C_1g(10),C_2g(49),C_3g(9)
       integer initialisation
       real*8 pl
       integer imax,nover,noverdelta
-      dimension sump(0:mph-1),sum2p(0:mph-1)
+      dimension sump(0:mph-1),sum2p(0:mph-1),cons(0:3)
       dimension fractions(0:mph-1),xi(1)
       dimension xsecp(0:mph-1),varp(0:mph-1)
       dimension pin(0:3),p1(0:3),p2(0:3),qph(mph,0:3),q(0:3),qcut(0:3)
       dimension qphcut(mph,0:3),q1(0:3),p01(0:3),p02(0:3),q0(0:3)
       dimension qphtest(40,0:3)
+c$$$      common maxw/maxweight
+c$$$      dimension maxweight(imaxph)
       integer qind,qind2
       dimension pin1(0:3),pin2(0:3),ptmp(0:3),pbeam1(0:3),pbeam2(0:3)
       dimension in_mom(0:3),qval(40,4)
@@ -40,13 +42,25 @@ c$$$      real*8 C_1g(10),C_2g(49),C_3g(9)
       integer isvec1(104)
       common/scaling/scaling
       complex*16 scaling
-      double precision kp1,kp2,kp3,kp4
+      double precision kp1,kp2,kp3,kp4,inv
       double complex cresult
       character*6   ord
       character*10  model,modelbck,modelphi,modelunw
       common/channel_multi/i_ch
       integer i_ch
+*---------------------------------------
+      integer imaxph
+      parameter (imaxph = 40)
 
+      common/emissionpattern/empat
+c$$$      common/momentacrft/p1crf,p2crf,q1crf,q2crf,qphpcrf,qphqcrf
+c$$$     >     ,nphp,nphq,regulator,anum2,den3,ysump,ysumq,tgen
+      double precision p1crf(0:3),p2crf(0:3),q1crf(0:3),q2crf(0:3)
+      double precision qphpcrf(imaxph,0:3),qphqcrf(imaxph,0:3)
+      double precision ysump,ysumq
+      integer empat(imaxph)
+      double precision tch(0:3)
+*---------------------------------------
       character*100 outfile,storefile
       character*3   eventlimiter,eventlimitersv,store
       common/beforesort/p1o(0:3),p2o(0:3),qpho(40,0:3)
@@ -57,7 +71,7 @@ c$$$      real*8 C_1g(10),C_2g(49),C_3g(9)
       common/lt/ltint,quadevents,ilt
       integer ltint,quadevents,ilt
 
-      
+
       common/gvmdchecks/iscoll,fscoll
       integer iscoll,fscoll
 
@@ -96,6 +110,9 @@ c$$$      real*8 C_1g(10),C_2g(49),C_3g(9)
       common/realinput/anpoints,sdifmax
       common/nmaxphalpha/nphmaxalpha
 
+      common/func/funcs
+      double precision funcs
+
       integer counter
       common/countercos/counter
       character*100 vpuncout
@@ -109,12 +126,12 @@ c$$$      real*8 C_1g(10),C_2g(49),C_3g(9)
       common/radoption/ifisrfsr
       integer ifisrfsr,ifisrfsrbck
 
-      
+
       integer iffpi
       character*10 what_ffpi
       common/ffpioption/iffpi,what_ffpi
 
-      
+
       logical condps,condpsa,condfs,condexp,condnlo,condmod
       common/idebugging/idebug
       common/regolatori/regulator1,regulator2
@@ -131,7 +148,6 @@ c$$$      real*8 C_1g(10),C_2g(49),C_3g(9)
       common/various/beta,betafs
       common/for_debug/ppp(0:3),denphsp,dir3(0:3),dir4(0:3),br,bq,onm
       common/enableifirst/ifrstenbld
-      common/tmintmax/tmin,tmax,tcur
       common/weightwcos/wcos ! to be depurated in phasespaceNEW
 
       common/idarkon/idarkon
@@ -182,8 +198,21 @@ c$$$      real*8 C_1g(10),C_2g(49),C_3g(9)
       double precision medsv,medsvbef,sumsv
       common/fh/fhmax
       double precision fhmax
-
+      common/checkt/tgen,wtgen,cthq,jacobian,p1bb,p3bb,p3bbb,denom,cthor
+     >     ,phi,phiq,p3bw,reg,wdir,wene,tmin,tmax
+      double precision wdir(2),wene(2)
+      common/jacph/jac1,jac2
+      double precision jac1,jac2
+      dimension p1bb(0:3),p3bb(0:3),p3bbb(0:3),p3bw(0:3)
+      double precision jacobian
       integer errflag
+      common/counterevent/counterpx,badev
+      integer counterpx,badev
+      common/betai/beta1,beta2,beta3,c_bound
+
+      logical bhsvbad
+      external bhsvbad
+
       idproc = getpid()
       call hostnm(hstnm)
 
@@ -191,6 +220,7 @@ c$$$      real*8 C_1g(10),C_2g(49),C_3g(9)
 
       call userinterface
       call cpu_time(starttime)
+      counterpx = 0
       truestarttime = starttime
       kwritelast = 0
       fhmax= 0d0
@@ -198,7 +228,8 @@ c$$$      real*8 C_1g(10),C_2g(49),C_3g(9)
       deltamax=0d0
       deltamin=1d0
       lim=5.d-8
-
+      maxweight = 0.d0
+      tmax = -100d0
       sampling='BW'
 *     * [[begin initialization]]
       if (idarkon.eq.1) then
@@ -212,7 +243,8 @@ c$$$      real*8 C_1g(10),C_2g(49),C_3g(9)
         gaxU=gaxU*sqrt(4.*pi*alpha)
 c        call init_apar
       endif
-
+      counterhigh = 0.d0
+      counterhigh1 = 0.d0
       idebug = 0
 
       ecmsnom = ecms
@@ -317,7 +349,6 @@ c$$$      C_3g =1.d0/9.d0
       k = 0
       wnpoints = npoints
       if (eventlimiter.eq.'unw') wnpoints = 1.d13
-
       do j = 0,3
          do ki = 1,mph
             qph(ki,j) = 0.d0
@@ -360,14 +391,16 @@ c      close(16)
            if(ord.eq.'exprad') modelunw='psrad'
            if(ord.eq.'exp')    modelunw='ps'
         endif
-        
+
         condnlo=eventlimiter.eq.'unw'.and.model.eq.'matched'
      >       .and.ord.eq.'a_rad'
         sumsv = 0.d0
+!        call getrndstatus(isvec)
         do while(k.lt.wnpoints)
            counterbefore=counterg4
            if (iverbose.gt.0) call getrndstatus(isvec)
 
+!           call rndreset(isvec)
 ****  THE FOLLOWING LINES BETWEEN "*[[ start" AND "* end ]]" MUST
 **** BE RECALCULATED FOR EACH EVENT IF ECMS CHANGES EVENT BY EVENT.
 **** FURTHERMORE, IF ECMS CHANGES EVENT BY EVENT ifrstenbld MUST
@@ -458,17 +491,13 @@ c      close(16)
 *
 ** end of initial state radiation
 *******************************************
-         fsbck=fs
-         if(fs.eq.'er') then
 
-            fs='ee'
-         endif
-         if (fs.ne.'gg') then
+         if (fs.ne.'gg'.and.fs.ne.'er') then
             call phasespaceCRF(pbeam1p,pbeam2p,p1,p2,qph,ng,am1,am2
      .           ,esoft,cth,w,phsp,ie)
-c$$$            call phasespaceStrong2020(pbeam1p,pbeam2p,p1,p2,qph,ng,
-c$$$     .           am1,am2,esoft,cth,w,phsp,ie)
-
+         elseif(fs.eq.'er') then
+            call phasespace_t_channel(pbeam1p,pbeam2p,p1,p2,qph,ng,am1,
+     >           am2,esoft,cth,w,phsp,ie)
          else
 
             call phasespaceStrong2020(pbeam1p,pbeam2p,p1,p2,qph,ng,
@@ -476,8 +505,6 @@ c$$$     .           am1,am2,esoft,cth,w,phsp,ie)
 
 
          endif
-
-         fs=fsbck
 
          ie = ie + ieb          ! ieb if beam energy spread fails
          if (ieb.gt.0) phsp = 0.d0
@@ -564,6 +591,7 @@ c$$$     .           am1,am2,esoft,cth,w,phsp,ie)
          endif
          ie = ie + icut
 
+         if(ie.eq.0.and.badev.eq.1) counterpx=counterpx+1
          if (ng.gt.nphmax.and.ie.eq.0) nphmax = ng
          if (icut.eq.0) naccepted = naccepted + 1
          if (icut.eq.0.and.ng.ge.3) naccepted3=naccepted3+1
@@ -574,10 +602,23 @@ c$$$     .           am1,am2,esoft,cth,w,phsp,ie)
          iswvperrt = 0
 
 	 epsbck=eps
-         call squared_matrix(model,ng,ecms,p1,p2,pbeam1,pbeam2,qph,
-     >        ie,icalc,emtx,prod,deltah)
+!     if(ie.ne.0) then
+!     if(ng.le.6) then
+!         print*,dot(qph(1,:),p1)
+!     print*,dot(qph(1,:),p2)
+!         if(ng.eq.2) then
+            call squared_matrix(model,ng,ecms,p1,p2,pbeam1,pbeam2,qph,
+     >           ie,icalc,emtx,prod,deltah)
+!         else
+!            emtx=0.d0
+!         endif
+
+
          irepeat = 0
          bck  = emtx
+!-------------------------------
+!         emtx = dot(p1,p2)/dot(p1,qph(1,:))/dot(p2,qph(1,:))
+!-------------------------------
 
          emtx = emtx/in_conf_spin ! divided by initial spin conf.
          emtx = emtx*convfac/flux ! divided by the flux
@@ -585,7 +626,8 @@ c$$$     .           am1,am2,esoft,cth,w,phsp,ie)
 !!!!!!!!per i radiativi e pp (costruito on top del 2->4), analogamente al processo gammagamma aggiungo
 !!!!!!!!un fattore di correzione statistico 1/ng
 !!!!!!!!considerando che ng include gi  il fotone del radiativo sottostante
-	 condfs=(fs.eq.'er'.or.fs.eq.'mr'.or.fs.eq.'pr'.or.fs.eq.'pp')
+	 condfs=(fs.eq.'er'.or.fs.eq.'mr'.or.
+     >           fs.eq.'pr'.or.fs.eq.'pp')
 	 if(condfs.and.ng.ge.3) then
 
             emtx = emtx / (ng)  !/(ng + 1)
@@ -609,7 +651,7 @@ c$$$     .           am1,am2,esoft,cth,w,phsp,ie)
             endif
             if(condnlo.and.k.le.nsearch) model='psrad'
             if(condnlo.and.k.gt.nsearch) model='matched'
-            
+
             call getrndstatus(isvec)
 
             call svfactor(model,ng,ecms,p1,p2,eps,sv,deltasv,q,qph)
@@ -619,11 +661,11 @@ c$$$     .           am1,am2,esoft,cth,w,phsp,ie)
                  ltint=1
                fscoll =1
                iscoll =1
-!     If dispersive pions we want to evaluate the same s',s'', so we reset isvec to the one before svfactor 
+!     If dispersive pions we want to evaluate the same s',s'', so we reset isvec to the one before svfactor
                call rndreset(isvec)
                call svfactor(model,ng,ecms,p1,p2,eps,
      >              sv,deltasv,q,qph)
-                 ltint=0
+               ltint=0
                endif
 
 
@@ -665,15 +707,16 @@ c$$$     .           am1,am2,esoft,cth,w,phsp,ie)
             sdif = 0.d0
          endif
 
+!         if(ie.eq.0) emtx=1d9
          sdif=sdif*emtx
 
 c     -----------------------------    c
 c     Radiative phi decays for pr      c
-c     -----------------------------    c     
+c     -----------------------------    c
 c     This correction is  only for     c
 c             radiative pions          c
 c     -----------------------------    c
-         
+
 !     Occhio al reweighting, deltasv ora è relativo al solo pezzo puro sQED e approssimazioni varie nel loop
          indexcorr = 100*indexbr+10*indexphires+indexdres
          sdifnophi = sdif
@@ -720,18 +763,25 @@ c     -----------------------------    c
 
          if(fs.ne.'mr'.and.fs.ne.'er'
      >                .and.fs.ne.'pr') then
-       
+
             sdif = sdif/bornme*(bornme + bornmez)
          endif
 
 !     !         emtx = 1.d0 ! uncomment  for phase space integral
 
-         iii = 0
 
+         iii = 0
+         if(sdif.ge.1d8) then
+            counterhigh= counterhigh+1
+         endif
+         if(sdif.ge.1d7) then
+            counterhigh1= counterhigh1+1
+         endif
          if (sdif.gt.sdifmax) then
             sdifmax = sdif
             nwhenmax = ng
             iii = 1
+!            if(sdifmax.ge.1d7) stop
          endif
 
          if (istopsearch.eq.0) then
@@ -791,7 +841,7 @@ c     -----------------------------    c
 !!!   HERE I INCREASE FMAX TO 1.2D0*FMAX DUE TO DE FACT THAT THE PRELIMINARY RUN IS DONE IN PSRAD
 !!!   and deltasv è al max dell'ordine di 0.2
 
-         
+
 *****************I PUT WEIGHTS TO ZERO IN THE PRE RUN
 
          if (k.le.nsearch.and.condexp) then
@@ -817,23 +867,23 @@ c     -----------------------------    c
 
                if(ord.eq.'exprad'.or.ord.eq.'exp') then
 
-                  call getrndstatus(isvec) 
+                  call getrndstatus(isvec)
                   call svfactor(model,ng,ecms,p1,p2,
      >                 eps,sv,deltasv,q,qph)
 
-                 
+
 !     To avoid instabilities
                  if(abs(deltasv).ge.2.d0) then
-                     ltint=1
+                    ltint=1
                     fscoll =1
                     iscoll =1
-!     If dispersive pions we want to evaluate the same s',s'', so we reset isvec to the one before svfactor 
+!     If dispersive pions we want to evaluate the same s',s'', so we reset isvec to the one before svfactor
                     call rndreset(isvec)
                     call svfactor(model,ng,ecms,p1,p2,eps,
      >                   sv,deltasv,q,qph)
                      ltint=0
                  endif
-                 
+
 !!!   If phi decays active (checked that even with this correction abs(deltasv).le.0.5d0 at KLOE)
                  if(indexcorr.ne.0) then
                     deltasv = sdifnophi*deltasv/sdif
@@ -847,15 +897,15 @@ c     -----------------------------    c
                   nwhenmax = ng
                   iii = 1
                endif
-               
+
                if((1d0+deltasv).ge.deltamax) deltamax=1d0+deltasv
                if((1d0+deltasv).le.deltamin) deltamin=1d0+deltasv
 *--------------UNWEIGHTING
 
-               if(fmax*csi(1).lt.abs(sdif)) then                                                               
+               if(fmax*csi(1).lt.abs(sdif)) then
 
 !     Peso (+1 o -1)
-                  weightunw = sign(1.d0, sdif)                                                                 
+                  weightunw = sign(1.d0, sdif)
 
 !     Peso corretto legato ai vari bias possibili introdotti
                   thresh_filt = sdifapprox * wfilt
@@ -866,18 +916,14 @@ c     -----------------------------    c
                      weightunw = sign(1.d0, sdif) * abs(sdif)
      >                    / thresh_eff
                endif
-                  hit = hit + 1.d0*weightunw                                                                             
-                 
-c$$$                  if (icalc.eq.1.and.ie.eq.0) then
-c$$$                     call distributions(weightunw*fmax,k-nsearch,p1cut
-c$$$     >                    ,p2cut,qphcut)
-c$$$                  endif
+                  hit = hit + 1.d0*weightunw
+
 
                   if (store.eq.'yes'.and.eventlimiter.eq.'unw') then
                      call eventstorage_unweightedneg(k,weightunw,
      >                    p1cut,p2cut,qphcut)
                   endif
-                  
+
 !     1. COUNTER NEGATIVE
                if (sdif.lt.-1.d-20) then
                   nneg  = nneg  + 1
@@ -894,7 +940,7 @@ c$$$                  endif
                   endif
 
                   endif
-                              
+
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
                corrfact=1.d0/(sdifapprox*wfilt/fmax)
                if(corrfact.ge.1.d0) then
@@ -922,6 +968,7 @@ c$$$                  endif
                call printstatus(5,k,p1,p2,qph,xsec,var,varbefore,
      .              sdif,sdifmax,fmax)
             endif
+!            stop
          endif
 
          kbck=k
@@ -935,7 +982,6 @@ c$$$                  endif
 
 
          sum  = sum  + sdif
-
          sum2 = sum2 + sdif**2
 
          if (ng.eq.0) then
@@ -957,8 +1003,6 @@ c$$$                  endif
          varbefore = var
          xsec = sum/k
          var  = sqrt(abs((sum2/k-xsec**2)/k))
-
-
 
 
 c         tollerate = 1.2d0
@@ -1175,14 +1219,14 @@ c     >           'max invariant XX mass =',amassainvmax,' GeV'
                fractions(i) = xsecp(i)/xsec * 100.d0
                iii = i
                if (fs.eq.'gg') iii = i + 2
-               write(10,'(i2,A,f16.8,A,f16.8,A,f8.4,A)')
+               write(10,'(i2,A,f24.15,A,f24.15,A,f8.4,A)')
      :              iii,' photons: ',xsecp(i),' +-',varp(i),
      :              '     (',fractions(i),' %)'
             enddo
-            write(10,'(1x,A,f16.8,A,f16.8,A)')
+            write(10,'(1x,A,f24.15,A,f24.15,A)')
      :           'total:   ',xsec,' +-',var,' nb'
             write(10,*)' '
-            
+
             write(10,'(1x,A,i12,A,f20.0)')
      :           'n. ',k,' of ',wnpoints
             eff = (1.d0*naccepted)/k
@@ -1359,13 +1403,15 @@ c     >           'max invariant XX mass =',amassainvmax,' GeV'
 
          endif
 **[[END WRITING OUTPUT]]
-         if (eventlimiter.eq.'unw') wnpoints = 1.d13
+         if (eventlimiter.eq.'unw') wnpoints = 1d13
          if (eventlimiter.eq.'unw'.and.hit.ge.npoints) goto 100
-         
+
          k=kbck
       enddo
- 100  continue
 
+!      print*,'tmax',tmax
+ 100  continue
+!      print*,'EVENTI BALORDI', counterg4
       call finalizestorage(istore)
       call exitrecola
       if (ord.ne.'born') then

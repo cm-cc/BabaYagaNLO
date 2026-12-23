@@ -1,0 +1,18 @@
+      subroutine bhq_tstt_all(ts,tt)
+      implicit none
+      double complex ts(*),tt(*)
+      double complex w(5300)
+      call bhq_tstt_001(w,ts,tt)
+      call bhq_tstt_002(w,ts,tt)
+      call bhq_tstt_003(w,ts,tt)
+      call bhq_tstt_004(w,ts,tt)
+      call bhq_tstt_005(w,ts,tt)
+      call bhq_tstt_006(w,ts,tt)
+      call bhq_tstt_007(w,ts,tt)
+      call bhq_tstt_008(w,ts,tt)
+      call bhq_tstt_009(w,ts,tt)
+      call bhq_tstt_010(w,ts,tt)
+      call bhq_tstt_011(w,ts,tt)
+      call bhq_tstt_012(w,ts,tt)
+      call bhq_tstt_013(w,ts,tt)
+      end

@@ -189,12 +189,12 @@
          bmi(2) = emin  - 0.01d0
          bma(2) = ebeam + 0.01d0!max(esig1,esig2)*2.d0 + 0.000001d0
 
-         bmi(3) =  -.1d0
+         bmi(3) =  -.01d0
          bma(3) =  zmax*radtodeg + .01d0
          bmi(4) =  -0.01d0!0.0d0*ebeam
          bma(4) =   bma(2)
-         bmi(5) =  -0.1d0!0.d0 * radtodeg - 0.01d0
-         bma(5) =   180.1d0! pi * radtodeg + 0.01d0
+         bmi(5) =  -0.01d0!0.d0 * radtodeg - 0.01d0
+         bma(5) =   180.01d0! pi * radtodeg + 0.01d0
 
          bmi(6) =  bmi(1)
          bma(6) =  bma(1)
@@ -209,11 +209,10 @@
          cccc = cos(pi-zmax)
          bmi(8) = sqrt(2.d0*emin*emin*(1.d0-bmin*bmin*cccc))
          uuu = ame
-         if (fs.eq.'mm') uuu = ammu
-         if (fs.eq.'pp') uuu = ampi
-         if (fs.eq.'pi') uuu = ampi
+         if (fs(1:1).eq.'m') uuu = ammu
+         if (fs(1:1).eq.'p') uuu = ampi
          bmi(8) = 2.d0*max(emin,uuu)
-         bmi(8) = 2.d0*uuu
+c         bmi(8) = 2.d0*uuu
          bma(8) = ecms
 
          bmi(9)  =  bmi(4)
@@ -266,17 +265,20 @@ c     .     /
          bma(17) =  1d0
          bmi(18) = -1d0
          bma(18) =  1d0
-         bmi(19) =  0.d0
-         if (fs.eq.'mm') then
-            bmi(19) = 4.d0*ammu*ammu
-         endif
-         if (fs.eq.'ee') then
-            bmi(19) = 4.d0*ame*ame
-         endif
-         if (fs.eq.'pp'.or.fs.eq.'pi') then
-            bmi(19) = 4.d0*ampi*ampi
-         endif
+c         bmi(19) =  0.d0
+c         if (fs(1:1).eq.'m') then
+c            bmi(19) = 4.d0*ammu*ammu
+c         endif
+c         if (fs(1:1).eq.'e') then
+c            bmi(19) = 4.d0*ame*ame
+c         endif
+c         if (fs(1:1).eq.'p') then
+c            bmi(19) = 4.d0*ampi*ampi
+c         endif
+
+         bmi(19) = bmi(8)*bmi(8)        
          bma(19) = ecmsnom**2
+         
 ! filling distr. components when entering the first time
          do k = 1,ndistr
             d = (bma(k) - bmi(k))/nbin
@@ -352,11 +354,19 @@ c         qb = qph(2,:)
       soglia = 0.d0
       if (qa(0).ge.soglia) then
          fun(4)  = qa(0)
-         fun(5) = radtodeg*acos(qa(3)/qa(0))
+         if (qa(0).gt.0.d0) then
+            fun(5) = radtodeg*acos(qa(3)/qa(0))
+         else
+            fun(5) = 0.d0
+         endif
       endif
       if (qb(0).ge.soglia) then
          fun(9)  = qb(0)
-         fun(10) = radtodeg*acos(qb(3)/qb(0))
+         if (qb(0).gt.0.d0) then
+            fun(10) = radtodeg*acos(qb(3)/qb(0))
+         else
+            fun(10) = 0.d0
+         endif
       endif
 
 *** CFR variables
@@ -441,6 +451,14 @@ c     .                            k,i+1,d,fun(k),bmi(k),bma(k)
       do k = 1,ndistr
          open(12,file=distname(k),status='unknown')
          do i=1, nbin
+c           tutti i bin normalizzati con lo stesso N (come per le 2D)
+            if (nccmn.gt.0) then
+               su  = distr(k,i*3-1)
+               su2 = distr(k,i*3)
+               s_distr(k,i*3-1) = su/dble(nccmn)
+               s_distr(k,i*3) = sqrt(abs((su2/dble(nccmn)
+     .              - (su/dble(nccmn))**2)/dble(nccmn)))
+            endif
             sezd  = s_distr(k,i*3-1)/(bma(k)-bmi(k))*nbin
             esezd = s_distr(k,i*3)  /(bma(k)-bmi(k))*nbin
             write(12,*)s_distr(k,i*3-2),sezd,esezd
@@ -476,84 +494,6 @@ c     .                            k,i+1,d,fun(k),bmi(k),bma(k)
 ****************************************************
 
       ifirst = 0
-      return
-      end
-cccccccccccccccccccccccccccccccccccccccccccccccccccccc
-      subroutine mostenergeticphoton(q,q1)
-      implicit double precision (a-h,o-z)
-      dimension q(40,0:3),q1(0:3)
-*  LEADING ENERGETIC PHOTON IS EXTRACTED
-      q1(0) = 0.d0
-      q1(1) = 0.d0
-      q1(2) = 0.d0
-      q1(3) = 0.d0
-
-ccc      if (q(1,0).lt.1.d-11) return
-C for backward compatibility with old ps-based BABAYAGA
-      if (q(1,0).lt.1.d-12.and.q(11,0).lt.1.d-12.and.
-     .     q(21,0).lt.1.d-12.and.q(31,0).lt.1.d-12) return
-
-      ENPHOT = Q(1,0)
-      ENHARD = ENPHOT
-      J=1
-*
-      DO I = 1,40
-         if (q(i,0).gt.0.d0) then
-            ENPHOT = Q(I,0)
-            IF (ENHARD.GE.ENPHOT) THEN
-               ENHARD = ENHARD
-            ELSE
-               J = I
-               ENHARD = ENPHOT
-            ENDIF
-         endif
-      ENDDO
-*
-      ENHARDL = ENHARD
-      JL = J
-*
-      if (j.gt.0) then
-         DO I = 0,3
-            Q1(I) = Q(J,I)
-         ENDDO
-      endif
-      return
-      end
-*****************************************
-      function get_dphi(p1,p2)
-      implicit double precision (a-h,o-z)
-      double precision p1(0:3),p2(0:3)
-! from ALPGEN
-      dphi = (p1(1)*p2(1)+p1(2)*p2(2))/
-     .     sqrt(p1(1)**2+p1(2)**2)/sqrt(p2(1)**2+p2(2)**2)
-      if (abs(dphi).gt.1.d0) then
-         dphi = dphi/abs(dphi)
-      endif
-      get_dphi = acos(dphi)
-      return
-      end
-***********************
-
-      function getphi_here(ppp)
-      implicit double precision (a-h,o-z)
-      dimension ppp(0:3)
-      parameter (pi = 3.141592653589793238462643383279502884197169399d0)
-      pm = sqrt(ppp(1)**2+ppp(2)**2+ppp(3)**2)
-      c  = ppp(3)/pm
-      s  = sqrt(1.d0-c**2)
-      if (s.eq.0.d0) then
-         getphi_here = 0.d0
-         return
-      else
-         arg = ppp(1)/pm/s
-*  avoiding numerical problems......
-         if (abs(arg).ge.1.d0) then
-            iarg = arg
-            arg  = iarg
-         endif
-         if (ppp(2).ge.0.d0) getphi_here = acos(arg)
-         if (ppp(2).lt.0.d0) getphi_here = 2.d0*pi-acos(arg)
-      endif
       return
       end
 cccccccccccccccccccccccccccccccccccccccccccccc
@@ -615,79 +555,7 @@ c
 
       return
       end
-************************************************
-      subroutine duefotonipiuenergetici_bck(q,q1,q2)
-      implicit real*8 (a-h,o-z)
-      dimension q(40,0:3),q1(0:3),q2(0:3)
-*
-*  LEADING ENERGETIC PHOTON IS EXTRACTED
-*
-        do i = 0,3
-           q1(i) = 0.d0
-           q2(i) = 0.d0
-        enddo
 
-        sum = 0.d0
-	do k=1,40
-          sum = sum + q(k,0)
-        enddo
-
-        if (sum.lt.1.d-11) return
-
-        ENPHOT = Q(1,0)
-        ENHARD = ENPHOT
-        J=1
-*
-        DO I = 1,40
-           ENPHOT = Q(I,0)
-           IF (ENHARD.GE.ENPHOT) THEN
-              ENHARD = ENHARD
-           ELSE
-              J = I
-              ENHARD = ENPHOT
-           ENDIF
-        ENDDO
-*
-        ENHARDL = ENHARD
-        JL = J
-*
-        if (j.gt.0) then
-           DO I = 0,3
-              Q1(I) = Q(J,I)
-           ENDDO
-        endif
-        j1 = j
-*
-*  NEXT-TO-LEADING ENERGETIC PHOTON IS EXTRACTED
-*
-      ENHARD = 0.D0
-      J = 0
-*
-      DO I = 1,40
-         IF (I.NE.JL) THEN
-*
-            ENPHOT = Q(I,0)
-            IF (ENHARD.GE.ENPHOT) THEN
-               ENHARD = ENHARD
-            ELSE
-               J = I
-               ENHARD = ENPHOT
-            ENDIF
-*
-         ENDIF
-      ENDDO
-*
-      ENHARD = ENHARD
-*
-      if (j.gt.0) then
-         DO I = 0,3
-            Q2(I) = Q(J,I)
-         ENDDO
-      endif
-      j2=j
-
-      return
-      end
 ***************************************************
       subroutine getmasstrack(ng,sqs,p1,p2,m2,m2trk)
       implicit double precision (a-h,m,o-z)
@@ -728,4 +596,3 @@ c      f1 = fforgetmasstrack
       fforgetmasstrack = (sqs - E1 - E2)**2 - tridot(p1+p2,p1+p2)
       return
       end
-

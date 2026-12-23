@@ -1,0 +1,44 @@
+c ---- routines.F, righe 206-221
+c$$$      
+c$$$      if((abs(x12).le.lim.or.
+c$$$     > abs(x13).le.lim.or.
+c$$$     > abs(x14).le.lim.or.
+c$$$     > abs(x15).le.lim.or.
+c$$$     > abs(x23).le.lim.or.
+c$$$     > abs(x24).le.lim.or.
+c$$$     > abs(x25).le.lim.or.
+c$$$     > abs(x34).le.lim.or.
+c$$$     > abs(x35).le.lim.or.
+c$$$     > abs(x45).le.lim)) then
+c$$$         ltint=1
+c$$$         quadevents=quadevents+1
+c$$$         iscoll=1
+c$$$         fscoll=1
+c$$$  endif
+
+c ---- routines.F, righe 294-302
+c$$$           spd = 1.d12
+c$$$           do k = 1,ng
+c$$$              q=qph(k,:)
+c$$$              c1=1/(q(1)**2+q(2)**2)
+c$$$              if(c1.le.spd) then
+c$$$                 spd=c1
+c$$$                 qind=k
+c$$$              endif
+c$$$  enddo
+
+c ---- routines.F, righe 789-801
+c$$$      write(543,'(1x,A,f25.16,f25.16,f25.16,f25.16)')'  p1 ',pin1
+c$$$      write(543,'(1x,A,f25.16,f25.16,f25.16,f25.16)')'  p2 ',pin2
+c$$$      write(543,'(1x,A,f25.16,f25.16,f25.16,f25.16)')'  p3 ',p1
+c$$$      write(543,'(1x,A,f25.16,f25.16,f25.16,f25.16)')'  p4 ',p2
+c$$$      if (nfot.gt.0) then
+c$$$         do k = 1,nfot
+c$$$            q(0) = qph(k,0)
+c$$$            q(1) = qph(k,1)
+c$$$            q(2) = qph(k,2)
+c$$$            q(3) = qph(k,3)
+c$$$            write(543,'(1x,i2,A,f25.16,f25.16,f25.16,f25.16)')k,' q ',q
+c$$$         enddo
+c$$$      endif
+

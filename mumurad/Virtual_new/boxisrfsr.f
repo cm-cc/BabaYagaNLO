@@ -3371,27 +3371,27 @@
       Z24_=p2p4*Z24_
       Z3_=Z4_ + Z3_ + Z24_ + Z19_ + Z17_ + Z43_ + Z39_
       Z3_=Z3_*Z58_
-      elmat=D3apx25epx14x34p0e0*Z23_ + D3apx25epx13x34p0e0*Z185_ + 
-     & D3apx15epx24x34p0e0*Z47_ + D3apx15epx23x34p0e0*Z10_ + 
-     & D33apx25epx14x34p0e0*Z60_ + D33apx25epx13x34p0e0*Z294_ + 
-     & D33apx15epx24x34p0e0*Z70_ + D33apx15epx23x34p0e0*Z267_ + 
-     & D2apx25epx14x34p0e0*Z40_ + D2apx25epx13x34p0e0*Z180_ + 
-     & D2apx15epx24x34p0e0*Z18_ + D2apx15epx23x34p0e0*Z49_ + 
-     & D23apx25epx14x34p0e0*Z33_ + D23apx25epx13x34p0e0*Z172_ + 
-     & D23apx15epx24x34p0e0*Z15_ + D23apx15epx23x34p0e0*Z32_ + 
-     & D22apx25epx14x34p0e0*Z123_ + D22apx25epx13x34p0e0*Z124_ + 
-     & D22apx15epx24x34p0e0*Z37_ + D22apx15epx23x34p0e0*Z13_ + 
-     & D1apx25epx14x34p0e0*Z89_ + D1apx25epx13x34p0e0*Z28_ + 
-     & D1apx15epx24x34p0e0*Z36_ + D1apx15epx23x34p0e0*Z34_ + 
-     & D13apx25epx14x34p0e0*Z87_ + D13apx25epx13x34p0e0*Z160_ + 
-     & D13apx15epx24x34p0e0*Z76_ + D13apx15epx23x34p0e0*Z11_ + 
-     & D12apx25epx14x34p0e0*Z56_ + D12apx25epx13x34p0e0*Z6_ + 
-     & D12apx15epx24x34p0e0*Z44_ + D12apx15epx23x34p0e0*Z7_ + 
-     & D11apx25epx14x34p0e0*Z12_ + D11apx25epx13x34p0e0*Z42_ + 
-     & D11apx15epx24x34p0e0*Z8_ + D11apx15epx23x34p0e0*Z9_ + 
-     & D0apx25epx14x34p0e0*Z20_ + D0apx25epx13x34p0e0*Z22_ + 
-     & D0apx15epx24x34p0e0*Z16_ + D0apx15epx23x34p0e0*Z5_ + 
-     & D00apx25epx14x34p0e0*Z29_ + D00apx25epx13x34p0e0*Z14_ + 
+      elmat=D3apx25epx14x34p0e0*Z23_ + D3apx25epx13x34p0e0*Z185_ +
+     & D3apx15epx24x34p0e0*Z47_ + D3apx15epx23x34p0e0*Z10_ +
+     & D33apx25epx14x34p0e0*Z60_ + D33apx25epx13x34p0e0*Z294_ +
+     & D33apx15epx24x34p0e0*Z70_ + D33apx15epx23x34p0e0*Z267_ +
+     & D2apx25epx14x34p0e0*Z40_ + D2apx25epx13x34p0e0*Z180_ +
+     & D2apx15epx24x34p0e0*Z18_ + D2apx15epx23x34p0e0*Z49_ +
+     & D23apx25epx14x34p0e0*Z33_ + D23apx25epx13x34p0e0*Z172_ +
+     & D23apx15epx24x34p0e0*Z15_ + D23apx15epx23x34p0e0*Z32_ +
+     & D22apx25epx14x34p0e0*Z123_ + D22apx25epx13x34p0e0*Z124_ +
+     & D22apx15epx24x34p0e0*Z37_ + D22apx15epx23x34p0e0*Z13_ +
+     & D1apx25epx14x34p0e0*Z89_ + D1apx25epx13x34p0e0*Z28_ +
+     & D1apx15epx24x34p0e0*Z36_ + D1apx15epx23x34p0e0*Z34_ +
+     & D13apx25epx14x34p0e0*Z87_ + D13apx25epx13x34p0e0*Z160_ +
+     & D13apx15epx24x34p0e0*Z76_ + D13apx15epx23x34p0e0*Z11_ +
+     & D12apx25epx14x34p0e0*Z56_ + D12apx25epx13x34p0e0*Z6_ +
+     & D12apx15epx24x34p0e0*Z44_ + D12apx15epx23x34p0e0*Z7_ +
+     & D11apx25epx14x34p0e0*Z12_ + D11apx25epx13x34p0e0*Z42_ +
+     & D11apx15epx24x34p0e0*Z8_ + D11apx15epx23x34p0e0*Z9_ +
+     & D0apx25epx14x34p0e0*Z20_ + D0apx25epx13x34p0e0*Z22_ +
+     & D0apx15epx24x34p0e0*Z16_ + D0apx15epx23x34p0e0*Z5_ +
+     & D00apx25epx14x34p0e0*Z29_ + D00apx25epx13x34p0e0*Z14_ +
      & D00apx15epx24x34p0e0*Z21_ + D00apx15epx23x34p0e0*Z3_
 
 *** STATS: original	44P 35269M 6056A : 41413

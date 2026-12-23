@@ -1,5 +1,4 @@
 EXP= DEFAULT
-
 DEXP=
 ifneq ($(EXP),DEFAULT)
 DEXP=-D$(EXP)
@@ -52,14 +51,25 @@ ifeq ($(RECOLA),-DRECOLA)
   LIBFILES += $(RCLDIR)/lib/librecola.a
 endif
 
+BHDIR  = eerad/virtual
+BHSRC  = $(wildcard $(BHDIR)/bh_tstt_*.F)
+BHOBJ  = $(notdir $(BHSRC:.F=.o))
+# --- virtuale in quadrupla per i punti periferici del bhabha radiativo
+
+QDIR   = eerad/virtual_quad
+QSRC   = $(wildcard $(QDIR)/bh_tstt_*.F)
+QOBJ   = $(patsubst $(QDIR)/bh_tstt_%.F,bhq_tstt_%.o,$(QSRC))
+
 EXE = babayaga$(EXP)
 
 PAWyn =
 PAW =
 CERNLIB =
 
+# --- compilatore per le parti in quadrupla precisione (tutto real*8 -> real*16)
+F77Q = gfortran -freal-8-real-16 
+F77  = gfortran
 
-F77 = gfortran
 CC  = gcc
 # tune for your processor
 FFLAGS = 
@@ -72,8 +82,6 @@ endif
 
 CFLAGS=$(FFLAGS)
 
-# FFLAGS = -Wall -Wextra -fcheck=all -finit-real=snan -finit-integer=-999 -finit-logical=true\
-# 	-fbacktrace -g -O0
 
 ## C ranlux optimizations, AVX2 faster but only on recent CPUS, SSE2 slower but present on
 ## any neowulf node. If both are specified, -DSSE2 is ignored (and won't run on old neowulf nodes).
@@ -97,43 +105,63 @@ OBJECTS = gen_events.o initcloseby.o cuts.o sv.o matrix_model.o mapmomenta.o loo
           routines.o sampling.o phasespace.o distributions.o $(VPHLMNT).o\
           hadr5n16.o hadr5n09.o hadr5x23.o userinterface.o intpl.o Rteubner.o\
           hadr5n17.o hadr5n12.o c_rnlx_interface.o ranlux_common.o ranlxd.o ranlxs.o recola_int.o\
-          hard_ampl.o pent.o storage.o muemuegg.o ALPHA.o approximations.o
+          hard_ampl.o pent.o storage.o muemuegg.o ALPHA.o $(BHOBJ)\
+          bhquad.o rbh.o bhqborn.o bhqsoft.o bhqlt.o $(QOBJ)
 
-F77 += $(FFLAGS)
+F77  += $(FFLAGS)
+F77Q += $(FFLAGS)
 
-default: $(EXE)
+#	Recola/collier/looptools as sarting compilation, then parallel compilation
+NJOBS ?= 
+
+EXTTARGETS =
+ifeq ($(LT),-DLOOPTOOLS)
+  EXTTARGETS += looptools
+endif
+ifeq ($(COLLIER),-DCOLLIER)
+  EXTTARGETS += collier
+endif
+ifeq ($(RECOLA),-DRECOLA)
+  EXTTARGETS += recola
+endif
+
+.PHONY: default
+default:
+	@for t in $(EXTTARGETS); do $(MAKE) $$t || exit 1; done
+	$(MAKE) -j$(NJOBS) $(EXE)
 
 SAVEDIR = release
 RELEASEDIR = BabaYaga
+PACKFILES = Makefile README.md reference.txt shared.F \
+        main.F loops.F gen_events.F commonmain.F cuts.F sv.F matrix_model.F mapmomenta.F vpol_novosibirsk.dat \
+        routines.F invariants.h sampling.F phasespace.F distributions.F $(VPHLMNT).F \
+        hadr5n16.F hadr5n09.F userinterface.F intpl.F Rteubner.F strong2020common.F driver_gen_events.F \
+        hadr5n17.F hadr5n12.F hadr5x23.F hard_ampl.F interface.F ffpi.F initcloseby.F \
+        recola_int.F storage.F dalhadshigh17.F dalhadslow17.F dalhadt17.F prm.f \
+        vpol_all_bare_sum_v2.9.dat vpol_bare_lept_v2.9.dat muemuegg.F muemuegg-plus.f eeeegg-frm.f pent.F ALPHA.F \
+        bhquad.F
+PACKOPT = test_channels.sh
 pack: # use only to release BABAYAGA
-	mkdir -p $(RELEASEDIR)/form &&\
-	mkdir -p $(RELEASEDIR)/ffpi-models/ &&\
-	mkdir -p $(RELEASEDIR)/c_ranlux &&\
-	mkdir -p $(RELEASEDIR)/collier/ &&\
-	mkdir -p $(RELEASEDIR)/$(RCLDIR)/ &&\
-	cp -ra oneloop/ $(RELEASEDIR)/oneloop &&\
-	cp -ra LoopTools-$(LTVER)-clean/ $(RELEASEDIR)/LoopTools-$(LTVER) &&\
-	cp -ra LoopTools-$(LTVER)-clean/ $(RELEASEDIR)/LoopTools-$(LTVER)-clean &&\
-	cp -ra $(CLLDIR)-clean/ $(RELEASEDIR)/$(CLLDIR) &&\
-	cp -ra $(RCLDIR)-clean/* $(RELEASEDIR)/$(RCLDIR)/ &&\
-	cp -ra $(CLLDIR)-clean/ $(RELEASEDIR)/$(CLLDIR)-clean/ &&\
-	cp -ra $(RCLDIR)-clean/ $(RELEASEDIR)/$(RCLDIR)-clean/ &&\
-	cp -ra pipirad/ mumurad/ eerad/ pions/ $(RELEASEDIR)/ &&\
-        cp -r input_rad Makefile README.md test_channels.sh reference.txt shared.F\
-        main.F loops.F gen_events.F commonmain.F cuts.F sv.F matrix_model.F mapmomenta.F vpol_novosibirsk.dat\
-        routines.F invariants.h sampling.F phasespace.F distributions.F $(VPHLMNT).F\
-        hadr5n16.F hadr5n09.F userinterface.F intpl.F Rteubner.F strong2020common.F driver_gen_events.F\
-        hadr5n17.F hadr5n12.F hadr5x23.F hard_ampl.F interface.F ffpi.F initcloseby.F\
-        recola_int.F storage.F dalhadshigh17.F dalhadslow17.F dalhadt17.F dalhadthigh17.F prm.f approximations.F\
-        vpol_all_bare_sum_v2.9.dat vpol_bare_lept_v2.9.dat muemuegg.F muemuegg-plus.f eeeegg-frm.f pent.F ALPHA.F\
-        $(RELEASEDIR) &&\
-	cp form/*.[fF] $(RELEASEDIR)/form/ &&\
-	cp c_ranlux/* $(RELEASEDIR)/c_ranlux/ &&\
-	mkdir $(SAVEDIR) ;\
-	tar cjvf $(SAVEDIR)/babayaga.tar.bz2 $(RELEASEDIR)/ &&\
 	rm -rf $(RELEASEDIR)
+	mkdir -p $(RELEASEDIR)/form $(RELEASEDIR)/c_ranlux $(RELEASEDIR)/collier $(RELEASEDIR)/recolas $(SAVEDIR)
+	cp -ra oneloop pipirad mumurad eerad pions input_rad old_routines $(RELEASEDIR)/
+	cp -ra $(LTDIR) $(RELEASEDIR)/
+	cp -ra $(CLLDIR) $(RELEASEDIR)/collier/
+	cp -ra $(RCLDIR) $(RELEASEDIR)/recolas/
+	cd $(RELEASEDIR) && rm -rf $(LTDIR)/lib64/ $(LTDIR)/bin/ $(LTDIR)/build/ $(LTDIR)/build$(QUAD)/ \
+	  $(LTDIR)/makefile $(LTDIR)/include/ \
+	  $(CLLDIR)/build/ $(CLLDIR)/modules/* $(CLLDIR)/include/ $(CLLDIR)/collierC*.cmake \
+	  $(CLLDIR)/lib/ $(CLLDIR)/libcollier.a $(RCLDIR)/lib/ $(RCLDIR)/build/ $(RCLDIR)/librecola.a
+	cp $(PACKFILES) $(RELEASEDIR)/
+	for f in $(PACKOPT); do if [ -e $$f ]; then cp $$f $(RELEASEDIR)/; else echo "pack: $$f non trovato, saltato"; fi; done
+	cp form/*.[fF] $(RELEASEDIR)/form/
+	cp c_ranlux/* $(RELEASEDIR)/c_ranlux/
+	find $(RELEASEDIR) \( -name '*.o' -o -name '*.a' -o -name '*.so' -o -name '*~' -o -name '#*#' \) -type f -delete
+	tar cjf $(SAVEDIR)/babayaga.tar.bz2 $(RELEASEDIR)/
+	rm -rf $(RELEASEDIR)
+	@echo "package $(SAVEDIR)/babayaga.tar.bz2 saved"
 clean:
-	rm -f $(OBJECTS) *.o *.a
+	rm -f $(filter-out muemuegg.o, $(OBJECTS) $(wildcard *.o)) *.a
 deepclean:
 	rm -rf $(OBJECTS) *.o *.a *.so $(EXE) $(EXE)full *~ form/*~ $(LTDIR)/lib64/ $(LTDIR)/bin/ $(LTDIR)/build/ $(LTDIR)/makefile $(LTDIR)/include/ $(LTDIR)/build$(QUAD)/ $(CLLDIR)/build/ $(CLLDIR)/modules/* $(CLLDIR)/include/ $(CLLDIR)/collierC*.cmake $(CLLDIR)/lib/ $(CLLDIR)/lib/libcollier.a $(RCLDIR)/lib/ $(RCLDIR)/build/ $(CLLDIR)/libcollier.a $(RCLDIR)/librecola.a
 
@@ -158,10 +186,12 @@ initcloseby.o: initcloseby.F commonmain.F $(EXTRADEPS) collier
 	$(F77) -c $(COLLIER) $(CLLMOD) initcloseby.F
 cuts.o: cuts.F $(EXTRADEPS) strong2020common.F
 	$(F77) $(DEXP) -c cuts.F
-matrix_model.o: matrix_model.F form/formme.F form/ee3gexact.F form/borngg.F form/formmemm.F pipirad/hard/*.F $(EXTRADEPS) $(MMLP_DEPS)
+matrix_model.o: matrix_model.F form/formme.F form/ee3gexact.F form/borngg.F form/formmemm.F $(EXTRADEPS) $(MMLP_DEPS)
 	$(F77) -c matrix_model.F
-sv.o: sv.F $(EXTRADEPS) Makefile  collier
+sv.o: sv.F $(EXTRADEPS) Makefile collier $(BHDIR)/bhkin.h $(BHDIR)/decl.F \
+        $(BHDIR)/decl_collier.F $(BHDIR)/pv_collier.F $(BHDIR)/def_ciso.F $(BHDIR)/def_me.F
 	$(F77) -c $(COLLIER) $(CLLMOD) $(QUADTYPE) sv.F
+
 2loop.o: 2loop.F $(EXTRADEPS)
 	$(F77) -c 2loop.F
 hplog.o: 2loop/hplog.F $(EXTRADEPS)
@@ -169,7 +199,7 @@ hplog.o: 2loop/hplog.F $(EXTRADEPS)
 userinterface.o: userinterface.F $(EXTRADEPS) collier
 	$(F77) $(DEXP) $(RECOLA) -c userinterface.F
 phasespace.o: phasespace.F $(EXTRADEPS) strong2020common.F
-	$(F77) -c $(DEXP) phasespace.F
+	$(F77) -c phasespace.F
 storage.o: storage.F $(EXTRADEPS)
 	$(F77) -c storage.F
 hadr5n16.o: hadr5n16.F $(EXTRADEPS)
@@ -210,8 +240,22 @@ hard_ampl.o: hard_ampl.F $(EXTRADEPS)
 	$(F77) -c hard_ampl.F
 pent.o: pent.F $(EXTRADEPS) $(LTDIR)/lib64/libooptools$(QUAD).a $(MMLP_DEPS)
 	$(F77) -c $(LT) $(LTINC) $(QUADTYPE) pent.F
-approximations.o: approximations.F $(EXTRADEPS)
-	$(F77) -c approximations.F
+bh_tstt_%.o: $(BHDIR)/bh_tstt_%.F $(BHDIR)/bhkin.h
+	$(F77) -I$(BHDIR) -c $<
+# --- quadrupla: tutto promosso a real*16
+bhq_tstt_%.o: $(QDIR)/bh_tstt_%.F $(QDIR)/bhkin.h
+	$(F77Q) -I$(QDIR) -c $< -o $@
+rbh.o: $(QDIR)/rbh.F $(QDIR)/bhkin.h $(QDIR)/pvunpack.F $(QDIR)/def_ciso.F $(QDIR)/def_me.F $(QDIR)/npv.h
+	$(F77Q) -ffixed-line-length-none -I$(QDIR) -c $(QDIR)/rbh.F -o rbh.o
+bhquad.o: bhquad.F $(BHDIR)/pvpack.F $(BHDIR)/pv_collier.F $(QDIR)/npv.h collier
+	$(F77) -c $(COLLIER) $(CLLMOD) bhquad.F
+
+bhqlt.o: $(QDIR)/bhqlt.F $(QDIR)/ltq_std.F $(QDIR)/decl_ltq.F $(BHDIR)/pvpack.F $(QDIR)/npv.h
+	$(F77) -c $(LTINC) $(QUADTYPE) -I. $(QDIR)/bhqlt.F -o bhqlt.o
+bhqborn.o: $(QDIR)/bhqborn.F
+	$(F77Q) -ffixed-line-length-none -I. -c $(QDIR)/bhqborn.F -o bhqborn.o
+bhqsoft.o: $(QDIR)/bhqsoft.F
+	$(F77Q) -c $(QDIR)/bhqsoft.F -o bhqsoft.o
 
 # lightweight ALPHA version, by Mauro Moretti
 ALPHA.o: ALPHA.F prm.f

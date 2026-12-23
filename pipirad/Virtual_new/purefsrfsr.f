@@ -13,11 +13,11 @@
      & kp4)
       Z8_=1/(kp3*kp4**2*me4*mp2 + 2*p1p2*kp3*kp4**2*me2*mp2 + p1p2**2*
      & kp3*kp4**2*mp2)
-      Z9_=1/(kp3*kp4**2*me4*mp2*x45 + 2*p1p2*kp3*kp4**2*me2*mp2*x45 + 
+      Z9_=1/(kp3*kp4**2*me4*mp2*x45 + 2*p1p2*kp3*kp4**2*me2*mp2*x45 +
      & p1p2**2*kp3*kp4**2*mp2*x45)
       Z10_=1/(kp3**2*kp4*me4*mp2 + 2*p1p2*kp3**2*kp4*me2*mp2 + p1p2**2*
      & kp3**2*kp4*mp2)
-      Z11_=1/(kp3**2*kp4*me4*mp2*x35 + 2*p1p2*kp3**2*kp4*me2*mp2*x35 + 
+      Z11_=1/(kp3**2*kp4*me4*mp2*x35 + 2*p1p2*kp3**2*kp4*me2*mp2*x35 +
      & p1p2**2*kp3**2*kp4*mp2*x35)
       Z12_=p3p4*kp4
       Z13_=kp4*kp3
@@ -1175,21 +1175,21 @@
       Z13_=1.D0/4.D0*Z27_ + 1.D0/2.D0*Z13_ + Z21_
       Z13_=p1p3*Z13_
       Z12_=Z13_ + Z15_ + Z19_ + 1.D0/2.D0*Z12_
-      elmat= - D2appx120x34x45p0pp*Z16_ - D2appx120x34x35p0pp*Z16_ - 
-     & D23appx120x34x45p0pp*Z39_ - D23appx120x34x35p0pp*Z39_ - 
-     & D22appx120x34x45p0pp*Z30_ - D22appx120x34x35p0pp*Z30_ + 
-     & D1appx120x34x45p0pp*Z60_ + D1appx120x34x35p0pp*Z37_ + 
-     & D13appx120x34x45p0pp*Z64_ + D13appx120x34x35p0pp*Z52_ + 
-     & D12appx120x34x45p0pp*Z79_ + D12appx120x34x35p0pp*Z29_ + 
-     & D11appx120x34x45p0pp*Z17_ + D11appx120x34x35p0pp*Z23_ + 
-     & D00appx120x34x45p0pp*Z57_ + D00appx120x34x35p0pp*Z57_ + 
+      elmat= - D2appx120x34x45p0pp*Z16_ - D2appx120x34x35p0pp*Z16_ -
+     & D23appx120x34x45p0pp*Z39_ - D23appx120x34x35p0pp*Z39_ -
+     & D22appx120x34x45p0pp*Z30_ - D22appx120x34x35p0pp*Z30_ +
+     & D1appx120x34x45p0pp*Z60_ + D1appx120x34x35p0pp*Z37_ +
+     & D13appx120x34x45p0pp*Z64_ + D13appx120x34x35p0pp*Z52_ +
+     & D12appx120x34x45p0pp*Z79_ + D12appx120x34x35p0pp*Z29_ +
+     & D11appx120x34x45p0pp*Z17_ + D11appx120x34x35p0pp*Z23_ +
+     & D00appx120x34x45p0pp*Z57_ + D00appx120x34x35p0pp*Z57_ +
      & C2apx45x12p0p*Z95_ + C2apx35x12p0p*Z95_ + C22apx45x12p0p*Z103_
      &  + C22apx35x12p0p*Z103_ - C1ax34x120ppp*Z103_ + C1apx45x12p0p*
      & Z88_ + C1apx450p0p*Z89_ + C1apx35x12p0p*Z45_ + C1apx350p0p*Z46_
      &  + C12apx45x12p0p*Z24_ + C12apx35x12p0p*Z26_ + C12a0x34x12ppp*
-     & Z22_ + C11ax34x120ppp*Z18_ - C11apx45x12p0p*Z14_ - 
-     & C11apx35x12p0p*Z20_ + C0apx45x12p0p*Z86_ + C0apx35x12p0p*Z86_ + 
-     & C0appx34p0p*Z28_ + C00apx45x12p0p*Z33_ + C00apx35x12p0p*Z35_ + 
+     & Z22_ + C11ax34x120ppp*Z18_ - C11apx45x12p0p*Z14_ -
+     & C11apx35x12p0p*Z20_ + C0apx45x12p0p*Z86_ + C0apx35x12p0p*Z86_ +
+     & C0appx34p0p*Z28_ + C00apx45x12p0p*Z33_ + C00apx35x12p0p*Z35_ +
      & C00a0x34x12ppp*Z43_ + B0ax450p*Z31_ + B0ax350p*Z38_ + B0ax34pp*
      & Z25_ + B0ap0p*Z36_ + A0ap*Z12_
 

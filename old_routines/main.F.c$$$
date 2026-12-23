@@ -1,0 +1,36 @@
+c ---- main.F, righe 599-605
+c$$$         if(icut.eq.0) then
+c$$$            if(abs(p1(0)-p2(0))/ecmsnom.le.0.1d0) then
+c$$$            print*,p1
+c$$$            print*,p2
+c$$$            print*,' '
+c$$$         endif
+c$$$         endif
+
+c ---- main.F, righe 676-680
+c$$$               print*,'evento'
+c$$$               print*,p1
+c$$$               print*,p2
+c$$$               print*,qph(1,:)
+c$$$               print*,' '
+
+c ---- main.F, righe 766-777
+c$$$
+c$$$         if ((bhsvbad(sdif,1d300).or.bhsvbad(emtx,1d300).or.
+c$$$     >       bhsvbad(sv,1d300).or.bhsvbad(w,1d300).or.
+c$$$     >       bhsvbad(phsp,1d300)).and.ie.eq.0) then
+c$$$            print*,'NANDBG k,ng',k,ng
+c$$$            print*,'NANDBG sdif,emtx,sv',sdif,emtx,sv
+c$$$            print*,'NANDBG w,phsp',w,phsp
+c$$$            print*,'NANDBG p1',p1
+c$$$            print*,'NANDBG p2',p2
+c$$$            print*,'NANDBG q1',qph(1,:)
+c$$$            print*,'NANDBG q2',qph(2,:)
+c$$$         endif
+
+c ---- main.F, righe 945-948
+c$$$                  if (icalc.eq.1.and.ie.eq.0) then
+c$$$                     call distributions(weightunw*fmax,k-nsearch,p1cut
+c$$$     >                    ,p2cut,qphcut)
+c$$$                  endif
+

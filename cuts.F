@@ -24,6 +24,9 @@
        double precision thav
       common/xsecfb/thav
       logical condin,thereisoneinside
+      logical chinm,chinp
+      integer ichtag
+      common/chargedtag/ichtag
 
       thmine = thmin
       thmaxe = thmax
@@ -40,16 +43,28 @@
       thm = acos(cm)
       thp = acos(cp)
 
-!!!!!!!!!!CUT ON CHARGED FS LEPTONS
-      if (thm.lt.thmine.or.thm.gt.thmaxe) return
-      if (thp.lt.thminp.or.thp.gt.thmaxp) return
-
-!!!!!!!!!!CUT ON CHARGED ENERGY
-      if(p1(0).le.emin) return
-      if(p2(0).le.emin) return
+!!!!!!!!!!CUT ON CHARGED FS LEPTONS (ANGLE AND ENERGY)
+!     a track is "inside" if it is in its angular range and E > emin
+      chinm = (thm.ge.thmine.and.thm.le.thmaxe).and.(p1(0).gt.emin)
+!     Convenzione upstream (e+ speculare, [pi-thmax,pi-thmin]):
+!     chinp = (thp.ge.thminp.and.thp.le.thmaxp).and.(p2(0).gt.emin)
+      chinp = (thp.ge.thminp.and.thp.le.thmaxp).and.(p2(0).gt.emin)
+!     chtag = 1: both tracks inside   (double tagging)
+!             2: at least one inside (single tagging)
+!             3: none inside         (no tagging)
+      if (ichtag.eq.1) then
+         if (.not.(chinm.and.chinp)) return
+      elseif (ichtag.eq.2) then
+         if (.not.(chinm.or.chinp)) return
+      elseif (ichtag.eq.3) then
+         if (chinm.or.chinp) return
+      else
+         print*,'chtag must be 1, 2 or 3, found ',ichtag
+         stop
+      endif
 
 !!!!!!!!!!CUT ON SIGNAL PHOTON (ANGLE AND EMIN)
-      if(fs.eq.'mr'.or.fs.eq.'pr') then
+      if(fs.eq.'er'.or.fs.eq.'mr'.or.fs.eq.'pr') then
          thereisoneinside = .false.
          if (qph(1,0).gt.0.d0) then
             do k = 1,40
@@ -103,43 +118,6 @@ c$$$
       integer inside(40)
       common/cutsggcmn/qphtot,p1inside,p2inside,p1rad,p2rad,
      .     nph,npairs,inside,n_inside,icutgg
-c$$$      if (ng.eq.0) then
-c$$$         call cuts(p1,p2,qph,icut)
-c$$$         return
-c$$$      endif
-c$$$*     **************************
-c$$$*     below only for ng > 0
-c$$$      icut   = 1 ! event rejected
-c$$$      nph    = ng + 2
-c$$$      npairs = (nph)*(nph-1)/2
-c$$$      qphtot(1,:) = p1
-c$$$      qphtot(2,:) = p2
-c$$$
-c$$$      do k = 1,ng
-c$$$         qphtot(k+2,:) = qph(k,:)
-c$$$      enddo
-c$$$
-c$$$      ip = 0
-c$$$      icuttot = 0
-c$$$      do ka = 1,nph-1
-c$$$         do kb = ka+1,nph
-c$$$            ip = ip + 1
-c$$$            q1 = qphtot(ka,:)
-c$$$            q2 = qphtot(kb,:)
-c$$$            call cuts(q1,q2,qph,icuttmp)
-c$$$            icuttot = icuttot + icuttmp
-c$$$c            icutvec(ip) = icuttmp
-c$$$
-c$$$c            if (icuttmp.eq.0) then
-c$$$c               icut = 0
-c$$$c               return
-c$$$c            endif
-c$$$
-c$$$        enddo
-c$$$      enddo
-c$$$c      if (ng.gt.0.and.icuttot.lt.npairs.and.icutvec(1).ne.0)
-c$$$c     .     print*,icutvec
-c$$$  if (icuttot.lt.npairs) icut = 0
 
 c      better to implement cuts on single photons, and then maybe on pairs
 

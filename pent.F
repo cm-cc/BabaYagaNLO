@@ -1,7 +1,7 @@
       subroutine setwarningLT
 #ifdef LOOPTOOLS
 #include "looptools.h"
-      call setwarndigits(40) 
+      call setwarndigits(40)
 #endif
       return
       end
@@ -460,7 +460,7 @@
 *************GVMD COMMON
         common/gvmdrad/indexnores
         integer indexnores
-        
+
         virtual=(0.d0,0.d0)
 	e2 = 4.d0*pi*alpha
 	e6 = e2*e2*e2
@@ -515,7 +515,7 @@
 	if(iffpi.gt.0) then
 		call ffpi(s,ffpifs,ffpifs2)
 		call ffpi(s1,ffpiis,ffpiis2)
-	endif	
+	endif
 
         Cffpiis=CONJG(ffpiis)
         Cffpifs=CONJG(ffpifs)
@@ -531,7 +531,7 @@
 
 	ffpifs=ffpifs*vpolc(s)
         Cffpifs=Cffpifs*CONJG(vpolc(s))
-        
+
         ffpiis2=ffpiis*Cffpiis
         ffpifs2=ffpifs*Cffpifs
 ****************
@@ -743,14 +743,14 @@
 	external qdot
         external dotq
         real*16 dotq,qdot
-        
+
         real*8 elmatisrd
         complex*16 elmatifid
 	complex*32 elmat,elmat1,elmat2,elmati,elmatf
 	character*2 fs
 	character*3 ifc
 	common/finalstate/fs
-	
+
 	real*8 deltauv,lambda2,mu2dim,m2min
 	common/loop/deltauv,lambda2,mu2dim,m2min
 
@@ -760,19 +760,19 @@
 
 	integer ier
 	double precision routing(5), average
-	
+
 
         external vpolc
         double complex vpolc,alphar
-        
-        common/ialpharunning/iarun 
-        integer iarun 	
-        
+
+        common/ialpharunning/iarun
+        integer iarun
+
 	integer i
 
         common/lt/ltint,quadevents,ilt
         integer ltint,quadevents,ilt
-        
+
 	common/softphotonmass/phmass
 	real*8 phmass
 
@@ -798,7 +798,7 @@
         Complex*32 B0ax34pp,C0appx34pm1p
         Complex*32 DB0apm1p
         re =(1.q0,0.q0)
-        
+
 	e2 = 4.d0*pi*alpha
 	e6 = e2*e2*e2
 	ame2=(ame*1.q0)*(ame*1.q0)*re
@@ -813,7 +813,7 @@
         pt3=p3
         pt4=p4
 
-        
+
         call shellquad(p1,p2,p3,p4,q,p1q,p2q,p3q,p4q,qq)
 
         p1p2 = qdot(p1q,p2q)*re
@@ -841,22 +841,22 @@
 **************
 	ffpifs=(1.d0,0.d0)
 	ffpifs2=1.d0
-        
+
 	ffpiis=(1.d0,0.d0)
 	ffpiis2=1.d0
 	s=2.d0*(ame**2+p1p2)
 	s1=2.d0*(ampi**2+p3p4)
 	if(iffpi.gt.0) then
 
-		call ffpi(s,ffpifs,ffpifs2) 
+		call ffpi(s,ffpifs,ffpifs2)
 		call ffpi(s1,ffpiis,ffpiis2)
-	        
-	endif	
 
-******ALPHA RUNNING	
+	endif
+
+******ALPHA RUNNING
 	ffpiis=ffpiis*vpolc(s1)
 	ffpiis2=ffpiis*CONJG(ffpiis)
-	
+
 	ffpifs=ffpifs*vpolc(s)
 	ffpifs2=ffpifs*CONJG(ffpifs)
 ****************
@@ -868,11 +868,11 @@
            zmu2dim=mu2dim*1.q0
 #ifdef LOOPTOOLS
 	 call ltini
-	 call setdelta(zdeltauv)                                                                                                                                                       
+	 call setdelta(zdeltauv)
          call setmudim(zmu2dim)
-         call setlambda(zphmass2) 
+         call setlambda(zphmass2)
          call setwarningLT
-#endif   
+#endif
         endif
 
         m1       = sqrt(mq)
@@ -883,11 +883,11 @@
         A0ap     = A0C(mp2)
 
         A0am1    = A0C(mq)
-        
+
         B0ax34pp = B0C(x34,mp2,mp2)
 
         B0appm1  = B0C(mp2,mp2,mq)
-        
+
         DB0apm1p = DB0C(mp2,mq,mp2)
 
         C0appx34pm1p = C0C(mp2,mp2,x34,mp2,mq,mp2)
@@ -895,23 +895,23 @@
 #endif
 
         include 'pipirad/gvmd/mixedfsrisrtot_isr.f'
-        
+
         virtual = elmat1*ffpiis2
 
         include 'pipirad/gvmd/mixedfsrisrtot_fsr.f'
-        
+
         virtual=virtual+elmat2*ffpiis*CONJG(ffpifs)
 
 ***************CT_s factorise over born (ISR), so here we have (|M_ISR^0|^2+M_ISR^0 x M_FSR^{0,\dagger})*dzphi****
 ******************************************************************************************************************
 ***************REMARK: THE CT_S FOR THE POINT LIKE PART ARE EVALUATED IN CT_PR EXPLOITING THE EXISTING************
-******************************************POINTLIKE CALCULATION***************************************************        
+******************************************POINTLIKE CALCULATION***************************************************
 
         call ISR_pr(p1,p2,p3,p4,q,elmatisrd,qph)
 
         call IFI_pr(p1,p2,p3,p4,q,elmatifid,qph)
 
-        
+
         dzphi = (2.q0*B0appm1+(4.q0*mp2-mq)*DB0apm1p)
 
 **************TO MATCH THE FACTOR IN LOOPS
@@ -960,7 +960,7 @@
 	character*2 fs
 	character*3 ifc
 	common/finalstate/fs
-	
+
 	real*8 deltauv,lambda2,mu2dim,m2min
 	common/loop/deltauv,lambda2,mu2dim,m2min
 
@@ -970,19 +970,19 @@
 
 	integer ier
 	double precision routing(5), average
-	
+
 
         external vpolc
         double complex vpolc,alphar
-        
-        common/ialpharunning/iarun 
-        integer iarun 	
-        
+
+        common/ialpharunning/iarun
+        integer iarun
+
 	integer i
 
         common/lt/ltint,quadevents,ilt
         integer ltint,quadevents,ilt
-        
+
 	common/softphotonmass/phmass
 	real*8 phmass
 
@@ -1019,7 +1019,7 @@
         complex*32 Dijm(7)
         complex*32 D0m
 
-        
+
         Complex*32 A0ap,A0am1,B0appm1
         Complex*32 B0ax34pp,C0appx34pm1p
         Complex*32 B0ax35pm1,B0ax45pm1
@@ -1029,24 +1029,24 @@
         Complex*32 C1apx350pm1p,C2apx350pm1p,C00apx350pm1p
         Complex*32 C11apx350pm1p,C12apx350pm1p,C22apx350pm1p
         Complex*32 C00apx12x35m1pp,C12apx12x35m1pp,C0apx12x35m1pp
-        
+
         Complex*32 C0apx450pm1p
         Complex*32 C1apx450pm1p,C2apx450pm1p,C00apx450pm1p
         Complex*32 C11apx450pm1p,C12apx450pm1p,C22apx450pm1p
 
-       
+
         Complex*32 C0apx12x45m1pp,C1apx12x45m1pp,C1ax45x12pm1pp
         Complex*32 C00apx12x45m1pp,C11apx12x45m1pp,C11ax45x12pm1pp
         Complex*32 C12apx12x45m1pp
 
         Complex*32 C0ax45x12pm1pp,C00ax45x12pm1pp,C12ax45x12pm1pp
 
-        
+
         Complex*32 C0apx45x12pm1p,C2apx45x12pm1p,C2ax45px12pm1p
         Complex*32 C00apx45x12pm1p,C22apx45x12pm1p
         Complex*32 C22ax45px12pm1p
 
-        
+
         Complex*32 C0ax35x12pm1pp,C1apx12x35m1pp,C1ax35x12pm1pp
         Complex*32 C00ax35x12pm1pp,C11apx12x35m1pp,C11ax35x12pm1pp
         Complex*32 C12ax35x12pm1pp
@@ -1055,12 +1055,12 @@
         Complex*32 C00apx35x12pm1p,C22apx35x12pm1p
         Complex*32 C22ax35px12pm1p
 
-        
+
 !!!!!!!!!!BOX
 
         Complex*32 D0appx120x34x35pm1pp,D2app0x12x34x35pm1pp
         Complex*32 D3app0x12x34x35pm1pp,D00app0x12x34x35pm1pp
-        Complex*32 D33app0x12x34x35pm1pp,D0app0x12x34x35pm1pp        
+        Complex*32 D33app0x12x34x35pm1pp,D0app0x12x34x35pm1pp
         Complex*32 D2appx120x34x35pm1pp,D3appx120x34x35pm1pp
         Complex*32 D00appx120x34x35pm1pp,D13a0ppx12x35x34ppm1p
         Complex*32 D22app0x12x34x35pm1pp,D22appx120x34x35pm1pp
@@ -1070,7 +1070,7 @@
         Complex*32 C1ax12x340ppp,C00a0x12x34ppp
         Complex*32 C11ax12x340ppp,C12a0x34x12ppp
         Complex*32 C12a0x12x34ppp
-        
+
 !!!!!!!!!!!!!!!!!!!!!!
         Complex*32 D0ap0x12px35x34m1ppp
         Complex*32 D1ap0x12px35x34m1ppp,D2ap0x12px35x34m1ppp
@@ -1095,13 +1095,13 @@
         p4red = p4
         kred  = q
 
-        
+
         re =(1.q0,0.q0)
         e = sqrt(4.q0*pi*alpha*1.q0)
         e3 =  e*e*e
         e5 =  e*e*e*e*e
         pi2 = pi*pi*1.q0
-        
+
 	e2 = 4.q0*pi*alpha*1.q0
 	e6 = e2*e2*e2*1.q0
 	ame2=(ame*1.q0)*(ame*1.q0)*re
@@ -1139,35 +1139,35 @@ c$$$        print*,'mp2',mp2
         x35 = qdot(p3q+qq,p3q+qq)*re
         x45 = qdot(p4q+qq,p4q+qq)*re
 
-        
+
         elmat1=(0.q0,0.q0)
         elmat2=(0.q0,0.q0)
-        
+
 **************
 	ffpifs=(1.d0,0.d0)
 	ffpifs2=1.d0
-        
+
 	ffpiis=(1.d0,0.d0)
 	ffpiis2=1.d0
 	s=2.d0*(ame**2+p1p2)
 	s1=2.d0*(ampi**2+p3p4)
 	if(iffpi.gt.0) then
 
-		call ffpi(s,ffpifs,ffpifs2) 
+		call ffpi(s,ffpifs,ffpifs2)
 		call ffpi(s1,ffpiis,ffpiis2)
-	        
-	endif	
 
-******ALPHA RUNNING	
+	endif
+
+******ALPHA RUNNING
 	ffpiis=ffpiis*vpolc(s1)
 	ffpiis2=ffpiis*CONJG(ffpiis)
-	
+
 	ffpifs=ffpifs*vpolc(s)
 	ffpifs2=ffpifs*CONJG(ffpifs)
 ****************
 !        print*,'deltauv',deltauv
 
-        
+
 !        print*,'deltauv',deltauv
         if(ilt.eq.0) then
            ilt=1
@@ -1177,11 +1177,11 @@ c$$$        print*,'mp2',mp2
 
 #ifdef LOOPTOOLS
 	 call ltini
-	 call setdelta(zdeltauv)                                                                                                                                                       
+	 call setdelta(zdeltauv)
          call setmudim(zmu2dim)
-         call setlambda(zphmass2) 
+         call setlambda(zphmass2)
          call setwarningLT
-#endif   
+#endif
         endif
 
         m1      = sqrt(mq)
@@ -1284,21 +1284,21 @@ c$$$        print*,'mp2',mp2
         A0ap     = A0C(mp2)
 
         A0am1    = A0C(mq)
-        
+
         B0ax34pp = B0C(x34,mp2,mp2)
 
         B0appm1  = B0C(mp2,mp2,mq)
 
         DB0apm1p = DB0C(mp2,mq,mp2)
-                
+
         B0ax35pm1 = B0C(x35,mp2,mq)
-        
+
         B0ax45pm1 = B0C(x45,mp2,mq)
-        
-        C0appx34pm1p = C0C(mp2,mp2,x34,mp2,mq,mp2)        
+
+        C0appx34pm1p = C0C(mp2,mp2,x34,mp2,mq,mp2)
 
 #endif
-        
+
         call Cij(p3,-q,mp2,mq,mp2,C0apx350pm1p,Cim,Cijm)
         C1apx350pm1p  = Cim(1)
         C2apx350pm1p  = Cim(2)
@@ -1315,7 +1315,7 @@ c$$$        print*,'mp2',mp2
         C12apx450pm1p = Cijm(3)
         C22apx450pm1p = Cijm(4)
 
-        
+
         call Cij(-p3,p4+q,mq,mp2,mp2,C0apx12x45m1pp,Cim,Cijm)
         C1apx12x45m1pp  = Cim(1)
         C1ax45x12pm1pp  = Cim(2)
@@ -1335,7 +1335,7 @@ c$$$        print*,'mp2',mp2
         C22apx45x12pm1p = Cijm(4)
         C22ax45px12pm1p = Cijm(2)
 
-        
+
 
         call Cij(-p4,q+p3,mq,mp2,mp2,C0ax35x12pm1pp,Cim,Cijm)
         C1apx12x35m1pp  = Cim(1)
@@ -1356,7 +1356,7 @@ c$$$        print*,'mp2',mp2
         C22ax35px12pm1p = Cijm(2)
         C12ax35x12pm1pp = Cijm(3)
 
-        
+
         call Cij(p1+p2,q,mp2,mp2,mp2,C0m,Cim,Cijm)
         C1ax12x340ppp  = Cim(1)
         C11ax12x340ppp = Cijm(2)
@@ -1367,7 +1367,7 @@ c$$$        print*,'mp2',mp2
         C12a0x12x34ppp = Cijm(3)
 
 !        fscoll=0
-        
+
 !        if(fscoll.eq.1) then
            call Dij(-p3,-p3-q,p4,mq,mp2,mp2,mp2,D0m,Dim,Dijm)
            D0ap0x12px35x34m1ppp  = D0m
@@ -1381,7 +1381,7 @@ c$$$        print*,'mp2',mp2
            D22ap0x12px35x34m1ppp = Dijm(5)
            D23ap0x12px35x34m1ppp = Dijm(6)
            D33ap0x12px35x34m1ppp = Dijm(7)
-           
+
            call Dij(-p4,-p4-q,p3,mq,mp2,mp2,mp2,D0m,Dim,Dijm)
            D0ap0x12px45x34m1ppp  = D0m
            D1ap0x12px45x34m1ppp  = Dim(1)
@@ -1394,11 +1394,11 @@ c$$$        print*,'mp2',mp2
            D22ap0x12px45x34m1ppp = Dijm(5)
            D23ap0x12px45x34m1ppp = Dijm(6)
            D33ap0x12px45x34m1ppp = Dijm(7)
-           
+
         include 'pipirad/gvmd/purefsrtot_isr.f'
 
         if(ifisrfsr.eq.11) then
-           
+
            virtual = elmat1*ffpifs*CONJG(ffpiis)
 
         elseif(ifisrfsr.eq.01) then
@@ -1407,9 +1407,9 @@ c$$$        print*,'mp2',mp2
 
         endif
 
-        
+
         include 'pipirad/gvmd/purefsrtot_fsr.f'
-                
+
         virtual = virtual + elmat2*ffpifs2
 !        print*,'PURE FSR NO CT',virtual
 
@@ -1455,7 +1455,7 @@ c$$$        print*,'mp2',mp2
 	character*2 fs
 	character*3 ifc
 	common/finalstate/fs
-	
+
 	real*8 deltauv,lambda2,mu2dim,m2min
 	common/loop/deltauv,lambda2,mu2dim,m2min
 
@@ -1465,19 +1465,19 @@ c$$$        print*,'mp2',mp2
 
 	integer ier
 	double precision routing(5), average
-	
+
 
         external vpolc
         double complex vpolc,alphar
-        
-        common/ialpharunning/iarun 
-        integer iarun 	
-        
+
+        common/ialpharunning/iarun
+        integer iarun
+
 	integer i
 
         common/lt/ltint,quadevents,ilt
         integer ltint,quadevents,ilt
-        
+
 	common/softphotonmass/phmass
 	real*8 phmass
 
@@ -1510,7 +1510,7 @@ c$$$        print*,'mp2',mp2
         complex*32 A0ap
         complex*32 A0am1
         complex*32 B0appm1
-        complex*32 DB0apm1p 
+        complex*32 DB0apm1p
 
 ************FILL COMMON FOR PAVE REDUCTION
         p1red = p1
@@ -1519,13 +1519,13 @@ c$$$        print*,'mp2',mp2
         p4red = p4
         kred  = q
 
-        
+
         re =(1.q0,0.q0)
         e = sqrt(4.q0*pi*alpha*1.q0)
         e3 =  e*e*e
         e5 =  e*e*e*e*e
         pi2 = pi*pi
-        
+
 	e2 = 4.q0*pi*alpha*1.q0
 	e6 = e2*e2*e2*1.q0
 	ame2=(ame*1.q0)*(ame*1.q0)*re
@@ -1589,26 +1589,26 @@ c$$$        print*,'mp2',mp2
 
         elmat1=(0.q0,0.q0)
         elmat2=(0.q0,0.q0)
-        
+
 **************
 	ffpifs=(1.d0,0.d0)
 	ffpifs2=1.d0
-        
+
 	ffpiis=(1.d0,0.d0)
 	ffpiis2=1.d0
 	s=2.d0*(ame**2+p1p2)
 	s1=2.d0*(ampi**2+p3p4)
 	if(iffpi.gt.0) then
 
-		call ffpi(s,ffpifs,ffpifs2) 
+		call ffpi(s,ffpifs,ffpifs2)
 		call ffpi(s1,ffpiis,ffpiis2)
-	        
-	endif	
 
-******ALPHA RUNNING	
+	endif
+
+******ALPHA RUNNING
 	ffpiis=ffpiis*vpolc(s1)
 	ffpiis2=ffpiis*CONJG(ffpiis)
-	
+
 	ffpifs=ffpifs*vpolc(s)
 	ffpifs2=ffpifs*CONJG(ffpifs)
 ****************
@@ -1619,7 +1619,7 @@ c$$$        print*,'mp2',mp2
 	B0appm1     = (0.Q0, 0.Q0)
         DB0apm1p    = (0.Q0, 0.Q0)
 
-        
+
 !        print*,'deltauv',deltauv
         if(ilt.eq.0) then
            ilt=1
@@ -1629,30 +1629,30 @@ c$$$        print*,'mp2',mp2
 
 #ifdef LOOPTOOLS
 	 call ltini
-	 call setdelta(zdeltauv)                                                                                                                                                       
+	 call setdelta(zdeltauv)
          call setmudim(zmu2dim)
-         call setlambda(zphmass2) 
+         call setlambda(zphmass2)
          call setwarningLT
-#endif   
-           
+#endif
+
         endif
 #ifdef LOOPTOOLS
 
         A0ap     = A0C(mp2)
 
         A0am1    = A0C(mq)
-        
+
         B0appm1  = B0C(mp2,mp2,mq)
 
         DB0apm1p = DB0C(mp2,mq,mp2)
-                
+
 
 #endif
         virtual=(0.q0,0.q0)
 ***************CT_s factorise over born (ISR), so here we have (|M_FSR^0|^2+M_FSR^0 x M_ISR^{0,\dagger})*dzphi****
 ******************************************************************************************************************
 ***************REMARK: THE CT_S FOR THE POINT LIKE PART ARE EVALUATED IN CT_PR EXPLOITING THE EXISTING************
-******************************************POINTLIKE CALCULATION***************************************************        
+******************************************POINTLIKE CALCULATION***************************************************
 
         call FSR_pr(p1,p2,p3,p4,q,elmatfsrd,qph)
 
@@ -1665,25 +1665,25 @@ c$$$        print*,'mp2',mp2
            dzphi  = dzphi/(4.q0*e6)
 *****************************************
            dmpi=-(2.q0*A0am1-A0ap+(4.q0*mp2-mq)*B0appm1)/mp2
-           
+
         elseif(index.eq.1) then
            dzphi = (2.q0*B0appm1+(4.q0*mp2-mq)*DB0apm1p)
 
 **************TO MATCH THE FACTOR IN LOOPS
            dzphi  = dzphi/(4.q0*e6)
 *****************************************
-           
+
            dmpi=-(2.q0*A0am1-A0ap+(4.q0*mp2-mq)*B0appm1)/mp2
 
-           
+
            mq=mq*(1.q0+1.q-10)
 
 #ifdef LOOPTOOLS
-           
+
         A0ap     = A0C(mp2)
 
         A0am1    = A0C(mq)
-        
+
         B0appm1  = B0C(mp2,mp2,mq)
 
         DB0apm1p = DB0C(mp2,mq,mp2)
@@ -1698,12 +1698,12 @@ c$$$        print*,'mp2',mp2
 
         mq=mq/(1.q0+1.q-10)
         endif
-         
+
 *************THE IFI GIVES M_ISR*M_FSR^dagger, here i need its c.c.***********************************************
 *************IN THE PT.LIKE THIS WAS NOT NEEDED SINCE CT_S WERE REAL*********************************************
 
         if(ifisrfsr.eq.11) then
-           
+
            virtual = virtual
      >          +dzphi*(elmatfsrd*1.q0+CONJG(elmatifid)*1.q0)
         elseif(ifisrfsr.eq.01) then
@@ -1715,16 +1715,16 @@ c$$$        print*,'mp2',mp2
 
         include 'pipirad/Virtual/CT/CTmpiISR.F'
 	include 'pipirad/Virtual/CT/CTmpiFSR.F'
-	
-	if(ifisrfsr.eq.01) then		
+
+	if(ifisrfsr.eq.01) then
            virtual=virtual+elmat1*ffpifs2
-	elseif(ifisrfsr.eq.11) then	
-           
+	elseif(ifisrfsr.eq.11) then
+
            virtual=virtual+elmat2*ffpifs*CONJG(ffpiis)
-     >          +elmat1*ffpifs2	
+     >          +elmat1*ffpifs2
 	endif
         call clearcache
-        
+
         return
         end
 
@@ -1733,7 +1733,7 @@ c$$$        print*,'mp2',mp2
 *     IS CLOSE TO MASS-SHELL AND WE FORCE IT   *
 *     TO BE == M_I^2 (FUNDAMENTAL IF WE WANT   *
 *     PAVE TO HAVE THE RIGHT IR BEHAVIOUR      *
-*----------------------------------------------*      
+*----------------------------------------------*
 
       function closetomassc(x)
       implicit none
@@ -1742,7 +1742,7 @@ c$$$        print*,'mp2',mp2
       common/parameters/ame,ammu,convfac,alpha,pi
       common/hparam/ampi
       integer i,j
-!!!!!!!!!!!checckare se l'invariante x è vicina alle masse fisiche, se si vengono messi forzatamente onshel	
+!!!!!!!!!!!checckare se l'invariante x è vicina alle masse fisiche, se si vengono messi forzatamente onshel
       complex*32 ameq, ampiq,ammuq
 !!!!!!!!!!!!!!!COMMON TO CHECK IN XIJ REDUCTION
       common/pavered/p1red,p2red,p3red,p4red,kred
@@ -1768,7 +1768,7 @@ c$$$        print*,'mp2',mp2
          closetomassc=(0.q0,0.q0)
          return
       endif
-      
+
       do i=1,5
          do j=i,5
             aux=qdot(mom(i,:)+mom(j,:),mom(i,:)+mom(j,:))*(1.q0,0.q0)
@@ -1779,13 +1779,13 @@ c$$$        print*,'mp2',mp2
             endif
          enddo
       enddo
-      
+
       masses(1)=ame*(1.q0,0.q0)
       masses(2)=ampi*(1.q0,0.q0)
       masses(3)=ammu*(1.q0,0.q0)
 
 *---------------------------------------------------------
-*-----    10^-5 is a reasonable  value      *------------- 
+*-----    10^-5 is a reasonable  value      *-------------
 *---------------------------------------------------------
 
 *--------When we have (p_i+k)^2 being k a photon we have that----------
@@ -1796,7 +1796,7 @@ c$$$        print*,'mp2',mp2
       if(egmin/mom(1,0).le.delta) then
          delta=egmin/mom(1,0)
       endif
-      
+
       do i=1,3
          if(abs((x-masses(i)**2)/x).le.delta) then
             closetomassc=masses(i)*masses(i)
@@ -1834,29 +1834,19 @@ c$$$        print*,'mp2',mp2
       mom(3,:)=-p1br
       mom(4,:)=-p2br
       mom(5,:)=-qbr
-      
+
       if(abs(x).le.1.d-11) then
          closetomasscd=(0.d0,0.d0)
          return
       endif
-      
-c$$$      do i=1,5
-c$$$         do j=i,5
-c$$$            aux=dot(mom(i,:)+mom(j,:),mom(i,:)+mom(j,:))
-c$$$!            print*,'x',i,j,aux
-c$$$            if(abs((aux-x)/x).le.1.d-9) then
-c$$$               closetomasscd=aux
-c$$$               return
-c$$$            endif
-c$$$         enddo
-c$$$      enddo
-      
+
+
       masses(1)=ame
       masses(2)=ampi
       masses(3)=ammu
 
 *---------------------------------------------------------
-*-----    10^-5 is a reasonable  value      *------------- 
+*-----    10^-5 is a reasonable  value      *-------------
 *---------------------------------------------------------
 
 *--------When we have (p_i+k)^2 being k a photon we have that----------
@@ -1867,7 +1857,7 @@ c$$$      enddo
       if(egmin/mom(1,0).le.delta) then
          delta=egmin/mom(1,0)
       endif
-      
+
       do i=1,2
          if(abs((x-masses(i)**2)/x).le.delta) then
             closetomasscd=masses(i)*masses(i)*(1.d0,0.d0)
@@ -1879,7 +1869,7 @@ c$$$      enddo
       return
       end
 
-      
+
 *-------------------------------------------------------*
 *     ROUTINES TO REDUCE TENSOR SCALAR INTEGRALS        *
 *     WHERE PAVE ARE EVALUATED IN 4-PLE PRECISION       *
@@ -1887,8 +1877,8 @@ c$$$      enddo
 *-------------------------------------------------------*
 
 
-      
-*-----------ROUTINES TO REDUCE CI,CIJ-------------------*      
+
+*-----------ROUTINES TO REDUCE CI,CIJ-------------------*
       subroutine Ci(k1,k2,m1q,m2q,m3q,C0m,C1m,C2m)
       implicit complex*32 (z)
 #ifdef LOOPTOOLS
@@ -1903,14 +1893,14 @@ c$$$      enddo
       integer i
       complex*32 re,im
       complex*32 k1k1,k2k2,k1k2
-      
+
       external dotq
       real*16 dotq
 
       external closetomassc
       complex*32 closetomassc
 
-      
+
       real*8 deltauv,lambda2,mu2dim,m2min
       common/loop/deltauv,lambda2,mu2dim,m2min
 
@@ -1919,31 +1909,31 @@ c$$$      enddo
       common/softphotonmass/phmass
       real*8 phmass
       real*16 zphmass2,zdeltauv
-      
+
       re=(1.q0,0.q0)
 
       k1k1=closetomassc(dotq(k1,k1)*re)
       k2k2=closetomassc(dotq(k2,k2)*re)
       k1k2=closetomassc(dotq(k1,k2)*re)
 
-      
+
       do i= 0,3
          p1LT(i)= k1(i)
          p2LT(i)= k2(i)-k1(i)
          p3LT(i)= k2(i)
       enddo
 
-*     
+*
       p1LT2= closetomassc(dotq(p1LT,p1LT)*re)
       p2LT2= closetomassc(dotq(p2LT,p2LT)*re)
       p3LT2= closetomassc(dotq(p3LT,p3LT)*re)
-      
+
 !!!!!!!!!!!!!!!!!!!!LT non sa nulla di k1k2, lo riscrive partendo da P2LT2-m1^2-m2^2, lo faccio anche qui
 
       k1k2 = -(p2LT2-k1k1-k2k2)/2.q0
 
 !!!!!!!!!!!!!!!!!!!!
-      
+
         if(ilt.eq.0) then
            ilt=1
            zdeltauv=deltauv
@@ -1954,12 +1944,12 @@ c$$$      enddo
            call setmudim(1.q2)
            call setlambda(zphmass2)
            call setwarningLT
-#endif   
+#endif
         endif
-        
+
 
 #ifdef LOOPTOOLS
-      
+
       C0m   = C0C(p1LT2,p2LT2,p3LT2,m1q,m2q,m3q)
 
       B0AB = B0C(p1LT2,m1q,m2q)
@@ -1979,7 +1969,7 @@ c$$$      enddo
 
 
       call clearcache
-      
+
       return
       end
 
@@ -2004,44 +1994,44 @@ c$$$      enddo
 
       external dotq
       real*16 dotq
-      
+
       external closetomassc
       complex*32 closetomassc
-      
+
       real*8 deltauv,lambda2,mu2dim,m2min
       common/loop/deltauv,lambda2,mu2dim,m2min
 
-      
+
       common/lt/ltint,quadevents,ilt
       integer ltint,quadevents,ilt
 
       common/softphotonmass/phmass
       real*8 phmass
-      
+
       real*16 zphmass2,zdeltauv
       re=(1.q0,0.q0)
-      
+
       k1k1=closetomassc(dotq(k1,k1)*re)
       k2k2=closetomassc(dotq(k2,k2)*re)
       k1k2=closetomassc(dotq(k1,k2)*re)
 
-      
+
       do i= 0,3
          p1LT(i)= k1(i)
          p2LT(i)= k2(i)-k1(i)
          p3LT(i)= k2(i)
       enddo
 
-*     
+*
       p1LT2= closetomassc(dotq(p1LT,p1LT)*re)
       p2LT2= closetomassc(dotq(p2LT,p2LT)*re)
       p3LT2= closetomassc(dotq(p3LT,p3LT)*re)
-      
+
 !!!!!!!!!!!!!!!!!!!!LT non sa nulla di k1k2, lo riscrive partendo da P2LT2-m1^2-m2^2, lo faccio anche qui
 
       k1k2 = -(p2LT2-k1k1-k2k2)/2.q0
 
-      
+
         if(ilt.eq.0) then
            ilt=1
            zdeltauv=deltauv
@@ -2052,7 +2042,7 @@ c$$$      enddo
            call setmudim(1.q2)
            call setlambda(zphmass2)
            call setwarningLT
-#endif   
+#endif
         endif
 !!!!!!!!!!!!!!!!!!!!
 #ifdef LOOPTOOLS
@@ -2068,11 +2058,11 @@ c$$$      enddo
       A01  = A0C(m1q)
 
       A02  = A0C(m2q)
-      
+
       A03  = A0C(m3q)
 #endif
 
-!!!!!!!!!!!!!!!!!!!VETTORIALI      
+!!!!!!!!!!!!!!!!!!!VETTORIALI
       C1m = (-(B0AB*k1k2) + B0BC*(k1k2 - k2k2) + B0AC*k2k2 +
      >     C0m*(-(k1k1*k2k2) + k2k2*(-m1q + m2q) + k1k2*(k2k2 + m1q -
      >     m3q)))/(-2.q0*k1k2**2 + 2.q0*k1k1*k2k2)
@@ -2091,330 +2081,330 @@ c$$$!!!!!!!!!!!!!!Se k1k1 o k2k2 è 0, lo metto a zero numerico in doppia (10^-1
          k2k2=1.q-30
       endif
 !!!!!!!!!!!!!!!!!!!TENSORIALI
-        C00m = (B0AC*k1k2*m3q - B0AC*k1k2*k2k2*1q0 - 
-     &    B0AC*k1k2*m1q*1q0 + 
-     &    B0AB*k1k2*(k1k1 + m1q - m2q*1q0) - k1k2**2*2q0 + 
-     &    k1k1*k2k2*2q0 + C1m*k1k1**2*k2k2*2q0 + 
-     &    C1m*k1k1*k1k2*k2k2*2q0 - C2m*k1k1*k1k2*k2k2*2q0 + 
-     &    C2m*k1k1*k2k2**2*2q0 + C1m*k1k1*k1k2*m1q*2q0 + 
-     &    C1m*k1k1*k2k2*m1q*2q0 + C2m*k1k1*k2k2*m1q*2q0 - 
-     &    C2m*k1k2*k2k2*m1q*2q0 - C1m*k1k1*k2k2*m2q*2q0 + 
-     &    C2m*k1k2*k2k2*m2q*2q0 - C1m*k1k1*k1k2*m3q*2q0 - 
-     &    C2m*k1k1*k2k2*m3q*2q0 + 
-     &    B0BC*k1k2*(k2k2 + m2q - m3q*1q0 - k1k2*2q0) - 
-     &    B0BC*k1k1*1q0*(k1k2 - k2k2*2q0) - 
-     &    C1m*k1k1*k1k2**2*4q0 - C0m*k1k2**2*m1q*4q0 - 
-     &    C1m*k1k2**2*m1q*4q0 + C0m*k1k1*k2k2*m1q*4q0 + 
+        C00m = (B0AC*k1k2*m3q - B0AC*k1k2*k2k2*1q0 -
+     &    B0AC*k1k2*m1q*1q0 +
+     &    B0AB*k1k2*(k1k1 + m1q - m2q*1q0) - k1k2**2*2q0 +
+     &    k1k1*k2k2*2q0 + C1m*k1k1**2*k2k2*2q0 +
+     &    C1m*k1k1*k1k2*k2k2*2q0 - C2m*k1k1*k1k2*k2k2*2q0 +
+     &    C2m*k1k1*k2k2**2*2q0 + C1m*k1k1*k1k2*m1q*2q0 +
+     &    C1m*k1k1*k2k2*m1q*2q0 + C2m*k1k1*k2k2*m1q*2q0 -
+     &    C2m*k1k2*k2k2*m1q*2q0 - C1m*k1k1*k2k2*m2q*2q0 +
+     &    C2m*k1k2*k2k2*m2q*2q0 - C1m*k1k1*k1k2*m3q*2q0 -
+     &    C2m*k1k1*k2k2*m3q*2q0 +
+     &    B0BC*k1k2*(k2k2 + m2q - m3q*1q0 - k1k2*2q0) -
+     &    B0BC*k1k1*1q0*(k1k2 - k2k2*2q0) -
+     &    C1m*k1k1*k1k2**2*4q0 - C0m*k1k2**2*m1q*4q0 -
+     &    C1m*k1k2**2*m1q*4q0 + C0m*k1k1*k2k2*m1q*4q0 +
      &    C1m*k1k2**2*m2q*4q0)/
      &  (-(k1k2**2*8q0) + k1k1*k2k2*8q0)
 
-        C11m = -((1.25q-1*(B0AB*k1k1**3*k1k2*k2k2 + 
-     &        B0AB*k1k1**2*k1k2*k2k2**2 + 
-     &        B0AB*k1k1**2*k1k2*k2k2*m1q + 
-     &        B0AB*k1k1*k1k2*k2k2**2*m1q + 
-     &        B0BC*k1k1**2*k1k2*k2k2*m2q - 
-     &        B0BC*k1k1**3*k1k2*k2k2*1q0 - 
-     &        B0AB*k1k1**2*k1k2*k2k2*m2q*1q0 - 
-     &        B0AB*k1k1*k1k2*k2k2**2*m2q*1q0 + 
-     &        A03*k1k1*k1k2**3*2q0 + 
-     &        B0AB*k1k1**2*k1k2**3*2q0 - 
-     &        B0BC*k1k1**2*k1k2**3*2q0 - 
-     &        A03*k1k1**2*k1k2*k2k2*2q0 - 
-     &        A03*k1k1*k1k2**2*k2k2*2q0 - 
-     &        k1k1**2*k1k2**2*k2k2*2q0 - 
-     &        B0AB*k1k1**2*k1k2**2*k2k2*2q0 + 
-     &        B0BC*k1k1**2*k1k2**2*k2k2*2q0 + 
-     &        A02*k1k2**3*k2k2*2q0 + 
-     &        B0AB*k1k1*k1k2**3*k2k2*2q0 - 
-     &        B0BC*k1k1*k1k2**3*k2k2*2q0 - 
-     &        A02*k1k1**2*k2k2**2*2q0 + 
-     &        A03*k1k1**2*k2k2**2*2q0 + k1k1**3*k2k2**2*2q0 - 
-     &        A02*k1k1*k1k2*k2k2**2*2q0 + 
-     &        B0BC*k1k1**2*k1k2*k2k2**2*2q0 - 
-     &        k1k1*k1k2**2*k2k2**2*2q0 + 
-     &        k1k1**2*k2k2**3*2q0 + C2m*k1k1**3*k2k2**3*2q0 + 
-     &        C1m*k1k1**2*k1k2*k2k2**3*2q0 + 
-     &        C2m*k1k1**2*k2k2**4*2q0 + 
-     &        B0AB*k1k1*k1k2**3*m1q*2q0 + 
-     &        C1m*k1k1**3*k1k2*k2k2*m1q*2q0 - 
-     &        B0AB*k1k1*k1k2**2*k2k2*m1q*2q0 + 
-     &        B0AB*k1k2**3*k2k2*m1q*2q0 + 
-     &        C2m*k1k1**3*k2k2**2*m1q*2q0 + 
-     &        C2m*k1k1**2*k2k2**3*m1q*2q0 - 
-     &        B0AB*k1k1*k1k2**3*m2q*2q0 + 
-     &        B0BC*k1k1*k1k2**3*m2q*2q0 + 
-     &        B0AB*k1k1*k1k2**2*k2k2*m2q*2q0 - 
-     &        B0AB*k1k2**3*k2k2*m2q*2q0 + 
-     &        B0BC*k1k1**2*k2k2**2*m2q*2q0 + 
+        C11m = -((1.25q-1*(B0AB*k1k1**3*k1k2*k2k2 +
+     &        B0AB*k1k1**2*k1k2*k2k2**2 +
+     &        B0AB*k1k1**2*k1k2*k2k2*m1q +
+     &        B0AB*k1k1*k1k2*k2k2**2*m1q +
+     &        B0BC*k1k1**2*k1k2*k2k2*m2q -
+     &        B0BC*k1k1**3*k1k2*k2k2*1q0 -
+     &        B0AB*k1k1**2*k1k2*k2k2*m2q*1q0 -
+     &        B0AB*k1k1*k1k2*k2k2**2*m2q*1q0 +
+     &        A03*k1k1*k1k2**3*2q0 +
+     &        B0AB*k1k1**2*k1k2**3*2q0 -
+     &        B0BC*k1k1**2*k1k2**3*2q0 -
+     &        A03*k1k1**2*k1k2*k2k2*2q0 -
+     &        A03*k1k1*k1k2**2*k2k2*2q0 -
+     &        k1k1**2*k1k2**2*k2k2*2q0 -
+     &        B0AB*k1k1**2*k1k2**2*k2k2*2q0 +
+     &        B0BC*k1k1**2*k1k2**2*k2k2*2q0 +
+     &        A02*k1k2**3*k2k2*2q0 +
+     &        B0AB*k1k1*k1k2**3*k2k2*2q0 -
+     &        B0BC*k1k1*k1k2**3*k2k2*2q0 -
+     &        A02*k1k1**2*k2k2**2*2q0 +
+     &        A03*k1k1**2*k2k2**2*2q0 + k1k1**3*k2k2**2*2q0 -
+     &        A02*k1k1*k1k2*k2k2**2*2q0 +
+     &        B0BC*k1k1**2*k1k2*k2k2**2*2q0 -
+     &        k1k1*k1k2**2*k2k2**2*2q0 +
+     &        k1k1**2*k2k2**3*2q0 + C2m*k1k1**3*k2k2**3*2q0 +
+     &        C1m*k1k1**2*k1k2*k2k2**3*2q0 +
+     &        C2m*k1k1**2*k2k2**4*2q0 +
+     &        B0AB*k1k1*k1k2**3*m1q*2q0 +
+     &        C1m*k1k1**3*k1k2*k2k2*m1q*2q0 -
+     &        B0AB*k1k1*k1k2**2*k2k2*m1q*2q0 +
+     &        B0AB*k1k2**3*k2k2*m1q*2q0 +
+     &        C2m*k1k1**3*k2k2**2*m1q*2q0 +
+     &        C2m*k1k1**2*k2k2**3*m1q*2q0 -
+     &        B0AB*k1k1*k1k2**3*m2q*2q0 +
+     &        B0BC*k1k1*k1k2**3*m2q*2q0 +
+     &        B0AB*k1k1*k1k2**2*k2k2*m2q*2q0 -
+     &        B0AB*k1k2**3*k2k2*m2q*2q0 +
+     &        B0BC*k1k1**2*k2k2**2*m2q*2q0 +
      &        A01*k1k2*(k1k1*k2k2 - k1k2**2*1q0)*2q0*
-     &         (k1k1 + k2k2 - k1k2*2q0) - 
-     &        B0AC*k1k1**2*k1k2*k2k2**2*3q0 - 
-     &        B0AC*k1k1*k1k2*k2k2**3*3q0 + 
-     &        B0BC*k1k1*k1k2*k2k2**3*3q0 - 
-     &        B0AC*k1k1**2*k1k2*k2k2*m1q*3q0 - 
-     &        B0AC*k1k1*k1k2*k2k2**2*m1q*3q0 + 
-     &        B0BC*k1k1*k1k2*k2k2**2*m2q*3q0 - 
-     &        A02*k1k2**4*4q0 - B0AB*k1k1*k1k2**4*4q0 + 
-     &        B0BC*k1k1*k1k2**4*4q0 + k1k1*k1k2**3*k2k2*4q0 - 
-     &        k1k1**2*k1k2*k2k2**2*4q0 + 
-     &        C1m*k1k1*k1k2**3*k2k2**2*4q0 + 
-     &        C2m*k1k1*k1k2**2*k2k2**3*4q0 + 
-     &        C1m*k1k1**2*k1k2**3*m1q*4q0 - 
-     &        B0AB*k1k2**4*m1q*4q0 - 
-     &        C0m*k1k1**2*k1k2**2*k2k2*m1q*4q0 + 
-     &        C2m*k1k1**2*k1k2**2*k2k2*m1q*4q0 + 
-     &        C0m*k1k1**3*k2k2**2*m1q*4q0 - 
-     &        C0m*k1k1*k1k2**2*k2k2**2*m1q*4q0 + 
-     &        C0m*k1k1**2*k2k2**3*m1q*4q0 + 
-     &        B0AB*k1k2**4*m2q*4q0 + 
-     &        A02*k1k1*k1k2**2*k2k2*6q0 + 
-     &        C1m*k1k1**4*k2k2**2*6q0 - 
-     &        C2m*k1k1**3*k1k2*k2k2**2*6q0 + 
-     &        B0AC*k1k1*k1k2**2*k2k2**2*6q0 - 
-     &        B0BC*k1k1*k1k2**2*k2k2**2*6q0 + 
-     &        C1m*k1k1**3*k2k2**3*6q0 + 
-     &        B0AC*k1k1*k1k2**2*k2k2*m1q*6q0 + 
-     &        C1m*k1k1**3*k2k2**2*m1q*6q0 + 
-     &        C1m*k1k1**2*k2k2**3*m1q*6q0 - 
-     &        C2m*k1k1*k1k2*k2k2**3*m1q*6q0 - 
-     &        C1m*k1k1**3*k2k2**2*m2q*6q0 + 
-     &        C2m*k1k1**2*k1k2*k2k2**2*m2q*6q0 - 
-     &        C1m*k1k1**2*k2k2**3*m2q*6q0 + 
-     &        C2m*k1k1*k1k2*k2k2**3*m2q*6q0 - 
-     &        C1m*k1k1*k1k2**4*k2k2*8q0 - 
-     &        C2m*k1k1*k1k2**3*k2k2**2*8q0 - 
-     &        C1m*k1k1*k1k2**4*m1q*8q0 + 
-     &        C0m*k1k1*k1k2**3*k2k2*m1q*8q0 - 
-     &        C2m*k1k1*k1k2**3*k2k2*m1q*8q0 - 
-     &        C0m*k1k1**2*k1k2*k2k2**2*m1q*8q0 - 
-     &        B0BC*k1k1*k1k2**2*k2k2*m2q*8q0 - 
+     &         (k1k1 + k2k2 - k1k2*2q0) -
+     &        B0AC*k1k1**2*k1k2*k2k2**2*3q0 -
+     &        B0AC*k1k1*k1k2*k2k2**3*3q0 +
+     &        B0BC*k1k1*k1k2*k2k2**3*3q0 -
+     &        B0AC*k1k1**2*k1k2*k2k2*m1q*3q0 -
+     &        B0AC*k1k1*k1k2*k2k2**2*m1q*3q0 +
+     &        B0BC*k1k1*k1k2*k2k2**2*m2q*3q0 -
+     &        A02*k1k2**4*4q0 - B0AB*k1k1*k1k2**4*4q0 +
+     &        B0BC*k1k1*k1k2**4*4q0 + k1k1*k1k2**3*k2k2*4q0 -
+     &        k1k1**2*k1k2*k2k2**2*4q0 +
+     &        C1m*k1k1*k1k2**3*k2k2**2*4q0 +
+     &        C2m*k1k1*k1k2**2*k2k2**3*4q0 +
+     &        C1m*k1k1**2*k1k2**3*m1q*4q0 -
+     &        B0AB*k1k2**4*m1q*4q0 -
+     &        C0m*k1k1**2*k1k2**2*k2k2*m1q*4q0 +
+     &        C2m*k1k1**2*k1k2**2*k2k2*m1q*4q0 +
+     &        C0m*k1k1**3*k2k2**2*m1q*4q0 -
+     &        C0m*k1k1*k1k2**2*k2k2**2*m1q*4q0 +
+     &        C0m*k1k1**2*k2k2**3*m1q*4q0 +
+     &        B0AB*k1k2**4*m2q*4q0 +
+     &        A02*k1k1*k1k2**2*k2k2*6q0 +
+     &        C1m*k1k1**4*k2k2**2*6q0 -
+     &        C2m*k1k1**3*k1k2*k2k2**2*6q0 +
+     &        B0AC*k1k1*k1k2**2*k2k2**2*6q0 -
+     &        B0BC*k1k1*k1k2**2*k2k2**2*6q0 +
+     &        C1m*k1k1**3*k2k2**3*6q0 +
+     &        B0AC*k1k1*k1k2**2*k2k2*m1q*6q0 +
+     &        C1m*k1k1**3*k2k2**2*m1q*6q0 +
+     &        C1m*k1k1**2*k2k2**3*m1q*6q0 -
+     &        C2m*k1k1*k1k2*k2k2**3*m1q*6q0 -
+     &        C1m*k1k1**3*k2k2**2*m2q*6q0 +
+     &        C2m*k1k1**2*k1k2*k2k2**2*m2q*6q0 -
+     &        C1m*k1k1**2*k2k2**3*m2q*6q0 +
+     &        C2m*k1k1*k1k2*k2k2**3*m2q*6q0 -
+     &        C1m*k1k1*k1k2**4*k2k2*8q0 -
+     &        C2m*k1k1*k1k2**3*k2k2**2*8q0 -
+     &        C1m*k1k1*k1k2**4*m1q*8q0 +
+     &        C0m*k1k1*k1k2**3*k2k2*m1q*8q0 -
+     &        C2m*k1k1*k1k2**3*k2k2*m1q*8q0 -
+     &        C0m*k1k1**2*k1k2*k2k2**2*m1q*8q0 -
+     &        B0BC*k1k1*k1k2**2*k2k2*m2q*8q0 -
      &        k1k1*m3q*1q0*
      &         ((k1k1 + k2k2 - k1k2*2q0)*
-     &            (C2m*k1k1*k2k2**2*2q0 + C1m*k1k2**3*4q0 + 
+     &            (C2m*k1k1*k2k2**2*2q0 + C1m*k1k2**3*4q0 +
      &              k1k2*k2k2*
      &               (C1m*k1k1*2q0 - B0AC*3q0 + C2m*k1k2*4q0))
      &             + B0BC*
-     &            (k1k2**3*2q0 + k1k1*k2k2**2*2q0 + 
-     &              k1k2*k2k2*(k1k1 + k2k2*3q0) - 
-     &              k1k2**2*k2k2*8q0)) - 
-     &        C1m*k1k1**3*k1k2*k2k2**2*1.q1 - 
-     &        C2m*k1k1**2*k1k2*k2k2**3*1.q1 - 
-     &        C1m*k1k1**2*k1k2*k2k2**2*m1q*1.q1 - 
-     &        C2m*k1k1**2*k1k2*k2k2**2*m1q*1.q1 - 
-     &        C1m*k1k1**3*k1k2**2*k2k2*1.2q1 - 
-     &        C1m*k1k1*k1k2**2*k2k2**2*m1q*1.2q1 + 
-     &        C1m*k1k1**2*k1k2**2*k2k2*m2q*1.2q1 + 
-     &        C1m*k1k1**2*k1k2*k2k2**2*m2q*1.2q1 + 
-     &        C1m*k1k1*k1k2**2*k2k2**2*m2q*1.2q1 - 
-     &        C2m*k1k1*k1k2**2*k2k2**2*m2q*1.2q1 - 
-     &        C1m*k1k1**2*k1k2**2*k2k2**2*1.6q1 + 
-     &        C2m*k1k1**2*k1k2**2*k2k2**2*1.6q1 - 
-     &        C1m*k1k1**2*k1k2**2*k2k2*m1q*1.6q1 + 
-     &        C2m*k1k1*k1k2**2*k2k2**2*m1q*1.6q1 - 
-     &        C1m*k1k1*k1k2**3*k2k2*m2q*2.4q1 + 
-     &        C1m*k1k1**2*k1k2**3*k2k2*2.8q1 + 
+     &            (k1k2**3*2q0 + k1k1*k2k2**2*2q0 +
+     &              k1k2*k2k2*(k1k1 + k2k2*3q0) -
+     &              k1k2**2*k2k2*8q0)) -
+     &        C1m*k1k1**3*k1k2*k2k2**2*1.q1 -
+     &        C2m*k1k1**2*k1k2*k2k2**3*1.q1 -
+     &        C1m*k1k1**2*k1k2*k2k2**2*m1q*1.q1 -
+     &        C2m*k1k1**2*k1k2*k2k2**2*m1q*1.q1 -
+     &        C1m*k1k1**3*k1k2**2*k2k2*1.2q1 -
+     &        C1m*k1k1*k1k2**2*k2k2**2*m1q*1.2q1 +
+     &        C1m*k1k1**2*k1k2**2*k2k2*m2q*1.2q1 +
+     &        C1m*k1k1**2*k1k2*k2k2**2*m2q*1.2q1 +
+     &        C1m*k1k1*k1k2**2*k2k2**2*m2q*1.2q1 -
+     &        C2m*k1k1*k1k2**2*k2k2**2*m2q*1.2q1 -
+     &        C1m*k1k1**2*k1k2**2*k2k2**2*1.6q1 +
+     &        C2m*k1k1**2*k1k2**2*k2k2**2*1.6q1 -
+     &        C1m*k1k1**2*k1k2**2*k2k2*m1q*1.6q1 +
+     &        C2m*k1k1*k1k2**2*k2k2**2*m1q*1.6q1 -
+     &        C1m*k1k1*k1k2**3*k2k2*m2q*2.4q1 +
+     &        C1m*k1k1**2*k1k2**3*k2k2*2.8q1 +
      &        C1m*k1k1*k1k2**3*k2k2*m1q*2.8q1))/
      &    (k1k1*(k1k2**2 - k1k1*k2k2*1q0)**2*
      &      (k1k1 + k2k2 - k1k2*2q0)))
-        
-        C12m = (1.25q-1*(B0BC*k1k2**2*k2k2**2 + 
-     &      B0BC*k1k2**2*k2k2*m2q - 
-     &      B0AC*k1k1*k1k2**2*k2k2*1q0 - 
-     &      B0AC*k1k2**2*k2k2**2*1q0 - 
-     &      B0AC*k1k1*k1k2**2*m1q*1q0 - 
-     &      B0AC*k1k2**2*k2k2*m1q*1q0 + 
-     &      A03*k1k1*k1k2**2*2q0 - A02*k1k2**3*2q0 - 
-     &      A03*k1k2**3*2q0 - k1k1*k1k2**3*2q0 - 
-     &      A03*k1k1**2*k2k2*2q0 + A02*k1k1*k1k2*k2k2*2q0 + 
-     &      A03*k1k1*k1k2*k2k2*2q0 + k1k1**2*k1k2*k2k2*2q0 + 
-     &      C1m*k1k1**3*k1k2*k2k2*2q0 + 
-     &      A02*k1k2**2*k2k2*2q0 - 
-     &      B0BC*k1k1*k1k2**2*k2k2*2q0 + 
-     &      C1m*k1k1**2*k1k2**2*k2k2*2q0 - 
-     &      C2m*k1k1**2*k1k2**2*k2k2*2q0 - k1k2**3*k2k2*2q0 + 
-     &      B0AC*k1k2**3*k2k2*2q0 - B0BC*k1k2**3*k2k2*2q0 - 
-     &      A02*k1k1*k2k2**2*2q0 - B0AC*k1k1**2*k2k2**2*2q0 + 
-     &      B0BC*k1k1**2*k2k2**2*2q0 + 
-     &      k1k1*k1k2*k2k2**2*2q0 + 
-     &      C1m*k1k1**2*k1k2*k2k2**2*2q0 - 
-     &      B0AC*k1k1*k2k2**3*2q0 + B0BC*k1k1*k2k2**3*2q0 + 
-     &      B0AC*k1k2**3*m1q*2q0 - 
-     &      B0AC*k1k1**2*k2k2*m1q*2q0 + 
-     &      C1m*k1k1**2*k1k2*k2k2*m1q*2q0 + 
-     &      C1m*k1k1*k1k2**2*k2k2*m1q*2q0 - 
-     &      B0AC*k1k1*k2k2**2*m1q*2q0 + 
-     &      C1m*k1k1*k1k2*k2k2**2*m1q*2q0 - 
-     &      C2m*k1k2**2*k2k2**2*m1q*2q0 - 
-     &      B0BC*k1k1*k1k2*k2k2*m2q*2q0 - 
-     &      C1m*k1k1**2*k1k2*k2k2*m2q*2q0 + 
-     &      C2m*k1k1*k1k2**2*k2k2*m2q*2q0 + 
-     &      B0BC*k1k1*k2k2**2*m2q*2q0 - 
-     &      C1m*k1k1*k1k2*k2k2**2*m2q*2q0 + 
-     &      C2m*k1k2**2*k2k2**2*m2q*2q0 + 
+
+        C12m = (1.25q-1*(B0BC*k1k2**2*k2k2**2 +
+     &      B0BC*k1k2**2*k2k2*m2q -
+     &      B0AC*k1k1*k1k2**2*k2k2*1q0 -
+     &      B0AC*k1k2**2*k2k2**2*1q0 -
+     &      B0AC*k1k1*k1k2**2*m1q*1q0 -
+     &      B0AC*k1k2**2*k2k2*m1q*1q0 +
+     &      A03*k1k1*k1k2**2*2q0 - A02*k1k2**3*2q0 -
+     &      A03*k1k2**3*2q0 - k1k1*k1k2**3*2q0 -
+     &      A03*k1k1**2*k2k2*2q0 + A02*k1k1*k1k2*k2k2*2q0 +
+     &      A03*k1k1*k1k2*k2k2*2q0 + k1k1**2*k1k2*k2k2*2q0 +
+     &      C1m*k1k1**3*k1k2*k2k2*2q0 +
+     &      A02*k1k2**2*k2k2*2q0 -
+     &      B0BC*k1k1*k1k2**2*k2k2*2q0 +
+     &      C1m*k1k1**2*k1k2**2*k2k2*2q0 -
+     &      C2m*k1k1**2*k1k2**2*k2k2*2q0 - k1k2**3*k2k2*2q0 +
+     &      B0AC*k1k2**3*k2k2*2q0 - B0BC*k1k2**3*k2k2*2q0 -
+     &      A02*k1k1*k2k2**2*2q0 - B0AC*k1k1**2*k2k2**2*2q0 +
+     &      B0BC*k1k1**2*k2k2**2*2q0 +
+     &      k1k1*k1k2*k2k2**2*2q0 +
+     &      C1m*k1k1**2*k1k2*k2k2**2*2q0 -
+     &      B0AC*k1k1*k2k2**3*2q0 + B0BC*k1k1*k2k2**3*2q0 +
+     &      B0AC*k1k2**3*m1q*2q0 -
+     &      B0AC*k1k1**2*k2k2*m1q*2q0 +
+     &      C1m*k1k1**2*k1k2*k2k2*m1q*2q0 +
+     &      C1m*k1k1*k1k2**2*k2k2*m1q*2q0 -
+     &      B0AC*k1k1*k2k2**2*m1q*2q0 +
+     &      C1m*k1k1*k1k2*k2k2**2*m1q*2q0 -
+     &      C2m*k1k2**2*k2k2**2*m1q*2q0 -
+     &      B0BC*k1k1*k1k2*k2k2*m2q*2q0 -
+     &      C1m*k1k1**2*k1k2*k2k2*m2q*2q0 +
+     &      C2m*k1k1*k1k2**2*k2k2*m2q*2q0 +
+     &      B0BC*k1k1*k2k2**2*m2q*2q0 -
+     &      C1m*k1k1*k1k2*k2k2**2*m2q*2q0 +
+     &      C2m*k1k2**2*k2k2**2*m2q*2q0 +
      &      A01*(k1k1*k2k2 - k1k2**2*1q0)*2q0*
-     &       (k1k1 + k2k2 - k1k2*2q0) + 
-     &      B0AB*k1k1**2*k1k2**2*3q0 - 
-     &      B0BC*k1k1**2*k1k2**2*3q0 + 
-     &      B0AB*k1k1*k1k2**2*k2k2*3q0 + 
-     &      B0AB*k1k1*k1k2**2*m1q*3q0 + 
-     &      B0AB*k1k2**2*k2k2*m1q*3q0 - 
-     &      B0AB*k1k1*k1k2**2*m2q*3q0 + 
-     &      B0BC*k1k1*k1k2**2*m2q*3q0 - 
-     &      B0AB*k1k2**2*k2k2*m2q*3q0 + k1k2**4*4q0 - 
-     &      k1k1*k1k2**2*k2k2*4q0 + 
-     &      C2m*k1k1*k1k2**3*k2k2*4q0 - 
-     &      C2m*k1k1**3*k2k2**2*4q0 + 
-     &      B0AC*k1k1*k1k2*k2k2**2*4q0 - 
-     &      B0BC*k1k1*k1k2*k2k2**2*4q0 - 
-     &      C2m*k1k1**2*k2k2**3*4q0 - 
-     &      C0m*k1k1*k1k2**3*m1q*4q0 + 
-     &      B0AC*k1k1*k1k2*k2k2*m1q*4q0 + 
-     &      C0m*k1k1**2*k1k2*k2k2*m1q*4q0 - 
-     &      C0m*k1k2**3*k2k2*m1q*4q0 + 
-     &      C2m*k1k2**3*k2k2*m1q*4q0 - 
-     &      C2m*k1k1**2*k2k2**2*m1q*4q0 + 
-     &      C0m*k1k1*k1k2*k2k2**2*m1q*4q0 - 
-     &      C2m*k1k1*k2k2**3*m1q*4q0 - B0BC*k1k2**3*m2q*4q0 + 
-     &      C1m*k1k1*k1k2**2*k2k2*m2q*4q0 - 
-     &      C2m*k1k2**3*k2k2*m2q*4q0 + 
-     &      C2m*k1k1**2*k2k2**2*m2q*4q0 + 
-     &      C2m*k1k1*k2k2**3*m2q*4q0 - 
-     &      B0AB*k1k1*k1k2**3*6q0 + B0BC*k1k1*k1k2**3*6q0 + 
-     &      C1m*k1k1*k1k2**2*k2k2**2*6q0 + 
-     &      C2m*k1k1*k1k2*k2k2**3*6q0 + 
-     &      C1m*k1k1**2*k1k2**2*m1q*6q0 - 
-     &      B0AB*k1k2**3*m1q*6q0 + 
-     &      C2m*k1k1**2*k1k2*k2k2*m1q*6q0 + 
-     &      B0AB*k1k2**3*m2q*6q0 + 
+     &       (k1k1 + k2k2 - k1k2*2q0) +
+     &      B0AB*k1k1**2*k1k2**2*3q0 -
+     &      B0BC*k1k1**2*k1k2**2*3q0 +
+     &      B0AB*k1k1*k1k2**2*k2k2*3q0 +
+     &      B0AB*k1k1*k1k2**2*m1q*3q0 +
+     &      B0AB*k1k2**2*k2k2*m1q*3q0 -
+     &      B0AB*k1k1*k1k2**2*m2q*3q0 +
+     &      B0BC*k1k1*k1k2**2*m2q*3q0 -
+     &      B0AB*k1k2**2*k2k2*m2q*3q0 + k1k2**4*4q0 -
+     &      k1k1*k1k2**2*k2k2*4q0 +
+     &      C2m*k1k1*k1k2**3*k2k2*4q0 -
+     &      C2m*k1k1**3*k2k2**2*4q0 +
+     &      B0AC*k1k1*k1k2*k2k2**2*4q0 -
+     &      B0BC*k1k1*k1k2*k2k2**2*4q0 -
+     &      C2m*k1k1**2*k2k2**3*4q0 -
+     &      C0m*k1k1*k1k2**3*m1q*4q0 +
+     &      B0AC*k1k1*k1k2*k2k2*m1q*4q0 +
+     &      C0m*k1k1**2*k1k2*k2k2*m1q*4q0 -
+     &      C0m*k1k2**3*k2k2*m1q*4q0 +
+     &      C2m*k1k2**3*k2k2*m1q*4q0 -
+     &      C2m*k1k1**2*k2k2**2*m1q*4q0 +
+     &      C0m*k1k1*k1k2*k2k2**2*m1q*4q0 -
+     &      C2m*k1k1*k2k2**3*m1q*4q0 - B0BC*k1k2**3*m2q*4q0 +
+     &      C1m*k1k1*k1k2**2*k2k2*m2q*4q0 -
+     &      C2m*k1k2**3*k2k2*m2q*4q0 +
+     &      C2m*k1k1**2*k2k2**2*m2q*4q0 +
+     &      C2m*k1k1*k2k2**3*m2q*4q0 -
+     &      B0AB*k1k1*k1k2**3*6q0 + B0BC*k1k1*k1k2**3*6q0 +
+     &      C1m*k1k1*k1k2**2*k2k2**2*6q0 +
+     &      C2m*k1k1*k1k2*k2k2**3*6q0 +
+     &      C1m*k1k1**2*k1k2**2*m1q*6q0 -
+     &      B0AB*k1k2**3*m1q*6q0 +
+     &      C2m*k1k1**2*k1k2*k2k2*m1q*6q0 +
+     &      B0AB*k1k2**3*m2q*6q0 +
      &      m3q*(B0AC*(k1k1 + k2k2 - k1k2*2q0)*
-     &          (k1k2**2 + k1k1*k2k2*2q0) - 
+     &          (k1k2**2 + k1k1*k2k2*2q0) -
      &         B0BC*1q0*(k1k1*
-     &             (-(k1k2*k2k2*2q0) + k2k2**2*2q0 + 
+     &             (-(k1k2*k2k2*2q0) + k2k2**2*2q0 +
      &               k1k2**2*3q0) + k1k2**2*(k2k2 - k1k2*4q0))
      &           - k1k1*k1k2*(C1m*k1k2 + C2m*k2k2)*
-     &          (k1k1 + k2k2 - k1k2*2q0)*6q0) - 
-     &      C1m*k1k1**2*k1k2**3*8q0 + C0m*k1k2**4*m1q*8q0 - 
-     &      C0m*k1k1*k1k2**2*k2k2*m1q*8q0 - 
-     &      C1m*k1k2**3*k2k2*m1q*8q0 + 
-     &      C1m*k1k1*k1k2**3*m2q*8q0 + 
-     &      C1m*k1k2**3*k2k2*m2q*8q0 - 
-     &      C2m*k1k1*k1k2*k2k2**2*m2q*8q0 + 
-     &      C2m*k1k1**2*k1k2*k2k2**2*1.4q1 - 
-     &      C2m*k1k1*k1k2**2*k2k2**2*1.4q1 - 
-     &      C2m*k1k1*k1k2**2*k2k2*m1q*1.4q1 + 
-     &      C2m*k1k1*k1k2*k2k2**2*m1q*1.4q1 + 
-     &      C1m*k1k1*k1k2**4*1.6q1 + C1m*k1k2**4*m1q*1.6q1 - 
-     &      C1m*k1k2**4*m2q*1.6q1 - 
-     &      C1m*k1k1*k1k2**3*k2k2*2.q1 - 
+     &          (k1k1 + k2k2 - k1k2*2q0)*6q0) -
+     &      C1m*k1k1**2*k1k2**3*8q0 + C0m*k1k2**4*m1q*8q0 -
+     &      C0m*k1k1*k1k2**2*k2k2*m1q*8q0 -
+     &      C1m*k1k2**3*k2k2*m1q*8q0 +
+     &      C1m*k1k1*k1k2**3*m2q*8q0 +
+     &      C1m*k1k2**3*k2k2*m2q*8q0 -
+     &      C2m*k1k1*k1k2*k2k2**2*m2q*8q0 +
+     &      C2m*k1k1**2*k1k2*k2k2**2*1.4q1 -
+     &      C2m*k1k1*k1k2**2*k2k2**2*1.4q1 -
+     &      C2m*k1k1*k1k2**2*k2k2*m1q*1.4q1 +
+     &      C2m*k1k1*k1k2*k2k2**2*m1q*1.4q1 +
+     &      C1m*k1k1*k1k2**4*1.6q1 + C1m*k1k2**4*m1q*1.6q1 -
+     &      C1m*k1k2**4*m2q*1.6q1 -
+     &      C1m*k1k1*k1k2**3*k2k2*2.q1 -
      &      C1m*k1k1*k1k2**3*m1q*2.q1))/
      &  ((k1k2**2 - k1k1*k2k2*1q0)**2*
      &    (k1k1 + k2k2 - k1k2*2q0))
-        C22m = -((1.25q-1*(A03*k1k1*k1k2**3*2q0 - 
-     &        A03*k1k1**2*k1k2*k2k2*2q0 - 
-     &        A02*k1k1*k1k2**2*k2k2*2q0 - 
-     &        k1k1**2*k1k2**2*k2k2*2q0 + 
-     &        A02*k1k2**3*k2k2*2q0 + 
-     &        B0AC*k1k1*k1k2**3*k2k2*2q0 - 
-     &        B0BC*k1k1*k1k2**3*k2k2*2q0 + 
-     &        A02*k1k1**2*k2k2**2*2q0 - 
-     &        A03*k1k1**2*k2k2**2*2q0 + k1k1**3*k2k2**2*2q0 + 
-     &        C1m*k1k1**4*k2k2**2*2q0 - 
-     &        A02*k1k1*k1k2*k2k2**2*2q0 + 
-     &        B0BC*k1k1**2*k1k2*k2k2**2*2q0 + 
-     &        C1m*k1k1**3*k1k2*k2k2**2*2q0 - 
-     &        k1k1*k1k2**2*k2k2**2*2q0 + 
-     &        B0AC*k1k2**3*k2k2**2*2q0 - 
-     &        B0BC*k1k2**3*k2k2**2*2q0 + 
-     &        k1k1**2*k2k2**3*2q0 + C1m*k1k1**3*k2k2**3*2q0 + 
-     &        B0AC*k1k1*k1k2**3*m1q*2q0 + 
-     &        B0AC*k1k2**3*k2k2*m1q*2q0 + 
-     &        C1m*k1k1**3*k2k2**2*m1q*2q0 + 
-     &        C1m*k1k1**2*k1k2*k2k2**2*m1q*2q0 + 
-     &        C1m*k1k1**2*k2k2**3*m1q*2q0 - 
-     &        B0BC*k1k2**3*k2k2*m2q*2q0 - 
-     &        B0BC*k1k1**2*k2k2**2*m2q*2q0 - 
-     &        C1m*k1k1**3*k2k2**2*m2q*2q0 - 
-     &        C1m*k1k1**2*k2k2**3*m2q*2q0 + 
+        C22m = -((1.25q-1*(A03*k1k1*k1k2**3*2q0 -
+     &        A03*k1k1**2*k1k2*k2k2*2q0 -
+     &        A02*k1k1*k1k2**2*k2k2*2q0 -
+     &        k1k1**2*k1k2**2*k2k2*2q0 +
+     &        A02*k1k2**3*k2k2*2q0 +
+     &        B0AC*k1k1*k1k2**3*k2k2*2q0 -
+     &        B0BC*k1k1*k1k2**3*k2k2*2q0 +
+     &        A02*k1k1**2*k2k2**2*2q0 -
+     &        A03*k1k1**2*k2k2**2*2q0 + k1k1**3*k2k2**2*2q0 +
+     &        C1m*k1k1**4*k2k2**2*2q0 -
+     &        A02*k1k1*k1k2*k2k2**2*2q0 +
+     &        B0BC*k1k1**2*k1k2*k2k2**2*2q0 +
+     &        C1m*k1k1**3*k1k2*k2k2**2*2q0 -
+     &        k1k1*k1k2**2*k2k2**2*2q0 +
+     &        B0AC*k1k2**3*k2k2**2*2q0 -
+     &        B0BC*k1k2**3*k2k2**2*2q0 +
+     &        k1k1**2*k2k2**3*2q0 + C1m*k1k1**3*k2k2**3*2q0 +
+     &        B0AC*k1k1*k1k2**3*m1q*2q0 +
+     &        B0AC*k1k2**3*k2k2*m1q*2q0 +
+     &        C1m*k1k1**3*k2k2**2*m1q*2q0 +
+     &        C1m*k1k1**2*k1k2*k2k2**2*m1q*2q0 +
+     &        C1m*k1k1**2*k2k2**3*m1q*2q0 -
+     &        B0BC*k1k2**3*k2k2*m2q*2q0 -
+     &        B0BC*k1k1**2*k2k2**2*m2q*2q0 -
+     &        C1m*k1k1**3*k2k2**2*m2q*2q0 -
+     &        C1m*k1k1**2*k2k2**3*m2q*2q0 +
      &        A01*k1k2*(k1k1*k2k2 - k1k2**2*1q0)*2q0*
-     &         (k1k1 + k2k2 - k1k2*2q0) + 
-     &        B0AB*k1k1**3*k1k2*k2k2*3q0 - 
-     &        B0BC*k1k1**3*k1k2*k2k2*3q0 + 
-     &        B0AB*k1k1**2*k1k2*k2k2**2*3q0 + 
-     &        B0AB*k1k1**2*k1k2*k2k2*m1q*3q0 + 
-     &        B0AB*k1k1*k1k2*k2k2**2*m1q*3q0 - 
-     &        B0AB*k1k1**2*k1k2*k2k2*m2q*3q0 + 
-     &        B0BC*k1k1**2*k1k2*k2k2*m2q*3q0 - 
-     &        B0AB*k1k1*k1k2*k2k2**2*m2q*3q0 - 
-     &        A03*k1k2**4*4q0 + k1k1*k1k2**3*k2k2*4q0 + 
-     &        C2m*k1k1**2*k1k2**3*k2k2*4q0 - 
-     &        B0AC*k1k2**4*k2k2*4q0 + B0BC*k1k2**4*k2k2*4q0 - 
-     &        k1k1**2*k1k2*k2k2**2*4q0 + 
-     &        C2m*k1k1*k1k2**3*k2k2**2*4q0 - 
-     &        B0AC*k1k2**4*m1q*4q0 - 
-     &        C0m*k1k1**2*k1k2**2*k2k2*m1q*4q0 + 
-     &        C2m*k1k1*k1k2**3*k2k2*m1q*4q0 + 
-     &        C0m*k1k1**3*k2k2**2*m1q*4q0 - 
-     &        C0m*k1k1*k1k2**2*k2k2**2*m1q*4q0 + 
-     &        C2m*k1k2**3*k2k2**2*m1q*4q0 + 
-     &        C0m*k1k1**2*k2k2**3*m1q*4q0 - 
-     &        B0BC*k1k1*k1k2**2*k2k2*m2q*4q0 - 
-     &        C2m*k1k1*k1k2**3*k2k2*m2q*4q0 + 
-     &        C1m*k1k1**2*k1k2*k2k2**2*m2q*4q0 - 
-     &        C2m*k1k2**3*k2k2**2*m2q*4q0 - 
-     &        B0AC*k1k1**2*k1k2*k2k2**2*5q0 - 
-     &        B0AC*k1k1*k1k2*k2k2**3*5q0 + 
-     &        B0BC*k1k1*k1k2*k2k2**3*5q0 - 
-     &        B0AC*k1k1**2*k1k2*k2k2*m1q*5q0 - 
-     &        B0AC*k1k1*k1k2*k2k2**2*m1q*5q0 + 
-     &        B0BC*k1k1*k1k2*k2k2**2*m2q*5q0 + 
-     &        A03*k1k1*k1k2**2*k2k2*6q0 - 
-     &        B0AB*k1k1**2*k1k2**2*k2k2*6q0 + 
-     &        B0BC*k1k1**2*k1k2**2*k2k2*6q0 + 
-     &        C2m*k1k1**3*k2k2**3*6q0 + 
-     &        C1m*k1k1**2*k1k2*k2k2**3*6q0 + 
-     &        C2m*k1k1**2*k2k2**4*6q0 + 
-     &        C1m*k1k1**3*k1k2*k2k2*m1q*6q0 - 
-     &        B0AB*k1k1*k1k2**2*k2k2*m1q*6q0 + 
-     &        C2m*k1k1**3*k2k2**2*m1q*6q0 + 
-     &        C2m*k1k1**2*k2k2**3*m1q*6q0 + 
-     &        B0AB*k1k1*k1k2**2*k2k2*m2q*6q0 + 
+     &         (k1k1 + k2k2 - k1k2*2q0) +
+     &        B0AB*k1k1**3*k1k2*k2k2*3q0 -
+     &        B0BC*k1k1**3*k1k2*k2k2*3q0 +
+     &        B0AB*k1k1**2*k1k2*k2k2**2*3q0 +
+     &        B0AB*k1k1**2*k1k2*k2k2*m1q*3q0 +
+     &        B0AB*k1k1*k1k2*k2k2**2*m1q*3q0 -
+     &        B0AB*k1k1**2*k1k2*k2k2*m2q*3q0 +
+     &        B0BC*k1k1**2*k1k2*k2k2*m2q*3q0 -
+     &        B0AB*k1k1*k1k2*k2k2**2*m2q*3q0 -
+     &        A03*k1k2**4*4q0 + k1k1*k1k2**3*k2k2*4q0 +
+     &        C2m*k1k1**2*k1k2**3*k2k2*4q0 -
+     &        B0AC*k1k2**4*k2k2*4q0 + B0BC*k1k2**4*k2k2*4q0 -
+     &        k1k1**2*k1k2*k2k2**2*4q0 +
+     &        C2m*k1k1*k1k2**3*k2k2**2*4q0 -
+     &        B0AC*k1k2**4*m1q*4q0 -
+     &        C0m*k1k1**2*k1k2**2*k2k2*m1q*4q0 +
+     &        C2m*k1k1*k1k2**3*k2k2*m1q*4q0 +
+     &        C0m*k1k1**3*k2k2**2*m1q*4q0 -
+     &        C0m*k1k1*k1k2**2*k2k2**2*m1q*4q0 +
+     &        C2m*k1k2**3*k2k2**2*m1q*4q0 +
+     &        C0m*k1k1**2*k2k2**3*m1q*4q0 -
+     &        B0BC*k1k1*k1k2**2*k2k2*m2q*4q0 -
+     &        C2m*k1k1*k1k2**3*k2k2*m2q*4q0 +
+     &        C1m*k1k1**2*k1k2*k2k2**2*m2q*4q0 -
+     &        C2m*k1k2**3*k2k2**2*m2q*4q0 -
+     &        B0AC*k1k1**2*k1k2*k2k2**2*5q0 -
+     &        B0AC*k1k1*k1k2*k2k2**3*5q0 +
+     &        B0BC*k1k1*k1k2*k2k2**3*5q0 -
+     &        B0AC*k1k1**2*k1k2*k2k2*m1q*5q0 -
+     &        B0AC*k1k1*k1k2*k2k2**2*m1q*5q0 +
+     &        B0BC*k1k1*k1k2*k2k2**2*m2q*5q0 +
+     &        A03*k1k1*k1k2**2*k2k2*6q0 -
+     &        B0AB*k1k1**2*k1k2**2*k2k2*6q0 +
+     &        B0BC*k1k1**2*k1k2**2*k2k2*6q0 +
+     &        C2m*k1k1**3*k2k2**3*6q0 +
+     &        C1m*k1k1**2*k1k2*k2k2**3*6q0 +
+     &        C2m*k1k1**2*k2k2**4*6q0 +
+     &        C1m*k1k1**3*k1k2*k2k2*m1q*6q0 -
+     &        B0AB*k1k1*k1k2**2*k2k2*m1q*6q0 +
+     &        C2m*k1k1**3*k2k2**2*m1q*6q0 +
+     &        C2m*k1k1**2*k2k2**3*m1q*6q0 +
+     &        B0AB*k1k1*k1k2**2*k2k2*m2q*6q0 +
      &        m3q*(B0AC*k1k2*(k1k1 + k2k2 - k1k2*2q0)*
-     &            (-(k1k2**2*2q0) + k1k1*k2k2*5q0) + 
+     &            (-(k1k2**2*2q0) + k1k1*k2k2*5q0) +
      &           B0BC*k2k2*
-     &            (k1k2**3*2q0 + 
-     &              k1k1**2*(k2k2*2q0 - k1k2*3q0) + 
-     &              k1k1*k1k2*(k1k2*4q0 - k2k2*5q0)) - 
+     &            (k1k2**3*2q0 +
+     &              k1k1**2*(k2k2*2q0 - k1k2*3q0) +
+     &              k1k1*k1k2*(k1k2*4q0 - k2k2*5q0)) -
      &           k1k1**2*k2k2*(C1m*k1k2 + C2m*k2k2)*
-     &            (k1k1 + k2k2 - k1k2*2q0)*6q0) - 
-     &        C1m*k1k1**3*k1k2**2*k2k2*8q0 - 
-     &        C2m*k1k1*k1k2**4*k2k2*8q0 + 
-     &        C0m*k1k1*k1k2**3*k2k2*m1q*8q0 - 
-     &        C2m*k1k2**4*k2k2*m1q*8q0 - 
-     &        C0m*k1k1**2*k1k2*k2k2**2*m1q*8q0 - 
-     &        C1m*k1k1*k1k2**2*k2k2**2*m1q*8q0 + 
-     &        C1m*k1k1**2*k1k2**2*k2k2*m2q*8q0 + 
-     &        C2m*k1k2**4*k2k2*m2q*8q0 + 
-     &        C1m*k1k1*k1k2**2*k2k2**2*m2q*8q0 - 
-     &        C2m*k1k1**3*k1k2*k2k2**2*1.q1 + 
-     &        B0AC*k1k1*k1k2**2*k2k2**2*1.q1 - 
-     &        B0BC*k1k1*k1k2**2*k2k2**2*1.q1 + 
-     &        B0AC*k1k1*k1k2**2*k2k2*m1q*1.q1 - 
-     &        C2m*k1k1*k1k2*k2k2**3*m1q*1.q1 + 
-     &        C2m*k1k1**2*k1k2*k2k2**2*m2q*1.q1 + 
-     &        C2m*k1k1*k1k2*k2k2**3*m2q*1.q1 + 
-     &        C1m*k1k1**2*k1k2**3*k2k2*1.6q1 + 
-     &        C1m*k1k1*k1k2**3*k2k2*m1q*1.6q1 - 
-     &        C1m*k1k1*k1k2**3*k2k2*m2q*1.6q1 - 
-     &        C1m*k1k1**2*k1k2**2*k2k2**2*2.q1 + 
-     &        C2m*k1k1**2*k1k2**2*k2k2**2*2.q1 - 
-     &        C1m*k1k1**2*k1k2**2*k2k2*m1q*2.q1 + 
-     &        C2m*k1k1*k1k2**2*k2k2**2*m1q*2.q1 - 
-     &        C2m*k1k1*k1k2**2*k2k2**2*m2q*2.q1 - 
-     &        C2m*k1k1**2*k1k2*k2k2**3*2.2q1 - 
+     &            (k1k1 + k2k2 - k1k2*2q0)*6q0) -
+     &        C1m*k1k1**3*k1k2**2*k2k2*8q0 -
+     &        C2m*k1k1*k1k2**4*k2k2*8q0 +
+     &        C0m*k1k1*k1k2**3*k2k2*m1q*8q0 -
+     &        C2m*k1k2**4*k2k2*m1q*8q0 -
+     &        C0m*k1k1**2*k1k2*k2k2**2*m1q*8q0 -
+     &        C1m*k1k1*k1k2**2*k2k2**2*m1q*8q0 +
+     &        C1m*k1k1**2*k1k2**2*k2k2*m2q*8q0 +
+     &        C2m*k1k2**4*k2k2*m2q*8q0 +
+     &        C1m*k1k1*k1k2**2*k2k2**2*m2q*8q0 -
+     &        C2m*k1k1**3*k1k2*k2k2**2*1.q1 +
+     &        B0AC*k1k1*k1k2**2*k2k2**2*1.q1 -
+     &        B0BC*k1k1*k1k2**2*k2k2**2*1.q1 +
+     &        B0AC*k1k1*k1k2**2*k2k2*m1q*1.q1 -
+     &        C2m*k1k1*k1k2*k2k2**3*m1q*1.q1 +
+     &        C2m*k1k1**2*k1k2*k2k2**2*m2q*1.q1 +
+     &        C2m*k1k1*k1k2*k2k2**3*m2q*1.q1 +
+     &        C1m*k1k1**2*k1k2**3*k2k2*1.6q1 +
+     &        C1m*k1k1*k1k2**3*k2k2*m1q*1.6q1 -
+     &        C1m*k1k1*k1k2**3*k2k2*m2q*1.6q1 -
+     &        C1m*k1k1**2*k1k2**2*k2k2**2*2.q1 +
+     &        C2m*k1k1**2*k1k2**2*k2k2**2*2.q1 -
+     &        C1m*k1k1**2*k1k2**2*k2k2*m1q*2.q1 +
+     &        C2m*k1k1*k1k2**2*k2k2**2*m1q*2.q1 -
+     &        C2m*k1k1*k1k2**2*k2k2**2*m2q*2.q1 -
+     &        C2m*k1k1**2*k1k2*k2k2**3*2.2q1 -
      &        C2m*k1k1**2*k1k2*k2k2**2*m1q*2.2q1))/
      &    (k2k2*(k1k2**2 - k1k1*k2k2*1q0)**2*
      &      (k1k1 + k2k2 - k1k2*2q0)))
-                  
+
         Cijm(1) = C00m
         Cijm(2) = C11m
         Cijm(3) = C12m
@@ -2423,8 +2413,8 @@ c$$$!!!!!!!!!!!!!!Se k1k1 o k2k2 è 0, lo metto a zero numerico in doppia (10^-1
         call clearcache
       return
       end
-      
-*-----------ROUTINES TO REDUCE DI,DIJ-------------------*      
+
+*-----------ROUTINES TO REDUCE DI,DIJ-------------------*
       subroutine Di(k1,k2,k3,m1q,m2q,m3q,m4q,D0m,Dim)
       implicit complex*32 (D,z)
 #ifdef LOOPTOOLS
@@ -2443,21 +2433,21 @@ c$$$!!!!!!!!!!!!!!Se k1k1 o k2k2 è 0, lo metto a zero numerico in doppia (10^-1
       complex*32 k1k1,k1k2,k1k3
       complex*32 k2k2,k2k3
       complex*32 k3k3
-      
+
       external dotq
       real*16 dotq
-      
+
       real*8 deltauv,lambda2,mu2dim,m2min
       common/loop/deltauv,lambda2,mu2dim,m2min
 
       external closetomassc
       complex*32 closetomassc
-      
+
       common/lt/ltint,quadevents,ilt
       integer ltint,quadevents,ilt
       common/softphotonmass/phmass
       real*8 phmass
-      
+
       real*16 zphmass2,zdeltauv
       re=(1.q0,0.q0)
 
@@ -2478,12 +2468,12 @@ c$$$!!!!!!!!!!!!!!Se k1k1 o k2k2 è 0, lo metto a zero numerico in doppia (10^-1
       m4q   = closetomassc(m4q)
 !      m5q   = closetomassc(m5*re)
 
-*     
+*
       p1LT2= closetomassc(dotq(p1LT,p1LT)*re)
       p2LT2= closetomassc(dotq(p2LT,p2LT)*re)
       p3LT2= closetomassc(dotq(p3LT,p3LT)*re)
       p4LT2= closetomassc(dotq(p4LT,p4LT)*re)
-      
+
       x12LT= closetomassc(dotq(k2,k2)*re)
       x23LT= closetomassc(dotq(k3-k1,k3-k1)*re)
 
@@ -2494,7 +2484,7 @@ c$$$!!!!!!!!!!!!!!Se k1k1 o k2k2 è 0, lo metto a zero numerico in doppia (10^-1
       k2k3 = -(p3LT2-k3k3-k2k2)/2.q0
 !!!!!!!!!!!!!!!!!!!!
 
-      
+
         if(ilt.eq.0) then
            ilt=1
            zdeltauv=deltauv
@@ -2505,11 +2495,11 @@ c$$$!!!!!!!!!!!!!!Se k1k1 o k2k2 è 0, lo metto a zero numerico in doppia (10^-1
            call setmudim(1.q2)
            call setlambda(zphmass2)
            call setwarningLT
-#endif   
+#endif
         endif
-        
+
 #ifdef LOOPTOOLS
-      
+
       D0m   = D0C(p1LT2,p2LT2,p3LT2,p4LT2,x12LT,x23LT,m1q,m2q,m3q,m4q)
       if(m1q.eq.(0.q0,0.q0)) then
          C0ABC = C0C(p1LT2,p2LT2,x12LT,m1q,m2q,m3q)
@@ -2550,62 +2540,62 @@ c$$$!!!!!!!!!!!!!!Se k1k1 o k2k2 è 0, lo metto a zero numerico in doppia (10^-1
       else
          C0BCD = C0C(p2LT2,p3LT2,x23LT,m2q,m3q,m4q)
       endif
-      
+
 
 #endif
 
       Dim(1) = -((5.q-1*(-(1q0*(k1k3*k2k3 - k1k2*k3k3*1q0)*
-     &           (k2k3*(C0ACD - C0BCD*1q0 - 
-     &                D0m*1q0*(k1k1 + m1q - m2q*1q0)) + 
-     &             k1k3*(C0BCD - C0ABD*1q0 + 
-     &                D0m*(k2k2 + m1q - m3q*1q0)))) + 
+     &           (k2k3*(C0ACD - C0BCD*1q0 -
+     &                D0m*1q0*(k1k1 + m1q - m2q*1q0)) +
+     &             k1k3*(C0BCD - C0ABD*1q0 +
+     &                D0m*(k2k2 + m1q - m3q*1q0)))) +
      &        (k1k3*k2k2 - k1k2*k2k3*1q0)*
-     &         (k3k3*(C0ACD - C0BCD*1q0 - 
-     &              D0m*1q0*(k1k1 + m1q - m2q*1q0)) + 
-     &           k1k3*(C0BCD - C0ABC*1q0 + 
+     &         (k3k3*(C0ACD - C0BCD*1q0 -
+     &              D0m*1q0*(k1k1 + m1q - m2q*1q0)) +
+     &           k1k3*(C0BCD - C0ABC*1q0 +
      &              D0m*(k3k3 + m1q - m4q*1q0)))))/
-     &    (k1k3*(k1k3**2*k2k2 + k1k2**2*k3k3 + 
-     &        k1k1*(k2k3**2 - k2k2*k3k3*1q0) - 
+     &    (k1k3*(k1k3**2*k2k2 + k1k2**2*k3k3 +
+     &        k1k1*(k2k3**2 - k2k2*k3k3*1q0) -
      &        k1k2*k1k3*k2k3*2q0)))
-        Dim(2) = (5.q-1*(C0ABD*k1k3**2 + D0m*k1k1*k1k3*k2k3 + 
-     &      C0ACD*k1k2*k3k3 + D0m*k1k2*k1k3*k3k3 + 
-     &      D0m*k1k1*k2k2*k3k3 + D0m*k1k2*k1k3*m1q + 
-     &      D0m*k1k3*k2k3*m1q + D0m*k1k1*k3k3*m1q + 
-     &      D0m*k1k2*k3k3*m2q + D0m*k1k3**2*m3q + 
-     &      D0m*k1k1*k2k3*m4q - D0m*k1k3**2*k2k2*1q0 - 
-     &      C0ACD*k1k3*k2k3*1q0 - C0ABD*k1k1*k3k3*1q0 - 
-     &      D0m*k1k1*k1k2*k3k3*1q0 - D0m*k1k1*k2k3*k3k3*1q0 - 
-     &      D0m*k1k3**2*m1q*1q0 - D0m*k1k1*k2k3*m1q*1q0 - 
-     &      D0m*k1k2*k3k3*m1q*1q0 - D0m*k1k3*k2k3*m2q*1q0 - 
-     &      D0m*k1k1*k3k3*m3q*1q0 - D0m*k1k2*k1k3*m4q*1q0 + 
-     &      C0ABC*(k1k1*k2k3 - k1k2*k1k3*1q0) + 
-     &      C0BCD*(-(k1k2*k3k3*1q0) + 
-     &         k1k3*(k1k2 + k2k3 - k1k3*1q0) + 
+        Dim(2) = (5.q-1*(C0ABD*k1k3**2 + D0m*k1k1*k1k3*k2k3 +
+     &      C0ACD*k1k2*k3k3 + D0m*k1k2*k1k3*k3k3 +
+     &      D0m*k1k1*k2k2*k3k3 + D0m*k1k2*k1k3*m1q +
+     &      D0m*k1k3*k2k3*m1q + D0m*k1k1*k3k3*m1q +
+     &      D0m*k1k2*k3k3*m2q + D0m*k1k3**2*m3q +
+     &      D0m*k1k1*k2k3*m4q - D0m*k1k3**2*k2k2*1q0 -
+     &      C0ACD*k1k3*k2k3*1q0 - C0ABD*k1k1*k3k3*1q0 -
+     &      D0m*k1k1*k1k2*k3k3*1q0 - D0m*k1k1*k2k3*k3k3*1q0 -
+     &      D0m*k1k3**2*m1q*1q0 - D0m*k1k1*k2k3*m1q*1q0 -
+     &      D0m*k1k2*k3k3*m1q*1q0 - D0m*k1k3*k2k3*m2q*1q0 -
+     &      D0m*k1k1*k3k3*m3q*1q0 - D0m*k1k2*k1k3*m4q*1q0 +
+     &      C0ABC*(k1k1*k2k3 - k1k2*k1k3*1q0) +
+     &      C0BCD*(-(k1k2*k3k3*1q0) +
+     &         k1k3*(k1k2 + k2k3 - k1k3*1q0) +
      &         k1k1*(k3k3 - k2k3*1q0))))/
-     &  (k1k3**2*k2k2 + k1k2**2*k3k3 + 
+     &  (k1k3**2*k2k2 + k1k2**2*k3k3 +
      &    k1k1*(k2k3**2 - k2k2*k3k3*1q0) - k1k2*k1k3*k2k3*2q0)
-        Dim(3) = -((5.q-1*(C0ABD*k1k2*k1k3 + D0m*k1k1*k1k3*k2k2 + 
-     &        C0ACD*k1k2*k2k3 + D0m*k1k1*k2k2*k2k3 + 
-     &        D0m*k1k2**2*k3k3 + D0m*k1k2**2*m1q + 
-     &        D0m*k1k3*k2k2*m1q + D0m*k1k1*k2k3*m1q + 
-     &        D0m*k1k2*k2k3*m2q + D0m*k1k2*k1k3*m3q + 
-     &        D0m*k1k1*k2k2*m4q - C0ACD*k1k3*k2k2*1q0 - 
-     &        D0m*k1k2*k1k3*k2k2*1q0 - C0ABD*k1k1*k2k3*1q0 - 
-     &        D0m*k1k1*k1k2*k2k3*1q0 - D0m*k1k1*k2k2*k3k3*1q0 - 
-     &        D0m*k1k2*k1k3*m1q*1q0 - D0m*k1k1*k2k2*m1q*1q0 - 
-     &        D0m*k1k2*k2k3*m1q*1q0 - D0m*k1k3*k2k2*m2q*1q0 - 
-     &        D0m*k1k1*k2k3*m3q*1q0 - D0m*k1k2**2*m4q*1q0 + 
-     &        C0ABC*(k1k1*k2k2 - k1k2**2*1q0) + 
-     &        C0BCD*(k1k2**2 + k1k3*k2k2 + k1k1*k2k3 - 
+        Dim(3) = -((5.q-1*(C0ABD*k1k2*k1k3 + D0m*k1k1*k1k3*k2k2 +
+     &        C0ACD*k1k2*k2k3 + D0m*k1k1*k2k2*k2k3 +
+     &        D0m*k1k2**2*k3k3 + D0m*k1k2**2*m1q +
+     &        D0m*k1k3*k2k2*m1q + D0m*k1k1*k2k3*m1q +
+     &        D0m*k1k2*k2k3*m2q + D0m*k1k2*k1k3*m3q +
+     &        D0m*k1k1*k2k2*m4q - C0ACD*k1k3*k2k2*1q0 -
+     &        D0m*k1k2*k1k3*k2k2*1q0 - C0ABD*k1k1*k2k3*1q0 -
+     &        D0m*k1k1*k1k2*k2k3*1q0 - D0m*k1k1*k2k2*k3k3*1q0 -
+     &        D0m*k1k2*k1k3*m1q*1q0 - D0m*k1k1*k2k2*m1q*1q0 -
+     &        D0m*k1k2*k2k3*m1q*1q0 - D0m*k1k3*k2k2*m2q*1q0 -
+     &        D0m*k1k1*k2k3*m3q*1q0 - D0m*k1k2**2*m4q*1q0 +
+     &        C0ABC*(k1k1*k2k2 - k1k2**2*1q0) +
+     &        C0BCD*(k1k2**2 + k1k3*k2k2 + k1k1*k2k3 -
      &           k1k1*k2k2*1q0 - k1k2*(k1k3 + k2k3)*1q0)))/
-     &    (k1k3**2*k2k2 + k1k2**2*k3k3 + 
-     &      k1k1*(k2k3**2 - k2k2*k3k3*1q0) - 
+     &    (k1k3**2*k2k2 + k1k2**2*k3k3 +
+     &      k1k1*(k2k3**2 - k2k2*k3k3*1q0) -
      &      k1k2*k1k3*k2k3*2q0))
 
         call clearcache
       return
       end
-      
+
       subroutine Dij(k1,k2,k3,m1q,m2q,m3q,m4q,D0m,Dim,Dijm)
       implicit complex*32 (z)
 #ifdef LOOPTOOLS
@@ -2619,7 +2609,7 @@ c$$$!!!!!!!!!!!!!!Se k1k1 o k2k2 è 0, lo metto a zero numerico in doppia (10^-1
       complex*32 C1ABD,C2ABD
       complex*32 C1ACD,C2ACD
       complex*32 C1BCD,C2BCD
-      
+
       complex*32 D0m
       complex*32 D1m,D2m,D3m
       complex*32 Dim(3),Dijm(7)
@@ -2633,22 +2623,22 @@ c$$$!!!!!!!!!!!!!!Se k1k1 o k2k2 è 0, lo metto a zero numerico in doppia (10^-1
       complex*32 k1k1,k1k2,k1k3
       complex*32 k2k2,k2k3
       complex*32 k3k3
-      
+
       external dotq
       real*16 dotq
 
       external closetomassc
       complex*32 closetomassc
-      
+
       real*8 deltauv,lambda2,mu2dim,m2min
       common/loop/deltauv,lambda2,mu2dim,m2min
       common/softphotonmass/phmass
       real*8 phmass
 
-      
+
       common/lt/ltint,quadevents,ilt
       integer ltint,quadevents,ilt
-      
+
       real*16 zphmass2,zdeltauv
 
       re=(1.q0,0.q0)
@@ -2664,27 +2654,23 @@ c$$$!!!!!!!!!!!!!!Se k1k1 o k2k2 è 0, lo metto a zero numerico in doppia (10^-1
          p4LT(i)= -k3(i)
       enddo
 
-*     
+*
 
-c$$$      print*,'MOMENTI RED'
-c$$$      print*,k1
-c$$$      print*,k2
-c$$$      print*,k3
       p1LT2= closetomassc(dotq(p1LT,p1LT)*re)
       p2LT2= closetomassc(dotq(p2LT,p2LT)*re)
       p3LT2= closetomassc(dotq(p3LT,p3LT)*re)
       p4LT2= closetomassc(dotq(p4LT,p4LT)*re)
-      
+
       x12LT= closetomassc(dotq(k2,k2)*re)
       x23LT= closetomassc(dotq(k3-k1,k3-k1)*re)
-      
+
 !!!!!!!!!!!!!!!!!!!!LT non sa nulla di k1k2, lo riscrive partendo da P2LT2-m1^2-m2^2, lo faccio anche qui
 
       k1k2 = -(p2LT2-k1k1-k2k2)/2.q0
       k1k3 = -(x23LT-k1k1-k3k3)/2.q0
       k2k3 = -(p3LT2-k3k3-k2k2)/2.q0
 !!!!!!!!!!!!!!!!!!!!
-!!!!!!!!!!!!!!!!!!!!Vettoriali e scalare  4 pt      
+!!!!!!!!!!!!!!!!!!!!Vettoriali e scalare  4 pt
 
         if(ilt.eq.0) then
            ilt=1
@@ -2696,9 +2682,9 @@ c$$$      print*,k3
            call setmudim(1.q2)
            call setlambda(zphmass2)
            call setwarningLT
-#endif   
+#endif
         endif
-        
+
       call Di(k1,k2,k3,m1q,m2q,m3q,m4q,D0m,Dim)
       D1m=Dim(1)
       D2m=Dim(2)
@@ -2714,7 +2700,7 @@ c$$$      print*,k3
       bc1 = (C0BCD*k1k1 + C1ACD*k1k2 - C1BCD*(-k1k1 + k1k2) + C2ACD*k1k3
      >     - C2BCD*(-k1k1 + k1k3) + (D1m*k1k1 + D2m*k1k2 + D3m*k1k3)*
      >     (-k1k1 - m1q + m2q))/2.q0
-      
+
       bc2 = (C0BCD*k1k1 + C1ABD*k1k1 - C1BCD*(-k1k1 + k1k2) + C2ABD*k1k3
      >     - C2BCD*(-k1k1 + k1k3) + (D1m*k1k1 + D2m*k1k2 + D3m*k1k3)*
      >     (-k2k2 - m1q + m3q))/2.q0
@@ -2725,8 +2711,8 @@ c$$$      print*,k3
      >     (-k1k1 - m1q + m2q))/2.q0 +bc2
 
       bc2 = bc2/2.q0
-      
-      
+
+
       bc3 = (C0BCD*k1k1 + C1ABC*k1k1 + C2ABC*k1k2 - C1BCD*(-k1k1 + k1k2)
      >     - C2BCD*(-k1k1 + k1k3) + (D1m*k1k1 + D2m*k1k2 + D3m*k1k3)
      >     *(-k3k3 - m1q + m4q))/2.q0
@@ -2736,212 +2722,212 @@ c$$$      print*,k3
      >     (-k1k1 - m1q + m2q))/2.q0 + bc3
 
       bc3 = bc3/2.q0
-      
+
       bc4 = (C0BCD*k1k2 + C1ABD*k1k2 - C1BCD*(-k1k2 + k2k2) + C2ABD*k2k3
      >     - C2BCD*(-k1k2 + k2k3) + (D1m*k1k2 + D2m*k2k2 + D3m*k2k3)*
      >     (-k2k2 - m1q + m3q))/2.q0
 
-      
+
       bc5 = (C0BCD*k1k3 + C1ABD*k1k3 - C1BCD*(-k1k3 + k2k3) + C2ABD*k3k3
      >     - C2BCD*(-k1k3 + k3k3) + (D1m*k1k3 + D2m*k2k3 + D3m*k3k3)*
      >     (-k2k2 - m1q + m3q))/2.q0
 
-      
+
       bc5 = (C0BCD*k1k2 + C1ABC*k1k2 + C2ABC*k2k2 - C1BCD*(-k1k2 + k2k2)
      >     - C2BCD*(-k1k2 + k2k3) + (D1m*k1k2 + D2m*k2k2 + D3m*k2k3)*
      >     (-k3k3 - m1q + m4q))/2.q0 +bc5
 
       bc5 =bc5/2.q0
-      
+
       bc6 = (C0BCD*k1k3 + C1ABC*k1k3 + C2ABC*k2k3 - C1BCD*(-k1k3 + k2k3)
      >     - C2BCD*(-k1k3 + k3k3) + (D1m*k1k3 + D2m*k2k3 + D3m*k3k3)*
      >     (-k3k3 - m1q + m4q))/2.q0
 
-      
-      Dijm(1) = (bc6*k1k1*k2k2 + bc0*k1k3**2*k2k2 + 
-     &    bc0*k1k1*k2k3**2 - bc6*k1k2**2*1.q0 - 
-     &    bc4*k1k3**2*1.q0 - bc1*k2k3**2*1.q0 + 
-     &    bc5*k1k2*k1k3*2.q0 - bc3*k1k3*k2k2*2.q0 - 
-     &    bc5*k1k1*k2k3*2.q0 + bc3*k1k2*k2k3*2.q0 + 
-     &    bc2*k1k3*k2k3*2.q0 - bc0*k1k2*k1k3*k2k3*2.q0 + 
-     &    k3k3*(bc4*k1k1 + bc0*k1k2**2 + bc1*k2k2 - 
+
+      Dijm(1) = (bc6*k1k1*k2k2 + bc0*k1k3**2*k2k2 +
+     &    bc0*k1k1*k2k3**2 - bc6*k1k2**2*1.q0 -
+     &    bc4*k1k3**2*1.q0 - bc1*k2k3**2*1.q0 +
+     &    bc5*k1k2*k1k3*2.q0 - bc3*k1k3*k2k2*2.q0 -
+     &    bc5*k1k1*k2k3*2.q0 + bc3*k1k2*k2k3*2.q0 +
+     &    bc2*k1k3*k2k3*2.q0 - bc0*k1k2*k1k3*k2k3*2.q0 +
+     &    k3k3*(bc4*k1k1 + bc0*k1k2**2 + bc1*k2k2 -
      &       bc0*k1k1*k2k2*1.q0 - bc2*k1k2*2.q0))/
-     &  (k1k3**2*k2k2 + k1k2**2*k3k3 + 
+     &  (k1k3**2*k2k2 + k1k2**2*k3k3 +
      &    k1k1*(k2k3**2 - k2k2*k3k3*1.q0) - k1k2*k1k3*k2k3*2.q0)
-        Dijm(2) = (bc6*(k1k3**2*k2k2**2 + 
-     &       k2k2*k3k3*(k1k1*k2k2 - k1k2**2*1.q0) - 
-     &       k1k2*k1k3*k2k2*k2k3*2.q0 + 
-     &       k2k3**2*(-(k1k1*k2k2*1.q0) + k1k2**2*2.q0)) + 
-     &    k3k3**2*(bc4*(k1k2**2 + k1k1*k2k2) + 
-     &       k2k2*(bc0*k1k2**2 - bc0*k1k1*k2k2*1.q0 + 
-     &          bc1*k2k2*2.q0 - bc2*k1k2*4.q0)) + 
-     &    k2k3*(-(bc5*k1k3**2*k2k2*2.q0) + 
-     &       k2k3**3*(-(bc0*k1k1*1.q0) + bc1*2.q0) + 
+        Dijm(2) = (bc6*(k1k3**2*k2k2**2 +
+     &       k2k2*k3k3*(k1k1*k2k2 - k1k2**2*1.q0) -
+     &       k1k2*k1k3*k2k2*k2k3*2.q0 +
+     &       k2k3**2*(-(k1k1*k2k2*1.q0) + k1k2**2*2.q0)) +
+     &    k3k3**2*(bc4*(k1k2**2 + k1k1*k2k2) +
+     &       k2k2*(bc0*k1k2**2 - bc0*k1k1*k2k2*1.q0 +
+     &          bc1*k2k2*2.q0 - bc2*k1k2*4.q0)) +
+     &    k2k3*(-(bc5*k1k3**2*k2k2*2.q0) +
+     &       k2k3**3*(-(bc0*k1k1*1.q0) + bc1*2.q0) +
      &       k2k3**2*2.q0*
-     &        (bc5*k1k1 + bc0*k1k2*k1k3 - bc3*k1k2*2.q0 - 
-     &          bc2*k1k3*2.q0) + 
-     &       k1k3*k2k3*(-(bc0*k1k3*k2k2*1.q0) + bc4*k1k3*2.q0 + 
-     &          bc3*k2k2*4.q0)) - 
+     &        (bc5*k1k1 + bc0*k1k2*k1k3 - bc3*k1k2*2.q0 -
+     &          bc2*k1k3*2.q0) +
+     &       k1k3*k2k3*(-(bc0*k1k3*k2k2*1.q0) + bc4*k1k3*2.q0 +
+     &          bc3*k2k2*4.q0)) -
      &    k3k3*1.q0*(k2k3*2.q0*
-     &        (k1k2*(bc5*k1k2 + bc4*k1k3) + 
-     &          k2k2*(bc5*k1k1 + bc0*k1k2*k1k3 - 
-     &             bc3*k1k2*2.q0 - bc2*k1k3*2.q0)) + 
-     &       k2k3**2*(bc4*k1k1 + bc0*k1k2**2 - 
-     &          bc0*k1k1*k2k2*2.q0 - bc2*k1k2*4.q0 + 
-     &          bc1*k2k2*4.q0) + 
-     &       k1k3*k2k2*(bc4*k1k3 - bc0*k1k3*k2k2*1.q0 - 
+     &        (k1k2*(bc5*k1k2 + bc4*k1k3) +
+     &          k2k2*(bc5*k1k1 + bc0*k1k2*k1k3 -
+     &             bc3*k1k2*2.q0 - bc2*k1k3*2.q0)) +
+     &       k2k3**2*(bc4*k1k1 + bc0*k1k2**2 -
+     &          bc0*k1k1*k2k2*2.q0 - bc2*k1k2*4.q0 +
+     &          bc1*k2k2*4.q0) +
+     &       k1k3*k2k2*(bc4*k1k3 - bc0*k1k3*k2k2*1.q0 -
      &          bc5*k1k2*4.q0 + bc3*k2k2*4.q0)))/
-     &  (k1k3**2*k2k2 + k1k2**2*k3k3 + 
+     &  (k1k3**2*k2k2 + k1k2**2*k3k3 +
      &     k1k1*(k2k3**2 - k2k2*k3k3*1.q0) - k1k2*k1k3*k2k3*2.q0
      &     )**2
-        Dijm(5) = (k1k3**3*k2k3*2.q0*(bc0*k1k2 - bc2*2.q0) - 
+        Dijm(5) = (k1k3**3*k2k3*2.q0*(bc0*k1k2 - bc2*2.q0) -
      &    k1k3*k2k3**2*1.q0*
-     &     (bc0*k1k1*k1k3 + bc3*k1k1*2.q0 - bc1*k1k3*2.q0) + 
-     &    k1k3**3*(-(bc0*k1k3*k2k2*1.q0) + bc4*k1k3*2.q0 + 
-     &       bc3*k2k2*2.q0) + 
-     &    bc6*(k1k1*(k1k1*(k2k3**2 + k2k2*k3k3) - 
-     &          k1k3**2*k2k2*1.q0) - k1k1*k1k2*k1k3*k2k3*2.q0 + 
-     &       k1k2**2*(-(k1k1*k3k3*1.q0) + k1k3**2*2.q0)) - 
+     &     (bc0*k1k1*k1k3 + bc3*k1k1*2.q0 - bc1*k1k3*2.q0) +
+     &    k1k3**3*(-(bc0*k1k3*k2k2*1.q0) + bc4*k1k3*2.q0 +
+     &       bc3*k2k2*2.q0) +
+     &    bc6*(k1k1*(k1k1*(k2k3**2 + k2k2*k3k3) -
+     &          k1k3**2*k2k2*1.q0) - k1k1*k1k2*k1k3*k2k3*2.q0 +
+     &       k1k2**2*(-(k1k1*k3k3*1.q0) + k1k3**2*2.q0)) -
      &    bc5*(k1k2*k1k3 - k1k1*k2k3*1.q0)*
-     &     (k1k3**2 - k1k1*k3k3*1.q0)*4.q0 + 
-     &    k3k3**2*((bc1 + bc0*k1k1)*k1k2**2 + 
-     &       k1k1*k2k2*(bc1 - bc0*k1k1*1.q0) + 
-     &       bc4*k1k1**2*2.q0 - bc2*k1k1*k1k2*4.q0) - 
-     &    k3k3*1.q0*(k1k1*k2k3**2*(bc1 - bc0*k1k1*1.q0) + 
-     &       bc3*k1k3*(k1k2**2 + k1k1*k2k2)*2.q0 + 
+     &     (k1k3**2 - k1k1*k3k3*1.q0)*4.q0 +
+     &    k3k3**2*((bc1 + bc0*k1k1)*k1k2**2 +
+     &       k1k1*k2k2*(bc1 - bc0*k1k1*1.q0) +
+     &       bc4*k1k1**2*2.q0 - bc2*k1k1*k1k2*4.q0) -
+     &    k3k3*1.q0*(k1k1*k2k3**2*(bc1 - bc0*k1k1*1.q0) +
+     &       bc3*k1k3*(k1k2**2 + k1k1*k2k2)*2.q0 +
      &       k1k3*k2k3*2.q0*
-     &        ((bc1 + bc0*k1k1)*k1k2 - bc2*k1k1*2.q0) - 
-     &       bc3*k1k1*k1k2*k2k3*4.q0 + 
-     &       k1k3**2*(bc0*k1k2**2 + bc1*k2k2 - 
-     &          bc0*k1k1*k2k2*2.q0 + bc4*k1k1*4.q0 - 
+     &        ((bc1 + bc0*k1k1)*k1k2 - bc2*k1k1*2.q0) -
+     &       bc3*k1k1*k1k2*k2k3*4.q0 +
+     &       k1k3**2*(bc0*k1k2**2 + bc1*k2k2 -
+     &          bc0*k1k1*k2k2*2.q0 + bc4*k1k1*4.q0 -
      &          bc2*k1k2*4.q0)))/
-     &  (k1k3**2*k2k2 + k1k2**2*k3k3 + 
+     &  (k1k3**2*k2k2 + k1k2**2*k3k3 +
      &     k1k1*(k2k3**2 - k2k2*k3k3*1.q0) - k1k2*k1k3*k2k3*2.q0
      &     )**2
-        Dijm(7) = ((bc4*k1k1 + bc0*k1k2**2 + bc1*k2k2 - 
+        Dijm(7) = ((bc4*k1k1 + bc0*k1k2**2 + bc1*k2k2 -
      &       bc0*k1k1*k2k2*1.q0 - bc2*k1k2*2.q0)*
-     &     (k1k1*k2k2*k3k3 - k1k3**2*k2k2*1.q0 - 
-     &       k1k1*k2k3**2*1.q0 - k1k2**2*k3k3*1.q0 + 
-     &       k1k2*k1k3*k2k3*2.q0) + 
-     &    2.q0*(bc6*(k1k2**2 - k1k1*k2k2*1.q0)**2 + 
-     &       k2k3*(k1k2*(bc5*k1k1*k1k2 + bc2*k1k2*k1k3 - 
-     &             bc3*k1k2**2*1.q0 - bc4*k1k1*k1k3*1.q0) + 
-     &          k2k2*(bc3*k1k1*k1k2 + bc2*k1k1*k1k3 - 
+     &     (k1k1*k2k2*k3k3 - k1k3**2*k2k2*1.q0 -
+     &       k1k1*k2k3**2*1.q0 - k1k2**2*k3k3*1.q0 +
+     &       k1k2*k1k3*k2k3*2.q0) +
+     &    2.q0*(bc6*(k1k2**2 - k1k1*k2k2*1.q0)**2 +
+     &       k2k3*(k1k2*(bc5*k1k1*k1k2 + bc2*k1k2*k1k3 -
+     &             bc3*k1k2**2*1.q0 - bc4*k1k1*k1k3*1.q0) +
+     &          k2k2*(bc3*k1k1*k1k2 + bc2*k1k1*k1k3 -
      &             bc5*k1k1**2*1.q0 - bc1*k1k2*k1k3*1.q0))*2.q0
-     &        + k2k3**2*(bc4*k1k1**2 + 
-     &          k1k2*(bc1*k1k2 - bc2*k1k1*2.q0)) + 
+     &        + k2k3**2*(bc4*k1k1**2 +
+     &          k1k2*(bc1*k1k2 - bc2*k1k1*2.q0)) +
      &       k1k3*(k1k2*k2k2*
-     &           (bc5*k1k1 + bc3*k1k2 - bc2*k1k3*1.q0)*2.q0 + 
-     &          k2k2**2*(bc1*k1k3 - bc3*k1k1*2.q0) + 
+     &           (bc5*k1k1 + bc3*k1k2 - bc2*k1k3*1.q0)*2.q0 +
+     &          k2k2**2*(bc1*k1k3 - bc3*k1k1*2.q0) +
      &          k1k2**2*(bc4*k1k3 - bc5*k1k2*2.q0))))/
-     &  (k1k3**2*k2k2 + k1k2**2*k3k3 + 
+     &  (k1k3**2*k2k2 + k1k2**2*k3k3 +
      &     k1k1*(k2k3**2 - k2k2*k3k3*1.q0) - k1k2*k1k3*k2k3*2.q0
      &     )**2
-        Dijm(3) = (bc6*(k1k2**3*k3k3 - 
-     &       k1k2*(k1k3**2*k2k2 + k1k1*k2k3**2 + 
+        Dijm(3) = (bc6*(k1k2**3*k3k3 -
+     &       k1k2*(k1k3**2*k2k2 + k1k1*k2k3**2 +
      &          k1k1*k2k2*k3k3)*1.q0 + k1k1*k1k3*k2k2*k2k3*2.q0)
-     &      + k3k3**2*(bc2*k1k1*k2k2 + bc0*k1k1*k1k2*k2k2 - 
-     &       bc0*k1k2**3*1.q0 - bc4*k1k1*k1k2*2.q0 - 
-     &       bc1*k1k2*k2k2*2.q0 + bc2*k1k2**2*3.q0) + 
-     &    k2k3*(k2k3**2*(bc3*k1k1 + bc0*k1k1*k1k3 - 
-     &          bc1*k1k3*2.q0) + 
+     &      + k3k3**2*(bc2*k1k1*k2k2 + bc0*k1k1*k1k2*k2k2 -
+     &       bc0*k1k2**3*1.q0 - bc4*k1k1*k1k2*2.q0 -
+     &       bc1*k1k2*k2k2*2.q0 + bc2*k1k2**2*3.q0) +
+     &    k2k3*(k2k3**2*(bc3*k1k1 + bc0*k1k1*k1k3 -
+     &          bc1*k1k3*2.q0) +
      &       k1k3*k2k3*2.q0*
-     &        (bc3*k1k2 - bc0*k1k2*k1k3*1.q0 + bc2*k1k3*2.q0) + 
-     &       k1k3**2*(bc0*k1k3*k2k2 - bc4*k1k3*2.q0 - 
-     &          bc3*k2k2*3.q0)) + 
-     &    bc5*(k1k3**3*k2k2 + k1k2*k1k3**2*k2k3*2.q0 - 
-     &       k1k3*1.q0*(k1k1*k2k2*k3k3 + k1k1*k2k3**2*3.q0 + 
+     &        (bc3*k1k2 - bc0*k1k2*k1k3*1.q0 + bc2*k1k3*2.q0) +
+     &       k1k3**2*(bc0*k1k3*k2k2 - bc4*k1k3*2.q0 -
+     &          bc3*k2k2*3.q0)) +
+     &    bc5*(k1k3**3*k2k2 + k1k2*k1k3**2*k2k3*2.q0 -
+     &       k1k3*1.q0*(k1k1*k2k2*k3k3 + k1k1*k2k3**2*3.q0 +
      &          k1k2**2*k3k3*3.q0) + k1k1*k1k2*k2k3*k3k3*4.q0)
-     &     + k3k3*(bc4*k1k3*(k1k2*k1k3 + k1k1*k2k3)*2.q0 - 
+     &     + k3k3*(bc4*k1k3*(k1k2*k1k3 + k1k1*k2k3)*2.q0 -
      &       k2k3**2*1.q0*
-     &        (bc2*k1k1 + bc0*k1k1*k1k2 - bc1*k1k2*2.q0) - 
+     &        (bc2*k1k1 + bc0*k1k1*k1k2 - bc1*k1k2*2.q0) -
      &       k2k3*1.q0*(k2k2*
-     &           (bc3*k1k1 + bc0*k1k1*k1k3 - bc1*k1k3*2.q0) + 
-     &          k1k2*(bc3*k1k2 - bc0*k1k2*k1k3*1.q0 + 
-     &             bc2*k1k3*2.q0)*3.q0) - 
+     &           (bc3*k1k1 + bc0*k1k1*k1k3 - bc1*k1k3*2.q0) +
+     &          k1k2*(bc3*k1k2 - bc0*k1k2*k1k3*1.q0 +
+     &             bc2*k1k3*2.q0)*3.q0) -
      &       k1k3*k2k2*1.q0*
      &        (bc2*k1k3 + bc0*k1k2*k1k3 - bc3*k1k2*4.q0)))/
-     &  (k1k3**2*k2k2 + k1k2**2*k3k3 + 
+     &  (k1k3**2*k2k2 + k1k2**2*k3k3 +
      &     k1k1*(k2k3**2 - k2k2*k3k3*1.q0) - k1k2*k1k3*k2k3*2.q0
      &     )**2
-        Dijm(4) = (bc4*k1k3**3*k2k2 + bc2*k1k1*k2k3**3 + 
-     &    bc0*k1k1*k1k2*k2k3**3 - bc0*k1k3**3*k2k2**2*1.q0 - 
-     &    bc4*k1k1*k1k3*k2k3**2*1.q0 - 
-     &    bc3*k1k1*k2k2*k2k3**2*1.q0 - 
-     &    bc0*k1k1*k1k3*k2k2*k2k3**2*1.q0 + 
-     &    bc5*k1k2**2*k1k3*k2k3*2.q0 + 
-     &    bc2*k1k2*k1k3*k2k3**2*2.q0 - 
-     &    bc0*k1k2**2*k1k3*k2k3**2*2.q0 + 
-     &    bc1*k1k3*k2k2*k2k3**2*2.q0 - bc1*k1k2*k2k3**3*2.q0 - 
+        Dijm(4) = (bc4*k1k3**3*k2k2 + bc2*k1k1*k2k3**3 +
+     &    bc0*k1k1*k1k2*k2k3**3 - bc0*k1k3**3*k2k2**2*1.q0 -
+     &    bc4*k1k1*k1k3*k2k3**2*1.q0 -
+     &    bc3*k1k1*k2k2*k2k3**2*1.q0 -
+     &    bc0*k1k1*k1k3*k2k2*k2k3**2*1.q0 +
+     &    bc5*k1k2**2*k1k3*k2k3*2.q0 +
+     &    bc2*k1k2*k1k3*k2k3**2*2.q0 -
+     &    bc0*k1k2**2*k1k3*k2k3**2*2.q0 +
+     &    bc1*k1k3*k2k2*k2k3**2*2.q0 - bc1*k1k2*k2k3**3*2.q0 -
      &    bc6*(k1k2**2 - k1k1*k2k2*1.q0)*
-     &     (k1k2*k2k3 - k1k3*k2k2*1.q0)*2.q0 - 
-     &    bc5*k1k2*k1k3**2*k2k2*3.q0 + 
-     &    bc3*k1k3**2*k2k2**2*3.q0 - 
-     &    bc2*k1k3**2*k2k2*k2k3*3.q0 + 
-     &    bc0*k1k2*k1k3**2*k2k2*k2k3*3.q0 - 
-     &    bc5*k1k1*k1k2*k2k3**2*3.q0 + 
-     &    bc5*k1k1*k1k3*k2k2*k2k3*4.q0 + 
-     &    bc3*k1k2**2*k2k3**2*4.q0 + 
-     &    k3k3*(-(bc4*k1k3*(k1k2**2 + k1k1*k2k2)*1.q0) + 
-     &       bc5*(k1k2**3 - k1k1*k1k2*k2k2*1.q0) + 
-     &       bc4*k1k1*k1k2*k2k3*2.q0 - 
-     &       k2k3*1.q0*(bc2*k1k1*k2k2 + bc0*k1k1*k1k2*k2k2 - 
-     &          bc0*k1k2**3*1.q0 - bc1*k1k2*k2k2*2.q0 + 
-     &          bc2*k1k2**2*3.q0) + 
-     &       k2k2*(k2k2*(bc3*k1k1 + bc0*k1k1*k1k3 - 
-     &             bc1*k1k3*2.q0) - 
+     &     (k1k2*k2k3 - k1k3*k2k2*1.q0)*2.q0 -
+     &    bc5*k1k2*k1k3**2*k2k2*3.q0 +
+     &    bc3*k1k3**2*k2k2**2*3.q0 -
+     &    bc2*k1k3**2*k2k2*k2k3*3.q0 +
+     &    bc0*k1k2*k1k3**2*k2k2*k2k3*3.q0 -
+     &    bc5*k1k1*k1k2*k2k3**2*3.q0 +
+     &    bc5*k1k1*k1k3*k2k2*k2k3*4.q0 +
+     &    bc3*k1k2**2*k2k3**2*4.q0 +
+     &    k3k3*(-(bc4*k1k3*(k1k2**2 + k1k1*k2k2)*1.q0) +
+     &       bc5*(k1k2**3 - k1k1*k1k2*k2k2*1.q0) +
+     &       bc4*k1k1*k1k2*k2k3*2.q0 -
+     &       k2k3*1.q0*(bc2*k1k1*k2k2 + bc0*k1k1*k1k2*k2k2 -
+     &          bc0*k1k2**3*1.q0 - bc1*k1k2*k2k2*2.q0 +
+     &          bc2*k1k2**2*3.q0) +
+     &       k2k2*(k2k2*(bc3*k1k1 + bc0*k1k1*k1k3 -
+     &             bc1*k1k3*2.q0) -
      &          k1k2*1.q0*
      &           (bc3*k1k2 + bc0*k1k2*k1k3 - bc2*k1k3*4.q0)))
      &     - bc3*k1k2*k1k3*k2k2*k2k3*6.q0)/
-     &  (k1k3**2*k2k2 + k1k2**2*k3k3 + 
+     &  (k1k3**2*k2k2 + k1k2**2*k3k3 +
      &     k1k1*(k2k3**2 - k2k2*k3k3*1.q0) - k1k2*k1k3*k2k3*2.q0
      &     )**2
-        Dijm(6) = -((1.q0*(bc1*k1k3**2*k2k2*k2k3 + 
-     &        bc0*k1k1*k1k3**2*k2k2*k2k3 + 
-     &        bc0*k1k1**2*k2k3**3 - bc2*k1k3**3*k2k2*1.q0 - 
-     &        bc0*k1k2*k1k3**3*k2k2*1.q0 - 
-     &        bc1*k1k1*k2k3**3*1.q0 + bc4*k1k2*k1k3**3*2.q0 - 
-     &        bc3*k1k2**2*k1k3*k2k3*2.q0 - 
-     &        bc4*k1k1*k1k3**2*k2k3*2.q0 - 
-     &        bc2*k1k2*k1k3**2*k2k3*2.q0 + 
-     &        bc0*k1k2**2*k1k3**2*k2k3*2.q0 + 
+        Dijm(6) = -((1.q0*(bc1*k1k3**2*k2k2*k2k3 +
+     &        bc0*k1k1*k1k3**2*k2k2*k2k3 +
+     &        bc0*k1k1**2*k2k3**3 - bc2*k1k3**3*k2k2*1.q0 -
+     &        bc0*k1k2*k1k3**3*k2k2*1.q0 -
+     &        bc1*k1k1*k2k3**3*1.q0 + bc4*k1k2*k1k3**3*2.q0 -
+     &        bc3*k1k2**2*k1k3*k2k3*2.q0 -
+     &        bc4*k1k1*k1k3**2*k2k3*2.q0 -
+     &        bc2*k1k2*k1k3**2*k2k3*2.q0 +
+     &        bc0*k1k2**2*k1k3**2*k2k3*2.q0 +
      &        bc6*(k1k2**2 - k1k1*k2k2*1.q0)*
-     &         (k1k2*k1k3 - k1k1*k2k3*1.q0)*2.q0 + 
-     &        bc3*k1k2*k1k3**2*k2k2*3.q0 + 
-     &        bc3*k1k1*k1k2*k2k3**2*3.q0 + 
-     &        bc2*k1k1*k1k3*k2k3**2*3.q0 - 
-     &        bc0*k1k1*k1k2*k1k3*k2k3**2*3.q0 - 
-     &        bc3*k1k1*k1k3*k2k2*k2k3*4.q0 + 
-     &        k3k3*(bc3*(k1k1*k1k2*k2k2 - k1k2**3*1.q0) + 
-     &           k1k3*(bc2*k1k1*k2k2 + bc0*k1k1*k1k2*k2k2 - 
-     &              bc0*k1k2**3*1.q0 - bc4*k1k1*k1k2*2.q0 - 
-     &              bc1*k1k2*k2k2*2.q0 + bc2*k1k2**2*3.q0) + 
-     &           k2k3*((bc1 + bc0*k1k1)*k1k2**2 + 
-     &              k1k1*k2k2*(bc1 - bc0*k1k1*1.q0) + 
-     &              bc4*k1k1**2*2.q0 - bc2*k1k1*k1k2*4.q0)) + 
-     &        bc5*(k1k1*(k1k3**2*k2k2 - 
-     &              k1k1*1.q0*(k2k2*k3k3 + k2k3**2*3.q0)) + 
-     &           k1k2**2*(k1k1*k3k3 - k1k3**2*4.q0) + 
+     &         (k1k2*k1k3 - k1k1*k2k3*1.q0)*2.q0 +
+     &        bc3*k1k2*k1k3**2*k2k2*3.q0 +
+     &        bc3*k1k1*k1k2*k2k3**2*3.q0 +
+     &        bc2*k1k1*k1k3*k2k3**2*3.q0 -
+     &        bc0*k1k1*k1k2*k1k3*k2k3**2*3.q0 -
+     &        bc3*k1k1*k1k3*k2k2*k2k3*4.q0 +
+     &        k3k3*(bc3*(k1k1*k1k2*k2k2 - k1k2**3*1.q0) +
+     &           k1k3*(bc2*k1k1*k2k2 + bc0*k1k1*k1k2*k2k2 -
+     &              bc0*k1k2**3*1.q0 - bc4*k1k1*k1k2*2.q0 -
+     &              bc1*k1k2*k2k2*2.q0 + bc2*k1k2**2*3.q0) +
+     &           k2k3*((bc1 + bc0*k1k1)*k1k2**2 +
+     &              k1k1*k2k2*(bc1 - bc0*k1k1*1.q0) +
+     &              bc4*k1k1**2*2.q0 - bc2*k1k1*k1k2*4.q0)) +
+     &        bc5*(k1k1*(k1k3**2*k2k2 -
+     &              k1k1*1.q0*(k2k2*k3k3 + k2k3**2*3.q0)) +
+     &           k1k2**2*(k1k1*k3k3 - k1k3**2*4.q0) +
      &           k1k1*k1k2*k1k3*k2k3*6.q0)))/
-     &    (k1k3**2*k2k2 + k1k2**2*k3k3 + 
-     &       k1k1*(k2k3**2 - k2k2*k3k3*1.q0) - 
+     &    (k1k3**2*k2k2 + k1k2**2*k3k3 +
+     &       k1k1*(k2k3**2 - k2k2*k3k3*1.q0) -
      &       k1k2*k1k3*k2k3*2.q0)**2)
         call clearcache
       return
       end
 
-*-----------ROUTINES TO REDUCE EI,EIJ-------------------*      
+*-----------ROUTINES TO REDUCE EI,EIJ-------------------*
 
-      
+
       subroutine Eij(k1,k2,k3,k4,m1,m2,m3,m4,m5,E0m,Eim,Eijm)
 c     In this routine we evaluate the numerical decomposition of E_ij
 C     E_i and E_0 as a function of D0,C0,B0,A0. We use the package
 c     hexagon.m of https://arxiv.org/pdf/0812.2134 to get the symbolic
 c     decomposition. The convention for the loop integral is
-c      
+c
 c          1             1      {1,q^mu,q^muq^nu}       1              1
 c     --------     ----------    -------------   -------------  --------------
-c     (q^2-m1q)  ((q+k1)^2-m2q)  ((q+k2)^2-m3q)  ((q+k3)^2-m4q)  ((q+k4)^2-m5q) 
+c     (q^2-m1q)  ((q+k1)^2-m2q)  ((q+k2)^2-m3q)  ((q+k3)^2-m4q)  ((q+k4)^2-m5q)
 c
 !      implicit none
       implicit complex*32 (u-z)
@@ -2974,7 +2960,7 @@ c
       complex*32 C0ax34LTp3LT2p4LT2m5qm3qm4q
       complex*32 C0ax45LTp4LT2p5LT2m1qm4qm5q
       complex*32 C0ax51LTp2LT2x34LTm5qm2qm3q
-      complex*32 C0ax51LTx23LTp4LT2m5qm2qm4q      
+      complex*32 C0ax51LTx23LTp4LT2m5qm2qm4q
 
       complex*32 p1LT2,p2LT2,p3LT2,p4LT2,p5LT2
       complex*32 x12LT,x23LT,x34LT,x45LT,x51LT
@@ -2987,10 +2973,10 @@ c
       complex*32 k3k3,k3k4
       complex*32 k4k4
 
-      
+
       common/lt/ltint,quadevents,ilt
       integer ltint,quadevents,ilt
-      
+
       real*8 deltauv,lambda2,mu2dim,m2min
       common/loop/deltauv,lambda2,mu2dim,m2min
 
@@ -2999,10 +2985,10 @@ c
 
       external closetomassc
       complex*32 closetomassc
-      
+
       common/softphotonmass/phmass
       real*8 phmass
-      
+
       real*16 zphmass2,zdeltauv
       re=(1.q0,0.q0)
 
@@ -3019,7 +3005,7 @@ c
          p5LT(i)= -k4(i)
       enddo
 
-*                                                                                             
+*
       m1q   = closetomassc(m1*re)
       m2q   = closetomassc(m2*re)
       m3q   = closetomassc(m3*re)
@@ -3038,7 +3024,7 @@ c
       x45LT= closetomassc(dotq(k3,k3)*re)
       x51LT= closetomassc(dotq(k1-k4,k1-k4)*re)
 
-!!!!!!!!!!!!!!!!!!!!LT non sa nulla di kikj                                                                               
+!!!!!!!!!!!!!!!!!!!!LT non sa nulla di kikj
       k1k2 = -(p2LT2-k1k1-k2k2)/2.q0
       k1k3 = -(x23LT-k1k1-k3k3)/2.q0
       k1k4 = -(x51LT-k1k1-k4k4)/2.q0
@@ -3056,10 +3042,10 @@ c
            call setmudim(1.q2)
            call setlambda(zphmass2)
            call setwarningLT
-#endif   
+#endif
         endif
 
-        
+
       include 'pipirad/decomposition5pt/assignements.f'
 
 #ifdef LOOPTOOLS
@@ -3080,7 +3066,7 @@ c
      >     p1LT2,p2LT2,p3LT2,x45LT,x12LT,x23LT,
      >     m1q,m2q,m3q,m4q)
 
-      
+
       C0ap1LT2p2LT2x12LTm1qm2qm3q = C0C(
      >     p1LT2,p2LT2,x12LT,m1q,m2q,m3q)
       C0ap1LT2x23LTx45LTm1qm2qm4q = C0C(
@@ -3095,7 +3081,7 @@ c
      >     x23LT,p2LT2,p3LT2,m4q,m2q,m3q)
       C0ax34LTp3LT2p4LT2m5qm3qm4q = C0C(
      >     x34LT,p3LT2,p4LT2,m5q,m3q,m4q)
-      
+
       C0ax45LTp4LT2p5LT2m1qm4qm5q = C0C(
      >     x45LT,p4LT2,p5LT2,m1q,m4q,m5q)
 
@@ -3104,7 +3090,7 @@ c
          C0ax45LTp4LT2p5LT2m1qm4qm5q = C0C(
      >        p5LT2,p4LT2,x45LT,m5q,m1q,m4q)
       endif
-      
+
       C0ax51LTp2LT2x34LTm5qm2qm3q = C0C(
      >     x51LT,p2LT2,x34LT,m5q,m2q,m3q)
       C0ax51LTx23LTp4LT2m5qm2qm4q = C0C(
@@ -3117,15 +3103,15 @@ c
 !!!!!!!Ei!!!!!!!!
 
       include 'pipirad/decomposition5pt/Ei.F'
-      
+
 !!!!!!Eij!!!!!!!!
-      
+
       include 'pipirad/decomposition5pt/Eij.F'
       call clearcache
       return
-      
+
       end
-            
+
       subroutine Eij_dispq(k1,k2,k3,k4,m1,m2,m3,m4,m5,
      >     s,disp,E0m,Eim,Eijm)
       implicit complex*32 (u-z)
@@ -3160,7 +3146,7 @@ c
       complex*32 C0ax34LTp3LT2p4LT2m5qm3qm4q
       complex*32 C0ax45LTp4LT2p5LT2m1qm4qm5q
       complex*32 C0ax51LTp2LT2x34LTm5qm2qm3q
-      complex*32 C0ax51LTx23LTp4LT2m5qm2qm4q      
+      complex*32 C0ax51LTx23LTp4LT2m5qm2qm4q
 
       complex*32 p1LT2,p2LT2,p3LT2,p4LT2,p5LT2
       complex*32 x12LT,x23LT,x34LT,x45LT,x51LT
@@ -3173,10 +3159,10 @@ c
       complex*32 k3k3,k3k4
       complex*32 k4k4
 
-      
+
       common/lt/ltint,quadevents,ilt
       integer ltint,quadevents,ilt
-      
+
       real*8 deltauv,lambda2,mu2dim,m2min
       common/loop/deltauv,lambda2,mu2dim,m2min
 
@@ -3185,26 +3171,26 @@ c
 
       external closetomassc
       complex*32 closetomassc
-      
+
       common/softphotonmass/phmass
       real*8 phmass
-      
+
       real*16 zphmass2,zdeltauv
 
-      
+
 *------------FsQED
       common/hparam/ampi
-      double precision ampi,s,sp	
+      double precision ampi,s,sp
 
       integer ifound
-      
+
       external Itot1ovsp_dimreg
       real*8 Itot1ovsp_dimreg
 
       external Itotspovsp_dimreg
       real*8 Itotspovsp_dimreg
 
-      
+
       external Itotspovsp_lambdarad
       real*8 Itotspovsp_lambdarad
 
@@ -3221,8 +3207,8 @@ c
       integer disp
       Complex*32 setrezq
       real*16 masses(5)
-      
-            
+
+
       D0ax51LTp2LT2p3LT2p4LT2x34LTx23LTm5qm2qm3qm4q = (0.q0, 0.q0)
       D0ax12LTp3LT2p4LT2p5LT2x45LTx34LTm1qm3qm4qm5q = (0.q0, 0.q0)
       D0ap1LT2x23LTp4LT2p5LT2x45LTx51LTm1qm2qm4qm5q = (0.q0, 0.q0)
@@ -3243,7 +3229,7 @@ c
 
       re=(1.q0,0.q0)
       im=(0.q0,1.q0)
-      
+
       k1k1=closetomassc(dotq(k1,k1)*re)
       k2k2=closetomassc(dotq(k2,k2)*re)
       k3k3=closetomassc(dotq(k3,k3)*re)
@@ -3257,14 +3243,14 @@ c
          p5LT(i)= -k4(i)
       enddo
 
-*                                                                                             
+*
       m1q   = closetomassc(m1*re)
       m2q   = closetomassc(m2*re)
       m3q   = closetomassc(m3*re)
       m4q   = closetomassc(m4*re)
       m5q   = closetomassc(m5*re)
 
-      
+
       masses(1)  = real(m1q)
       masses(2)  = real(m2q)
       masses(3)  = real(m3q)
@@ -3283,7 +3269,7 @@ c
       x45LT= closetomassc(dotq(k3,k3)*re)
       x51LT= closetomassc(dotq(k1-k4,k1-k4)*re)
 
-!!!!!!!!!!!!!!!!!!!!LT non sa nulla di kikj                                                                               
+!!!!!!!!!!!!!!!!!!!!LT non sa nulla di kikj
       k1k2 = -(p2LT2-k1k1-k2k2)/2.q0
       k1k3 = -(x23LT-k1k1-k3k3)/2.q0
       k1k4 = -(x51LT-k1k1-k4k4)/2.q0
@@ -3291,7 +3277,7 @@ c
       k2k4 = -(x34LT-k2k2-k4k4)/2.q0
       k3k4 = -(p4LT2-k3k3-k4k4)/2.q0
 
-      
+
 
 !     Classica decomposizione di loop
       if(disp.eq.1) then
@@ -3305,7 +3291,7 @@ c
             call setmudim(1.q2)
             call setlambda(zphmass2)
             call setwarningLT
-#endif   
+#endif
          endif
 
 #ifdef LOOPTOOLS
@@ -3326,7 +3312,7 @@ c
      >        p1LT2,p2LT2,p3LT2,x45LT,x12LT,x23LT,
      >        m1q,m2q,m3q,m4q)
 
-         
+
          C0ap1LT2p2LT2x12LTm1qm2qm3q = C0C(
      >        p1LT2,p2LT2,x12LT,m1q,m2q,m3q)
          C0ap1LT2x23LTx45LTm1qm2qm4q = C0C(
@@ -3341,7 +3327,7 @@ c
      >        x23LT,p2LT2,p3LT2,m4q,m2q,m3q)
          C0ax34LTp3LT2p4LT2m5qm3qm4q = C0C(
      >        x34LT,p3LT2,p4LT2,m5q,m3q,m4q)
-         
+
          C0ax45LTp4LT2p5LT2m1qm4qm5q = C0C(
      >        x45LT,p4LT2,p5LT2,m1q,m4q,m5q)
 
@@ -3350,13 +3336,13 @@ c
             C0ax45LTp4LT2p5LT2m1qm4qm5q = C0C(
      >           p5LT2,p4LT2,x45LT,m5q,m1q,m4q)
          endif
-         
+
          C0ax51LTp2LT2x34LTm5qm2qm3q = C0C(
      >        x51LT,p2LT2,x34LT,m5q,m2q,m3q)
          C0ax51LTx23LTp4LT2m5qm2qm4q = C0C(
      >        x51LT,x23LT,p4LT2,m5q,m2q,m4q)
 #endif
-         
+
       elseif(disp.eq.2) then
 !     Check quali D0 sono IR e sostituisci D0 con \int ds'/s' Im D0
 !     e portano polo 1/(\eta-s')
@@ -3377,7 +3363,7 @@ c
             D0ap1LT2x23LTp4LT2p5LT2x45LTx51LTm1qm2qm4qm5q=
      >           Itot1ovsp_lambdarad(pi,pf,s,lambda2)*im
          endif
-         
+
          call D0IRyon(k1,k2,k4,m1,m2,m3,m5,cond,pi,pf)
          if(cond) then
             D0ap1LT2p2LT2x34LTp5LT2x12LTx51LTm1qm2qm3qm5q=
@@ -3415,7 +3401,7 @@ c
             call setmudim(1.q2)
             call setlambda(zphmass2)
             call setwarningLT
-#endif   
+#endif
          endif
 
          do i=1,5
@@ -3443,7 +3429,7 @@ c
      >        p1LT2,p2LT2,p3LT2,x45LT,x12LT,x23LT,
      >        m1q,m2q,m3q,m4q)
 
-         
+
          C0ap1LT2p2LT2x12LTm1qm2qm3q = C0C(
      >        p1LT2,p2LT2,x12LT,m1q,m2q,m3q)
          C0ap1LT2x23LTx45LTm1qm2qm4q = C0C(
@@ -3458,7 +3444,7 @@ c
      >        x23LT,p2LT2,p3LT2,m4q,m2q,m3q)
          C0ax34LTp3LT2p4LT2m5qm3qm4q = C0C(
      >        x34LT,p3LT2,p4LT2,m5q,m3q,m4q)
-         
+
          C0ax45LTp4LT2p5LT2m1qm4qm5q = C0C(
      >        x45LT,p4LT2,p5LT2,m1q,m4q,m5q)
 
@@ -3467,57 +3453,57 @@ c
             C0ax45LTp4LT2p5LT2m1qm4qm5q = C0C(
      >           p5LT2,p4LT2,x45LT,m5q,m1q,m4q)
          endif
-         
+
          C0ax51LTp2LT2x34LTm5qm2qm3q = C0C(
      >        x51LT,p2LT2,x34LT,m5q,m2q,m3q)
          C0ax51LTx23LTp4LT2m5qm2qm4q = C0C(
      >        x51LT,x23LT,p4LT2,m5q,m2q,m4q)
 #endif
 !     Just the imaginary part
-         
-         D0ax51LTp2LT2p3LT2p4LT2x34LTx23LTm5qm2qm3qm4q = 
+
+         D0ax51LTp2LT2p3LT2p4LT2x34LTx23LTm5qm2qm3qm4q =
      >        setrezq(D0ax51LTp2LT2p3LT2p4LT2x34LTx23LTm5qm2qm3qm4q)
 
-         D0ax12LTp3LT2p4LT2p5LT2x45LTx34LTm1qm3qm4qm5q = 
+         D0ax12LTp3LT2p4LT2p5LT2x45LTx34LTm1qm3qm4qm5q =
      >        setrezq(D0ax12LTp3LT2p4LT2p5LT2x45LTx34LTm1qm3qm4qm5q)
 
-         D0ap1LT2x23LTp4LT2p5LT2x45LTx51LTm1qm2qm4qm5q = 
+         D0ap1LT2x23LTp4LT2p5LT2x45LTx51LTm1qm2qm4qm5q =
      >        setrezq(D0ap1LT2x23LTp4LT2p5LT2x45LTx51LTm1qm2qm4qm5q)
 
-         D0ap1LT2p2LT2x34LTp5LT2x12LTx51LTm1qm2qm3qm5q = 
+         D0ap1LT2p2LT2x34LTp5LT2x12LTx51LTm1qm2qm3qm5q =
      >        setrezq(D0ap1LT2p2LT2x34LTp5LT2x12LTx51LTm1qm2qm3qm5q)
 
-         D0ap1LT2p2LT2p3LT2x45LTx12LTx23LTm1qm2qm3qm4q = 
+         D0ap1LT2p2LT2p3LT2x45LTx12LTx23LTm1qm2qm3qm4q =
      >        setrezq(D0ap1LT2p2LT2p3LT2x45LTx12LTx23LTm1qm2qm3qm4q)
 
-         C0ap1LT2p2LT2x12LTm1qm2qm3q = 
+         C0ap1LT2p2LT2x12LTm1qm2qm3q =
      >        setrezq(C0ap1LT2p2LT2x12LTm1qm2qm3q)
 
-         C0ap1LT2x23LTx45LTm1qm2qm4q = 
+         C0ap1LT2x23LTx45LTm1qm2qm4q =
      >        setrezq(C0ap1LT2x23LTx45LTm1qm2qm4q)
 
-         C0ap1LT2x51LTp5LT2m1qm2qm5q = 
+         C0ap1LT2x51LTp5LT2m1qm2qm5q =
      >        setrezq(C0ap1LT2x51LTp5LT2m1qm2qm5q)
 
-         C0ax12LTp3LT2x45LTm1qm3qm4q = 
+         C0ax12LTp3LT2x45LTm1qm3qm4q =
      >        setrezq(C0ax12LTp3LT2x45LTm1qm3qm4q)
 
-         C0ax12LTx34LTp5LT2m1qm3qm5q = 
+         C0ax12LTx34LTp5LT2m1qm3qm5q =
      >        setrezq(C0ax12LTx34LTp5LT2m1qm3qm5q)
 
-         C0ax23LTp2LT2p3LT2m4qm2qm3q = 
+         C0ax23LTp2LT2p3LT2m4qm2qm3q =
      >        setrezq(C0ax23LTp2LT2p3LT2m4qm2qm3q)
 
-         C0ax34LTp3LT2p4LT2m5qm3qm4q = 
+         C0ax34LTp3LT2p4LT2m5qm3qm4q =
      >        setrezq(C0ax34LTp3LT2p4LT2m5qm3qm4q)
 
-         C0ax45LTp4LT2p5LT2m1qm4qm5q = 
+         C0ax45LTp4LT2p5LT2m1qm4qm5q =
      >        setrezq(C0ax45LTp4LT2p5LT2m1qm4qm5q)
 
-         C0ax51LTp2LT2x34LTm5qm2qm3q = 
+         C0ax51LTp2LT2x34LTm5qm2qm3q =
      >        setrezq(C0ax51LTp2LT2x34LTm5qm2qm3q)
 
-         C0ax51LTx23LTp4LT2m5qm2qm4q = 
+         C0ax51LTx23LTp4LT2m5qm2qm4q =
      >        setrezq(C0ax51LTx23LTp4LT2m5qm2qm4q)
 
          call D0IRyon(k1-k4,k2-k4,k3-k4,m5,m2,m3,m4,cond,pi,pf)
@@ -3540,7 +3526,7 @@ c
      >           D0ap1LT2x23LTp4LT2p5LT2x45LTx51LTm1qm2qm4qm5q
      >           -ImD0(pi,pf,s,sp,lambda2)*re
          endif
-         
+
          call D0IRyon(k1,k2,k4,m1,m2,m3,m5,cond,pi,pf)
          if(cond) then
             D0ap1LT2p2LT2x34LTp5LT2x12LTx51LTm1qm2qm3qm5q=
@@ -3554,7 +3540,7 @@ c
      >           D0ap1LT2p2LT2p3LT2x45LTx12LTx23LTm1qm2qm3qm4q
      >           -ImD0(pi,pf,s,sp,lambda2)*re
          endif
-         
+
          do i=1,5
             if (masses(i).ge.4.d0*ampi**2) then
                ifound = i
@@ -3585,7 +3571,7 @@ c
      >        p1LT2,p2LT2,p3LT2,x45LT,x12LT,x23LT,
      >        m1q,m2q,m3q,m4q)
 
-         
+
          C0ap1LT2p2LT2x12LTm1qm2qm3q = C0C(
      >        p1LT2,p2LT2,x12LT,m1q,m2q,m3q)
          C0ap1LT2x23LTx45LTm1qm2qm4q = C0C(
@@ -3600,7 +3586,7 @@ c
      >        x23LT,p2LT2,p3LT2,m4q,m2q,m3q)
          C0ax34LTp3LT2p4LT2m5qm3qm4q = C0C(
      >        x34LT,p3LT2,p4LT2,m5q,m3q,m4q)
-         
+
          C0ax45LTp4LT2p5LT2m1qm4qm5q = C0C(
      >        x45LT,p4LT2,p5LT2,m1q,m4q,m5q)
 
@@ -3609,13 +3595,13 @@ c
             C0ax45LTp4LT2p5LT2m1qm4qm5q = C0C(
      >           p5LT2,p4LT2,x45LT,m5q,m1q,m4q)
          endif
-         
+
          C0ax51LTp2LT2x34LTm5qm2qm3q = C0C(
      >        x51LT,p2LT2,x34LT,m5q,m2q,m3q)
          C0ax51LTx23LTp4LT2m5qm2qm4q = C0C(
      >        x51LT,x23LT,p4LT2,m5q,m2q,m4q)
 #endif
-         
+
          do i=1,5
             if (masses(i).ge.4.d0*ampi**2) then
                ifound = i
@@ -3627,7 +3613,7 @@ c
             endif
          enddo
 
-         
+
       endif
 
 
@@ -3640,14 +3626,14 @@ c
 !!!!!!!Ei!!!!!!!!
 
       include 'pipirad/decomposition5pt/Ei.F'
-      
+
 !!!!!!Eij!!!!!!!!
-      
+
       include 'pipirad/decomposition5pt/Eij.F'
-      
+
 !!!!!!!Ritorno ai valori nominali delle masse perchè per qualche valore
 !!!!!!!di disp, modifico i valori
-      
+
       m1  =  masses(1)*(1.d0,0.d0)
       m2  =  masses(2)*(1.d0,0.d0)
       m3  =  masses(3)*(1.d0,0.d0)
@@ -3656,3 +3642,5 @@ c
       call clearcache
       return
        end
+
+

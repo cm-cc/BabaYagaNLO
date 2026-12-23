@@ -201,16 +201,8 @@ c         print*,'resetting e mu masses in loops as the ones in input!'
          return
       endif
 
-c$$$      if (q2.gt.15) then
-c$$$cc         vpolc = 1.d0 + 1d0*(0.d0,1.d0)
-c$$$         vpolc = 1.d0
-c$$$c         continue
-c$$$         return
-c$$$      else
-c$$$         vpolc = 0.d0
-c$$$c         continue
-c$$$         return
-c$$$      endif
+
+
 c      vpolc = 1.d0
 c      return
 
@@ -456,17 +448,6 @@ c            hlmnt is tabulated up to wmax and from wmin
                ressp = 0.d0
                restm = 0.d0
 ! I do it below, every time the function is called, better for error handling...
-c$$$               do i=1,6
-c$$$                  j = iresbh(i)
-c$$$                  AMC = AM(J) !- EAM(J)
-c$$$                  GEC = GE(J) !- EGE(J)
-c$$$                  GTC = GT(J) !- EGT(J)
-c$$$                  V   = 3.D0*GEC/AMC / ALPHA
-c$$$                  restm = restm +
-c$$$     .                 V * st(k) / ( st(k)-AMC*AMC+im*GTC*AMC )
-c$$$                  ressp = ressp -
-c$$$     .                 V * st(k) / (-st(k)-AMC*AMC+im*GTC*AMC )
-c$$$               enddo
                nrflag = 1
                call vphlmntv2(energy,
      &              vprehadsp,vprehadtm,vpimhad,vprelepsp,
@@ -831,6 +812,7 @@ c         cov = 0.d0
         vpim = lpim(k) + (lpim(k+1)-lpim(k))/(s(k+1)-s(k)) * (q2-s(k))
       else
         vpre = lpres(k) + (lpres(k+1)-lpres(k))/(s(k+1)-s(k))*(aq2-s(k))
+        vpim = 0.d0
       endif
 *********************************************************************************************
       im = (0.d0,1.d0)
@@ -935,45 +917,6 @@ c         cov = 0.d0
       ENDIF
       RETURN
       END
-*-----
-* LEPTONIC AND TOP CONTRIBUTION TO VACUUM POLARIZATION
-      FUNCTION SUMMA_OLD(AM,Q2,I)
-      IMPLICIT REAL*8 (A-H,O-Z)
-      REAL*8 NC(9),QF2(9)
-      common/ncqf2/nc,qf2
-      data nc  /1.d0,1.d0,1.d0,3.d0,
-     . 3.d0, !u
-     . 3.d0, !d
-     . 3.d0, !c
-     . 3.d0, !s
-     . 3.d0 /!b
-      data qf2 /1.d0,1.d0,1.d0,0.44444444444444444444d0,
-     . 0.44444444444444444444d0, !u
-     . 0.11111111111111111111d0, !d
-     . 0.44444444444444444444d0, !c
-     . 0.11111111111111111111d0, !s
-     . 0.11111111111111111111d0 /!b
-
-* NC AND QF ARE COLOR FACTOR (1 FOR LEPTONS,
-* 3 FOR TOP) AND CHARGE
-*
-      AM2=AM**2
-      IF (Q2.GE.0.D0.AND.Q2.LT.(4.D0*AM2)) THEN
-         SQ=SQRT(4.D0*AM2/Q2-1.D0)
-         SUMMA_OLD=NC(I)*QF2(I)*(-5.D0/9.D0-(4.D0/3.D0)*(AM2/Q2)+
-     >        (4.D0/3.D0*(AM2/Q2)**2+1.D0/3.D0*AM2/Q2-1.D0/6.D0)*
-     >        4.D0/SQ*ATAN(1.D0/SQ))
-        ELSE
-           SQ=SQRT(1.D0-4.D0*AM2/Q2)
-           ARGLOG=ABS((1.D0-SQ)/(1.D0+SQ))
-*
-           SUMMA_OLD=NC(I)*QF2(I)*(-5.D0/9.D0-(4.D0/3.D0)*(AM2/Q2)+
-     >          (4.D0/3.D0*(AM2/Q2)**2+1.D0/3.D0*AM2/Q2-1.D0/6.D0)*
-     >          2.D0/SQ*LOG(ARGLOG))
-       ENDIF
-*
-       RETURN
-       END
 
 
 
@@ -1098,15 +1041,6 @@ c         cov = 0.d0
          call setlambda(lambda2)
          call setminmass(m2min)
 #endif
-c$$$#ifdef COLLIER
-c$$$         call Init_cll(5,3,path(1:len_trim(path))//'cll_out')
-c$$$         call SetMode_cll(1)    ! 1 is COLI, 2 DD, 3 both. 1 is faster
-c$$$         call InitCacheSystem_cll(1,5)
-c$$$         call SetDeltaUV_cll(deltauv)
-c$$$         call SetMuUV2_cll(mu2dim)
-c$$$         call SetmuIR2_cll(phmass*phmass)
-c$$$c         print*, 'cll phmass',phmass, mu2dim,deltauv
-c$$$#endif
 
       endif
 
@@ -1165,14 +1099,13 @@ c$$$#endif
      >                 +1d0*soft_integral_muons(egmax,pin1,pin2,p1,p2))
 
                   elseif(fs.eq.'er') then
-                     iarun=0
-
-                     call recola_ampl(ng,pin1,pin2,p1,p2,q,brcl,
-     >                    svrcl, qphmat)
+                     iarun=0    !sv with no VPOL effects (HO effect)
+                     call radiative_bhabha_full(egmax,pin1,pin2,p1,p2,q
+     >                    ,sv,born,qphmat,i)
 
                      iarun=iarunbck
 
-                     sv= (svrcl/brcl)
+                     sv = sv/born
 
 
 !     ADDED FOR PION RADIATIVE CHANNEL
@@ -1216,18 +1149,6 @@ c$$$#endif
                            endif
 
                         endif
-c$$$                        if(eventlimitersv.eq.'unw') then
-c$$$                           call new_boost(p1,p1,p1br1,1)
-c$$$                           call new_boost(p1,p2,p2br1,1)
-c$$$                           beta_rel= dsqrt(1.d0-dot(p2br,p2br)
-c$$$     >                          /p2br1(0)**2)
-c$$$                           eta_c = 2d0*pi*alpha/(2d0*beta_rel/
-c$$$     >                          (1.d0+beta_rel**2))
-c$$$
-c$$$                           if(eta_c.ge.0.1d0) then
-c$$$                              sv = sv/eta_c
-c$$$                           endif
-c$$$                        endif
                         return
            endif
 
@@ -1296,17 +1217,6 @@ c$$$                        endif
 
                sv = 1.d0 - arg
 
-c$$$*-----------------COULOMB CORRECTION AT THRESHOLD TO UNWEIGHT
-c$$$               if(eventlimitersv.eq.'unw') then
-c$$$                  call new_boost(p1,p1,p1br1,1)
-c$$$                  call new_boost(p1,p2,p2br1,1)
-c$$$                  beta_rel= dsqrt(1.d0-dot(p2br,p2br)/p2br1(0)**2)
-c$$$                  eta_c = 2d0*pi*alpha/(2d0*beta_rel/(1.d0+beta_rel**2))
-c$$$
-c$$$                  if(eta_c.ge.0.1d0) then
-c$$$                     sv = sv*eta_c
-c$$$                  endif
-c$$$               endif
 *----------------
 
             endif
@@ -1321,46 +1231,63 @@ c$$$               endif
 
 
 ****************TRY TO TAKE THE PHOTON I CALCULATE THE VIRT CORRECTIONS ON TO BE THE HARDEST (LBK THEOREM)
-c$$$         if(ng.gt.3) then
-c$$$            sv=0.d0
-c$$$            deltasv=0.d0
-c$$$            return
-c$$$         endif
-c$$$
-c$$$         if(ng.eq.3) then
-c$$$            sv=1.d0
-c$$$            deltasv=0.d0
-c$$$            return
-c$$$         endif
-                ind=1
-                call getsignalphot(pin1,pin2,p1,p2,qphmat,ng,ind,j)
-                pin1cl=pin1
-                pin2cl=pin2
 
-                p1cl=p1
-                p2cl=p2
+         ind=1
+         if(fs.eq.'er') then
+            ind=3
+         endif
 
-                do k = 1,ng
-                   if(k.ne.j) then
-                      if (iclose(k).eq.1) then
-                         pin1cl=pin1cl-qphmat(k,:)
-                      endif
-                      if (iclose(k).eq.2) then
-                         pin2cl=pin2cl-qphmat(k,:)
-                      endif
-                      if (iclose(k).eq.3) then
-                         p1cl=p1cl+qphmat(k,:)
-                      endif
-                      if (iclose(k).eq.4) then
-                         p2cl=p2cl+qphmat(k,:)
-                      endif
-                   endif
-                enddo
+         call getsignalphot(pin1,pin2,p1,p2,qphmat,ng,ind,j)
+         pin1cl=pin1
+         pin2cl=pin2
 
-                ind=1
-                call maptoone_rad(pin1cl,pin2cl,p1cl,p2cl,qphmat(j,:),
-     >           iclose(j),ind,pin1br,pin2br,p1br,p2br,qbr)
+         p1cl=p1
+         p2cl=p2
 
+!         print*,iclose(1),iclose(2)
+         do k = 1,ng
+            if(k.ne.j) then
+               if (iclose(k).eq.1) then
+                  pin1cl=pin1cl-qphmat(k,:)
+               endif
+               if (iclose(k).eq.2) then
+                  pin2cl=pin2cl-qphmat(k,:)
+               endif
+               if (iclose(k).eq.3) then
+                  p1cl=p1cl+qphmat(k,:)
+               endif
+               if (iclose(k).eq.4) then
+                  p2cl=p2cl+qphmat(k,:)
+               endif
+            endif
+         enddo
+
+         if(ng.gt.1) then
+!            if(fs.ne.'er'.and.fs.ne.'ee') then
+               ind=1
+               call maptoone_rad(pin1cl,pin2cl,p1cl,p2cl,qphmat(j,:)
+     >              ,iclose(j),ind,pin1br,pin2br,p1br,p2br,qbr)
+!               call mapnmap(pin1cl,pin2cl,p1cl,p2cl,qkeep,1,
+!     >           pin1br,pin2br,p1br,p2br,qbr,ierr)
+
+
+!            else
+!               ind=1
+!               call mapone_tcm(pin1,pin2,p1,p2,qphmat,ng,
+!     >              pin1cl,pin2cl,p1cl,p2cl,qphmat(j,:),
+!     >              pin1br,pin2br,p1br,p2br,qbr,ierrtc)
+!               if (ierrtc.ge.2) then
+!                  call maptoone_rad(pin1cl,pin2cl,p1cl,p2cl,qphmat(j,:),
+!     >                 iclose(j),ind,pin1br,pin2br,p1br,p2br,qbr)
+!               endif
+!            endif
+         else
+            pin1br = pin1
+            pin2br = pin2
+            p1br   = p1
+            p2br   = p2
+            qbr    = qphmat(1,:)
+         endif
          aieps     = -2.d0*dlog(eps)-1.5d0+2.d0*eps-0.5d0*eps**2
 
          aiepsscal = -2.d0*dlog(eps)-2.d0+2.d0*eps
@@ -1466,27 +1393,14 @@ c$$$            arg2   = 2.d0*aopi *(lcoll1*aieps +(0.5d0-eps**2/2.d0))
 !!!!  Might be interesting to add P(1)*born
 !     x is the fraction of energy retained by the electron
 !     only IS for the moment
-c$$$                    if(ng.eq.2) then
-c$$$                       x = (pin1(0) - qphmat(j,0))/pin1(0)
-c$$$                       P0ap = (1.d0 + x**2)/(1-x)
-c$$$
-c$$$                       P1oP0 = -alpha/2.d0/pi*(2.d0*log(x)*log(1.d0-x)+
-c$$$     >                      1.5d0*log(x) +((1.5d0+3.5d0*x)*log(x) +
-c$$$     >                      0.5d0*(1.d0+x)*log(x)**2 +
-c$$$     >                      5.d0*(1.d0-x))/P0ap)
-c$$$                       svpureoal = svpureoal +P1oP0
-c$$$                       
-c$$$                    endif
                  elseif(fs.eq.'er') then
                     iarunbck=iarun
-                    iarun=0
+                    iarun=0     !No vpol in virtual
+                    call radiative_bhabha_full(egmax,pin1br,pin2br,p1br,
+     >                   p2br,qbr,sv,born,qphmat,i)
 
-		    call recola_ampl(1,pin1br,pin2br,p1br,p2br,qbr,
-     >                   brcl,svrcl, qphmat)
-
-		    iarun=iarunbck
-
-                    svpureoal= (svrcl/brcl)-1d0
+                    svpureoal= (sv/born)-1d0
+                    iarun=iarunbck
 
 
 !	ADDED FOR PION RADIATIVE CHANNEL
@@ -1538,7 +1452,6 @@ c$$$                    endif
 !         if(j1.ne.j) print*,'arg sud',arg,svpureoal
 !         eps=eps*10000.d0
          deltasv= svpureoal + arg !!! NB
-
 *-----------------COULOMB CORRECTION AT THRESHOLD
          call new_boost(p1br,p1br,p1br1,1)
          call new_boost(p1br,p2br,p2br1,1)
@@ -1607,40 +1520,6 @@ c$$$                    endif
          endif
          sv = ffs * (1.d0 + deltasv)
 
-!         sv = ffs * deltasv
-c$$$         if(ng.eq.1) then
-c$$$            sv=(1.d0-arg+arg**2/2.d0)*(1.d0+deltasv)-arg**2/2.d0*deltasv
-c$$$c$$$!!!   Exact NLO
-c$$$c$$$            sv = 1.d0 +deltasv -arg
-c$$$c$$$!!!   Exact NNLO by https://arxiv.org/pdf/2308.09479
-c$$$c$$$            sv = sv - arg**2/2.d0 !piece that goes as the square of the universal correction
-c$$$c$$$            sv = sv - svpureoal*arg
-c$$$c$$$            sv = sv + 2.d0*aopi*lcoll1/16.d0*(48.d0*1.202056903159594d0-
-c$$$c$$$     >           24.d0*pi**2/6.d0+3.d0)*aopi
-c$$$
-c$$$            lm1   = log(dot(pin1+pin2,pin1+pin2)/ame**2)-1.d0
-c$$$            lwmtq = -log(eps)-3.d0/4.d0
-c$$$            z2 = pi**2/6.d0
-c$$$            z3 = 1.202056903159594d0
-c$$$            z4 = pi**4/90.d0
-c$$$            sv  = aopi**2/16.d0*(-32.d0*lm1**2*lwmtq**2+
-c$$$     >           16.d0*lm1*lwmtq*(7.d0-3.d0*z2)
-c$$$     >           +(48.d0*z3-24.d0*z2+3.d0)*(lm1+1.d0)
-c$$$     >           -129.d0*z4-12.d0*z3-96.d0*z2*log(2.d0)+
-c$$$     >           128.d0*z2-215.d0/4.d0) 
-c$$$
-c$$$            sv = sv+svpureoal*aopi/4.d0*(-8.d0*lm1*lwmtq-6.d0*z2+14.d0)
-c$$$            sv = sv +svpureoal+1.d0
-c$$$         elseif(ng.eq.2) then
-c$$$            sv=((1.d0-arg)*(1.d0+deltasv)+arg*deltasv)
-c$$$            stilde=dot(pin1br+pin2br,pin1br+pin2br)
-c$$$            s=dot(pin1+pin2,pin1+pin2)
-c$$$            sv = sv + aopi*1.5d0*log(stilde/s)
-c$$$         else
-c$$$            sv=1.d0
-c$$$         endif
-
-
          dsv = deltasv
          return
       endif
@@ -1674,12 +1553,6 @@ c$$$         endif
 
                   sv = svgg/bornme/phsp2b*flux2b
 
-c$$$               else
-c$$$                  call recola_ampl(0,pin1,pin2,p1,p2,p2,brcl,svrcl
-c$$$     .                           ,qphmat)
-c$$$                  sv=svrcl/brcl
-c$$$                  stop
-c$$$               endif
             elseif(fs.eq.'pp'.or.fs.eq.'pi') then
 	       if(iffpi.le.2) then
 
@@ -1922,18 +1795,6 @@ cc         dp3p4 = dlog(2.d0*dot(p1b,p2b)*ame2mu)
          endif
          sv = ffs * (1.d0 + deltasv)
 ********TRYYYY
-c$$$
-c$$$         sv= 1-arg+deltasv+arg**2/2.d0-arg*deltasv
-c$$$
-c$$$  print*,-arg+deltasv+arg**2/2.d0-arg*deltasv-
-c$$$     >        aopi*(2.d0*dlog(eps)*(dlog(s/ame**2)-1))-
-c$$$     >        (aopi**2)*(2.d0*(dlog(eps)*(dlog(s/ame**2)-1))**2+
-c$$$     >     2.d0*dlog(eps)*(dlog(s/ame**2)-1)*(3.d0/2.d0*dlog(s/ame**2)
-c$$$     >        +2.d0*pi**2/6.d0-2.d0))
-c$$$  print*,deltasv*arg
-c$$$         s=dot(pin1+pin2,pin1+pin2)
-c$$$         print*,2.d0*dlog(eps)*(dlog(s/ame**2)-1)*deltasv*aopi
-c$$$     >    +3.d0/2.d0*(dlog(s/ame**2)-1)*deltasv*aopi
 ************FINISH
          dsv = deltasv
          return
@@ -2011,229 +1872,6 @@ c         ffs = dexp(-arg)
       endif
       return
       end
-******
-* COMPLEX VACUUM POLARIZATION, T. Teubner & al.
-      FUNCTION VPOLChlmnt_BACKUP(Q2)
-      implicit double precision (A-H,L,O-Z)
-      parameter (np  = 7186)
-c      parameter (np=6883)
-      parameter (nw  = 1582)
 
-c      parameter (npt = np) ! or
-c      parameter (npt = nw) ! or
-      parameter (npt = nw+np)
 
-      dimension s(0:np-1)
-      dimension st(0:npt-1)
-      dimension pres(0:np-1),pre(0:np-1),pim(0:np-1)
-      dimension epres(0:np-1),epre(0:np-1),epim(0:np-1),cv(0:np-1)
 
-      dimension iswvperr(3),iswvperrt(6)
-      common/iswitchvperror/iswvperr,iswvperrt
-
-      double complex vpolcnsk,vpolchlmnt,deltahad,im,res
-      double complex cP,ressp,restm,ctmp
-      external vpolcnsk
-      common/vpcnsk/s,pres,pre,pim,epres,epre,epim,cv,im,ifirstnsk
-
-      common/rescaledhaderr/scal_err_dhad
-
-      parameter (nres=15)
-      double precision AM(nres),GT(nres),GE(nres)
-      common/resonancesparams/am,gt,ge
-      double precision EAM(nres),EGT(nres),EGE(nres)
-      common/resonancesparamserrors/eam,egt,ege
-
-      dimension iresbh(8) ! the indexes of the resonances to be added by hand (Thomas said to include **only** 1-6)
-      dimension prest(0:npt-1),pret(0:npt-1),pimt(0:npt-1)
-      dimension eprest(0:npt-1),epret(0:npt-1),epimt(0:npt-1)
-      common/vpcteubBCK/st,prest,pret,pimt,eprest,epret,epimt,iresbh,
-     .     ifirst,imidguess
-      data ifirst/0/
-
-      double precision wt(nw)
-      common/wtabulation/wt
-
-      double precision wtot(npt)
-      integer indexes(npt)
-      common/wtotcommon/wtot
-
-      common/tabulationlimits/wmin,wmax,ic
-
-      common/parameters/ame,ammu,convfac,alpha,pi
-      common/ecms/ecms,ecmsnom
-
-      integer iloc(1)
-
-*     using vp_hlmnt_v2_1.f, sent by T. Teubner, private communication
-
-      if (ifirst.eq.0) then
-***   filling the common by calling vpolcnsk once (I need the array s --> st[eubner])
-         vpolchlmnt = vpolcnsk(q2)
-****  filling the common wtabulation
-         wtot = 0.d0
-         call fillwtabcommon
-         wmin = wt(1)
-         wmax = wt(nw)
-         wtot(1:nw)     = wt**2
-         wtot(nw+1:npt) = s
-         call sort_vector_inverse(wtot,wtot,indexes,npt)
-c         do k = 1,npt
-c            print*,k,sqrt(wtot(k)),indexes(k)
-c         enddo
-c         stop
-****
-c
-c I solve for P, so that is the same quantity returned by NSK
-c     I also use the same evaluation points as NSK, and then linear
-c     interpolation between them
-c     1/(1-P) = 1/(1-danr) + res ->
-c     1-P = (1-danr)/(1+(1-danr)*res)
-c       P = 1 - (1-danr)/(1+(1-danr)*res)
-c         = (1+(1-danr)*res - (1-danr))/(1+(1-danr)*res)
-c         = ( danr + res - danr*res) / (1 + res- danr*res)
-
-******************
-* filling st, from the nsk data or Teubner tabulation points
-c         st(0:np-1) = s   ! or
-c         do k = 1,nw
-c            st(k-1) = wt(k)*wt(k)
-c         enddo ! or
-         st = wtot
-******************
-         prest  = 0.d0
-         pret   = 0.d0
-         pimt   = 0.d0
-         eprest = 0.d0
-         epret  = 0.d0
-         epimt  = 0.d0
-         iresbh(1) = 4
-         iresbh(2) = 5
-         iresbh(3) = 10
-         iresbh(4) = 11
-         iresbh(5) = 12
-         iresbh(6) = 13
-         iresbh(7) = 14
-         iresbh(8) = 15
-         print*,'Evaluating Teubner et al. VP array '
-         open(10,file='cfrvp-0-v2-3',status='unknown')
-
-         do k = 0,npt-1
-            energy = sqrt(st(k))
-
-c            hlmnt is tabulated up to wmax and from wmin
-            if (energy.le.wmax.and.energy.ge.wmin) then
-               ressp = 0.d0
-               restm = 0.d0
-               do i=1,6
-                  j = iresbh(i)
-                  AMC = AM(J) !- EAM(J)
-                  GEC = GE(J) !- EGE(J)
-                  GTC = GT(J) !- EGT(J)
-                  V   = 3.D0*GEC/AMC / ALPHA
-                  restm = restm +
-     .                 V * st(k) / ( st(k)-AMC*AMC+im*GTC*AMC )
-                  ressp = ressp -
-     .                 V * st(k) / (-st(k)-AMC*AMC+im*GTC*AMC )
-               enddo
-
-               print*,'HERE, CHECK WHATs done below...'
-
-               nrflag = 1
-c               print*,'attenzione'
-               call vphlmntv2(energy,
-     &              vprehadsp,vprehadtm,vpimhad,vprelepsp,
-     &              vpreleptm,vpimlep,
-     &              vpretopsp,vpretoptm,nrflag,evprehadsp,
-     &              evprehadtm,evpimhad)
-
-c               vprehadsp = vprehadsp - evprehadsp
-c               vprehadtm = vprehadtm - evprehadtm
-c               vpimhad   = vpimhad -  evpimhad
-!     ! space like
-               prest(k) = vprehadsp + vprelepsp + vpretopsp
-               prest(k) = prest(k)  ! + ressp ! in the space-like always resummed!
-c               prest(k) = vprehadsp + ressp
-!     ! time like
-               nrflag = 0
-               call vphlmntv2(energy,
-     &        vprehadsp,vprehadtm,vpimhad,vprelepsp,vpreleptm,vpimlep,
-     &        vpretopsp,vpretoptm,nrflag,evprehadsp,evprehadtm,evpimhad)
-
-               pret(k)  = vprehadtm + vpreleptm + vpretoptm
-               pimt(k)  = vpimhad   + vpimlep
-
-c   this is 1/(1-P)
-               ctmp = 1.d0/(1.d0 - pret(k)-im*pimt(k)) + restm ! in the time-like not resummed!
-c   ctmp = 1/(1-P) -> 1-P = 1/ctmp  -> P = 1-1/ctmp
-               pret(k) = DReal(1.d0-1.d0/ctmp)
-               pimt(k) = DImag(1.d0-1.d0/ctmp)
-
-c               write(10,*)energy,pret(k),pimt(k),pre(k),pim(k),
-c     .              prest(k),pres(k)
-               write(10,*)energy,pret(k),pimt(k),prest(k)
-
-            endif
-         enddo
-         close(10)
-         print*,'done!'
-         print*,'stopping line ~420 sv.f'
-         stop
-*** guessing where to start the binary search....
-         k = 0
-         aq2 = ecmsnom**2
-         do while(aq2.gt.st(k))
-            k = k + 1
-         enddo
-         k = k - 1
-         imidguess = k ! this is correct for born s-channel and no energy spread
-***************
-         ic = 0
-         ifirst=1
-      endif
-
-c      k   = 0
-c      sk  = 0.d0
-c      aq2 = abs(q2)
-c      do while(aq2.gt.st(k))
-c         k = k + 1
-c      enddo
-c      k = k - 1
-******** binary search ****
-      aq2     = abs(q2)
-      istart  = 0
-      ifinish = npt-1
-c      imid = (istart + ifinish)/2
-      imid = imidguess
-
-c     do while(ifinish.ge.istart)
-      do while(.not.(st(imid+1).gt.aq2.and.st(imid).le.aq2))
-         if (aq2.gt.st(imid)) then
-            istart  = imid + 1
-         else
-            ifinish = imid - 1
-         endif
-         imid = (istart + ifinish)/2
-      enddo
-      k = imid
-******************
-
-      if (q2.gt.0.d0) then
-         vpre = pret(k)+(pret(k+1)-pret(k))/(st(k+1)-st(k)) * (q2-st(k))
-         vpim = pimt(k)+(pimt(k+1)-pimt(k))/(st(k+1)-st(k)) * (q2-st(k))
-
-c         evpre = epret(k)+ (epret(k+1)-epret(k))/(st(k+1)-st(k))*(q2-st(k))
-c         evpim = epimt(k)+ (epimt(k+1)-epimt(k))/(st(k+1)-st(k))*(q2-st(k))
-      else
-         vpre = prest(k) +
-     .        (prest(k+1)-prest(k))/(st(k+1)-st(k))*(aq2-st(k))
-         vpim = 0.d0
-
-c         evpre=eprest(k)
-c     .        +(eprest(k+1)-eprest(k))/(st(k+1)-st(k))*(aq2-st(k))
-c         evpim = 0.d0
-      endif
-*
-      VPOLChlmnt = 1.d0/(1.d0  - vpre - im*vpim)
-      return
-      end

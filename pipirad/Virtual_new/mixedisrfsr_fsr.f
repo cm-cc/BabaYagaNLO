@@ -114,7 +114,7 @@
       Z5_=Z5_ - 1.D0/2.D0*Z10_
       Z5_=p2p4*Z5_
       Z4_=Z4_ + Z13_ + Z5_ + Z8_ - 1.D0/2.D0*Z15_
-      elmat=C1aex12e0ee*Z9_ + C12aex12e0ee*Z9_ + C11aex12e0ee*Z9_ + 
+      elmat=C1aex12e0ee*Z9_ + C12aex12e0ee*Z9_ + C11aex12e0ee*Z9_ +
      & C0aex12e0ee*Z12_ + C00aex12e0ee*Z11_ + B0ax12ee*Z7_ - B0ae0e*
      & Z11_ + Z4_
 

@@ -239,7 +239,7 @@
       Z129_=Z49_ + Z40_
       Z130_=p1p3*p3p4
       Z131_= - x12*Z129_*Z130_
-      Z7_=Z43_ + Z131_ + Z128_ + Z33_ + Z7_ + Z68_ + Z118_ + Z124_ + 
+      Z7_=Z43_ + Z131_ + Z128_ + Z33_ + Z7_ + Z68_ + Z118_ + Z124_ +
      & Z127_
       Z33_=Z21_*p1p4
       Z43_=Z33_ - Z113_
@@ -1902,7 +1902,7 @@
       Z28_=p1p4*Z28_
       Z28_=Z28_ - Z62_
       Z28_=kp3*Z28_
-      Z20_=Z33_ + Z110_ + Z39_ + Z44_ + Z55_ + Z28_ + Z27_ + Z20_ + 
+      Z20_=Z33_ + Z110_ + Z39_ + Z44_ + Z55_ + Z28_ + Z27_ + Z20_ +
      & Z72_ - Z176_
       Z20_=Z1_*Z20_
       Z24_= - Z40_ - Z24_
@@ -2026,29 +2026,29 @@
       Z26_= - Z26_*Z317_
       Z3_=Z3_ - Z110_ + Z22_ + Z23_ + Z26_
       Z3_=Z3_*Z93_
-      elmat1=E4ae0x24px34x15x13epx25m2eepm1*Z7_ + 
-     & E44ae0x24px34x15x13epx25m2eepm1*Z67_ + 
-     & E3ae0x24px34x15x13epx25m2eepm1*Z13_ + 
-     & E34ae0x24px34x15x13epx25m2eepm1*Z70_ + 
-     & E33ae0x24px34x15x13epx25m2eepm1*Z30_ + 
-     & E1ax150x13px34ex24x25pem2eepm1*Z8_ + 
-     & E1ae0x24px34x15x13epx25m2eepm1*Z89_ + 
-     & E14ax150x13px34ex24x25pem2eepm1*Z6_ + 
-     & E14ae0x24px34x15x13epx25m2eepm1*Z15_ + 
-     & E13ax150x13px34ex24x25pem2eepm1*Z41_ + 
-     & E13ae0x24px34x15x13epx25m2eepm1*Z18_ + 
-     & E12ae0x24px34x15x13epx25m2eepm1*Z16_ + 
-     & E11ax150x13px34ex24x25pem2eepm1*Z9_ + 
-     & E11ae0x24px34x15x13epx25m2eepm1*Z10_ + 
-     & E0ae0x24px34x15x13epx25m2eepm1*Z34_ + 
+      elmat1=E4ae0x24px34x15x13epx25m2eepm1*Z7_ +
+     & E44ae0x24px34x15x13epx25m2eepm1*Z67_ +
+     & E3ae0x24px34x15x13epx25m2eepm1*Z13_ +
+     & E34ae0x24px34x15x13epx25m2eepm1*Z70_ +
+     & E33ae0x24px34x15x13epx25m2eepm1*Z30_ +
+     & E1ax150x13px34ex24x25pem2eepm1*Z8_ +
+     & E1ae0x24px34x15x13epx25m2eepm1*Z89_ +
+     & E14ax150x13px34ex24x25pem2eepm1*Z6_ +
+     & E14ae0x24px34x15x13epx25m2eepm1*Z15_ +
+     & E13ax150x13px34ex24x25pem2eepm1*Z41_ +
+     & E13ae0x24px34x15x13epx25m2eepm1*Z18_ +
+     & E12ae0x24px34x15x13epx25m2eepm1*Z16_ +
+     & E11ax150x13px34ex24x25pem2eepm1*Z9_ +
+     & E11ae0x24px34x15x13epx25m2eepm1*Z10_ +
+     & E0ae0x24px34x15x13epx25m2eepm1*Z34_ +
      & E00ae0x24px34x15x13epx25m2eepm1*Z17_ + D3apex15px24x34pm1em2*
      & Z43_ + D2apx25epx13x34pm1em2*Z50_ + D2apex15px24x34pm1em2*Z12_
-     &  + D1apx25epx13x34pm1em2*Z25_ + D1appex25x34x13m1pm2e*Z53_ + 
-     & D1apex15px24x34pm1em2*Z20_ + D1aex25ex150x34em1em2*Z21_ + 
-     & D1aepx130x24x25em1pe*Z24_ + D1a0x13pex24x25eepm1*Z5_ - 
-     & D1a0ex34ex25x15eem1m2*Z4_ - D1a0ex34ex15x25eem2m1*Z4_ + 
-     & D1a0epx13x25x24eem1p*Z5_ - D0apx25epx13x34pm1em2*Z19_ + 
-     & D0apex15px24x34pm1em2*Z14_ + D0a0ex34ex15x25eem2m1*Z3_ + 
+     &  + D1apx25epx13x34pm1em2*Z25_ + D1appex25x34x13m1pm2e*Z53_ +
+     & D1apex15px24x34pm1em2*Z20_ + D1aex25ex150x34em1em2*Z21_ +
+     & D1aepx130x24x25em1pe*Z24_ + D1a0x13pex24x25eepm1*Z5_ -
+     & D1a0ex34ex25x15eem1m2*Z4_ - D1a0ex34ex15x25eem2m1*Z4_ +
+     & D1a0epx13x25x24eem1p*Z5_ - D0apx25epx13x34pm1em2*Z19_ +
+     & D0apex15px24x34pm1em2*Z14_ + D0a0ex34ex15x25eem2m1*Z3_ +
      & D0a0epx13x25x24eem1p*Z5_ + C0ax24peepm1*Z11_ - C0ax13px25epm1*
      & Z11_ + C0appx34m2pm1*Z11_
 *** STATS: original	83P 20937M 3856A : 24959

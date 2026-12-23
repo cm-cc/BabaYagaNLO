@@ -1,0 +1,39 @@
+c ---- cuts.F, righe 121-157
+c$$$      if (ng.eq.0) then
+c$$$         call cuts(p1,p2,qph,icut)
+c$$$         return
+c$$$      endif
+c$$$*     **************************
+c$$$*     below only for ng > 0
+c$$$      icut   = 1 ! event rejected
+c$$$      nph    = ng + 2
+c$$$      npairs = (nph)*(nph-1)/2
+c$$$      qphtot(1,:) = p1
+c$$$      qphtot(2,:) = p2
+c$$$
+c$$$      do k = 1,ng
+c$$$         qphtot(k+2,:) = qph(k,:)
+c$$$      enddo
+c$$$
+c$$$      ip = 0
+c$$$      icuttot = 0
+c$$$      do ka = 1,nph-1
+c$$$         do kb = ka+1,nph
+c$$$            ip = ip + 1
+c$$$            q1 = qphtot(ka,:)
+c$$$            q2 = qphtot(kb,:)
+c$$$            call cuts(q1,q2,qph,icuttmp)
+c$$$            icuttot = icuttot + icuttmp
+c$$$c            icutvec(ip) = icuttmp
+c$$$
+c$$$c            if (icuttmp.eq.0) then
+c$$$c               icut = 0
+c$$$c               return
+c$$$c            endif
+c$$$
+c$$$        enddo
+c$$$      enddo
+c$$$c      if (ng.gt.0.and.icuttot.lt.npairs.and.icutvec(1).ne.0)
+c$$$c     .     print*,icutvec
+c$$$  if (icuttot.lt.npairs) icut = 0
+

@@ -1,0 +1,386 @@
+c ---- matrix_model.F, righe 819-823
+c$$$  print*,pin1cl
+c$$$	print*,pin2cl
+c$$$        print*,p1cl
+c$$$	print*,p2cl
+c$$$        print*,' '
+
+c ---- matrix_model.F, righe 896-1169
+c$$$      if(model.eq.'psrad') then
+c$$$
+c$$$*=========================================================
+c$$$**********************MOUNT ON 2->4***********************
+c$$$c$$$*=========================================================
+c$$$c$$$
+c$$$         if(ng.eq.1) then
+c$$$            do i=0,3
+c$$$               q(i)=qph(1,i)
+c$$$            enddo
+c$$$            if(fs.eq.'mr'.or.fs.eq.'er'
+c$$$     >           .or.fs.eq.'pr') then
+c$$$               pin1br=pin1
+c$$$               pin2br=pin2
+c$$$               p1br=p1
+c$$$               p2br=p2
+c$$$               qbr=q
+c$$$               call  bk_me(pin1,pin2,p1,p2,q,summt2,qph)
+c$$$               summt2=summt2
+c$$$            imtx = 1
+c$$$            return
+c$$$         endif
+c$$$    	 endif
+c$$$
+c$$$
+c$$$         call gettwophot(pin1,pin2,p1,p2,qph,ng,l1,l2)
+c$$$
+c$$$         ei1 = pin1(0)
+c$$$         ei2 = pin2(0)
+c$$$         ef1 = ei1
+c$$$         ef2 = ei2
+c$$$         ef3 = p1(0)
+c$$$         ef4 = p2(0)
+c$$$
+c$$$
+c$$$
+c$$$         prodomega = 1.d0
+c$$$         do k = 1,ng
+c$$$            prodomega = prodomega*qph(k,0)
+c$$$         enddo
+c$$$
+c$$$***************ADDED TO TAKE INTO ACCOUNT THE FACT THAT THE HARDEST PHOTONS CONTRIBUTE TO THE EF_I, BUT NOT TO PRODOMEGA
+c$$$         prodomega=prodomega/qph(l1,0)
+c$$$         prodomega=prodomega/qph(l2,0)
+c$$$*****************************
+c$$$
+c$$$         ei3 = ef3
+c$$$         ei4 = ef4
+c$$$         prodapx = 1.d0
+c$$$         xjac    = 1.d0
+c$$$         eikfull = 1.d0
+c$$$	 pin1cl=pin1
+c$$$	 pin2cl=pin2
+c$$$
+c$$$	 p1cl=p1
+c$$$	 p2cl=p2
+c$$$
+c$$$        do k = 1,ng
+c$$$** PS QUANTITIES
+c$$$            if(k.ne.l1.and.k.ne.l2) then
+c$$$            if (iclose(k).eq.1) then
+c$$$               xjac = xjac/ef1/2.d0
+c$$$               xap  = qph(k,0)/ef1
+c$$$               apx  = (1.d0 + (1.d0 - xap)**2)/xap
+c$$$               apx  = apx/(1.d0 - xap) !!
+c$$$               ef1  = ef1 - qph(k,0)
+c$$$               pin1cl=pin1cl-qph(k,:)
+c$$$            endif
+c$$$            if (iclose(k).eq.2) then
+c$$$               xjac = xjac/ef2/2.d0
+c$$$               xap  = qph(k,0)/ef2
+c$$$               apx  = (1.d0 + (1.d0 - xap)**2)/xap
+c$$$               apx  = apx/(1.d0 - xap) !!
+c$$$               ef2  = ef2 - qph(k,0)
+c$$$               pin2cl=pin2cl-qph(k,:)
+c$$$            endif
+c$$$
+c$$$            if (iclose(k).eq.3) then
+c$$$               ef3  = ef3 + qph(k,0)
+c$$$               xjac = xjac/ef3/2.d0
+c$$$               xap  = qph(k,0)/ef3
+c$$$               apx  = (1.d0 + (1.d0 - xap)**2)/xap
+c$$$               if (fs.eq.'pr') apx = 2.d0*(1.d0 - xap)/xap
+c$$$               apx  = apx/(1.d0 - xap) !!
+c$$$               p1cl=p1cl+qph(k,:)
+c$$$            endif
+c$$$            if (iclose(k).eq.4) then
+c$$$               ef4  = ef4 + qph(k,0)
+c$$$               xjac = xjac/ef4/2.d0
+c$$$               xap  = qph(k,0)/ef4
+c$$$               apx  = (1.d0 + (1.d0 - xap)**2)/xap
+c$$$               if (fs.eq.'pr') apx = 2.d0*(1.d0 - xap)/xap
+c$$$               apx  = apx/(1.d0 - xap) !!
+c$$$               p2cl=p2cl+qph(k,:)
+c$$$            endif
+c$$$            prodapx = prodapx * apx
+c$$$
+c$$$               call eikonal_factor_z('single',1,pin1,pin2,p1,p2,qph(k,:)
+c$$$     >              ,xap,qph,eiksingle)
+c$$$
+c$$$     	    eikfull = eikfull*eiksingle
+c$$$
+c$$$            if (prodapx.lt.0.d0) then
+c$$$               ie = 1
+c$$$               summt2 = 0.d0
+c$$$               iarun = iarunbck
+c$$$               return
+c$$$            endif
+c$$$           endif
+c$$$         enddo
+c$$$*
+c$$$
+c$$$*******I DIVIDE THE EIKFULL BY (NG-1)!
+c$$$	eikfull=eikfull/factorial(ng-1)
+c$$$
+c$$$         call maptotwo_rad(pin1cl,pin2cl,p1cl,p2cl,qph(l1,:),
+c$$$     >        qph(l2,:),pin1bt,pin2bt,p1bt,p2bt,qbt,q1bt)
+c$$$         qph2(1,:)=qbt
+c$$$         qph2(2,:)=q1bt
+c$$$
+c$$$
+c$$$***************************
+c$$$         call check_propagators(pin1,pin2,qph,ng,pin1bt,pin2bt,qph2,
+c$$$     >        error)
+c$$$
+c$$$
+c$$$         if(error.eq.1) then
+c$$$            counterg4=counterg4+1
+c$$$            summt2=0.d0
+c$$$            return
+c$$$         endif
+c$$$
+c$$$**********************************
+c$$$
+c$$$         if(fs.eq.'pr') then
+c$$$            call realhard_pr(pin1bt,pin2bt,p1bt,p2bt,
+c$$$     >           qph2(1,:),bornme,qph2)
+c$$$         elseif(fs.eq.'mr') then
+c$$$            if(ifisrfsr.eq.11) then
+c$$$               call realhard_mur(pin1bt,pin2bt,p1bt,p2bt
+c$$$     >              ,qph2(1,:),bornme,qph2,'full','muc')
+c$$$            elseif(ifisrfsr.eq.10) then
+c$$$               call realhard_mur(pin1bt,pin2bt,p1bt,p2bt
+c$$$     >              ,qph2(1,:),bornme,qph2,'isr ','muc')
+c$$$            elseif(ifisrfsr.eq.01) then
+c$$$               call realhard_mur(pin1bt,pin2bt,p1bt,p2bt
+c$$$     >              ,qph2(1,:),bornme,qph2,'fsr ','muc')
+c$$$            endif
+c$$$         elseif(fs.eq.'er') then
+c$$$            call realhard_er(pin1bt,pin2bt,p1bt,p2bt,qph2(1,:),
+c$$$     >           bornme,qph2)
+c$$$         endif
+c$$$         aaa = prodapx * prodomega
+c$$$
+c$$$         summt2 = bornme * aaa * xjac * eikfull*2.d0
+c$$$         if(ng.eq.2) then
+c$$$            summt2=summt2/2.d0
+c$$$         endif
+c$$$
+c$$$      endif
+c$$$
+c$$$*******************
+c$$$c$$$**      PS       **
+c$$$c$$$*******************
+c$$$      if (model.eq.'ps') then
+c$$$         if (ng.eq.0) then
+c$$$            iref = 1
+c$$$            summt2 = bornme
+c$$$         imtx = 1
+c$$$         iarun = iarunbck
+c$$$         return
+c$$$         endif
+c$$$*
+c$$$         ei1 = pin1(0)
+c$$$         ei2 = pin2(0)
+c$$$         ef1 = ei1
+c$$$         ef2 = ei2
+c$$$         ef3 = p1(0)
+c$$$         ef4 = p2(0)
+c$$$
+c$$$         prodomega = 1.d0
+c$$$         do k = 1,ng
+c$$$            prodomega = prodomega*qph(k,0)
+c$$$            if (iclose(k).eq.3) ef3 = ef3 + qph(k,0)
+c$$$            if (iclose(k).eq.4) ef4 = ef4 + qph(k,0)
+c$$$         enddo
+c$$$
+c$$$         ei3 = ef3
+c$$$         ei4 = ef4
+c$$$
+c$$$         prodapx = 1.d0
+c$$$         xjac    = 1.d0
+c$$$         do k = 1,ng
+c$$$** PS QUANTITIES
+c$$$
+c$$$            if (iclose(k).eq.1) then
+c$$$               xjac = xjac/ef1/2.d0
+c$$$               xap  = qph(k,0)/ef1
+c$$$               apx  = (1.d0 + (1.d0 - xap)**2)/xap
+c$$$               apx  = apx/(1.d0 - xap) !!
+c$$$               ef1  = ef1 - qph(k,0)
+c$$$            endif
+c$$$            if (iclose(k).eq.2) then
+c$$$               xjac = xjac/ef2/2.d0
+c$$$               xap  = qph(k,0)/ef2
+c$$$               apx  = (1.d0 + (1.d0 - xap)**2)/xap
+c$$$               apx  = apx/(1.d0 - xap) !!
+c$$$               ef2  = ef2 - qph(k,0)
+c$$$            endif
+c$$$            if (iclose(k).eq.3) then
+c$$$               xjac = xjac/ef3/2.d0
+c$$$               xap  = qph(k,0)/ef3
+c$$$               apx  = (1.d0 + (1.d0 - xap)**2)/xap
+c$$$               if (fs.eq.'pp') apx = 2.d0*(1.d0 - xap)/xap
+c$$$               apx  = apx/(1.d0 - xap) !!
+c$$$               ef3  = ef3 - qph(k,0)
+c$$$            endif
+c$$$            if (iclose(k).eq.4) then
+c$$$               xjac = xjac/ef4/2.d0
+c$$$               xap  = qph(k,0)/ef4
+c$$$               apx  = (1.d0 + (1.d0 - xap)**2)/xap
+c$$$               if (fs.eq.'pp') apx = 2.d0*(1.d0 - xap)/xap
+c$$$               apx  = apx/(1.d0 - xap) !!
+c$$$               ef4  = ef4 - qph(k,0)
+c$$$            endif
+c$$$            prodapx = prodapx * apx
+c$$$
+c$$$            if (prodapx.lt.0.d0) then
+c$$$               ie = 1
+c$$$               summt2 = 0.d0
+c$$$               iarun = iarunbck
+c$$$               return
+c$$$            endif
+c$$$****
+c$$$!	     write(16,*)'iclose(k)',iclose(k)
+c$$$!             write(16,*)'nphot',k
+c$$$!             write(16,*)'jac',xjac
+c$$$!             write(16,*)'xap',xap
+c$$$!             write(16,*)'apx',apx
+c$$$         enddo
+c$$$
+c$$$         if (ng.gt.1) then
+c$$$            eikng = 'multip'
+c$$$            call eikonal_factor(eikng,ng,pin1,pin2,p1,p2,q,qph,eikfull)
+c$$$         else
+c$$$            do i=0,3
+c$$$               q(i) = qph(1,i)
+c$$$            enddo
+c$$$            eikng = 'single'
+c$$$            call eikonal_factor(eikng,ng,pin1,pin2,p1,p2,q,qph,eikfull)
+c$$$         endif
+c$$$
+c$$$         aaa = prodapx * prodomega
+c$$$
+c$$$c         summt2 = bornme * prodapx * eikfull * prodomega * xjac
+c$$$         summt2 = bornme * aaa * eikfull * xjac
+c$$$
+c$$$c         print*,summt2,bornme,aaa,eikfull,xjac
+c$$$!         write(16,*)'final emtx',summt2
+c$$$!         write(16,*)'born',bornme
+c$$$!         write(16,*)'eikfull', eikfull
+c$$$         imtx = 1
+c$$$         iarun = iarunbck
+c$$$         return
+c$$$      endif
+c$$$******
+c$$$      if (model.eq.'eikonal') then
+c$$$         eikng = 'multip'
+c$$$         call eikonal_factor(eikng,ng,pin1,pin2,p1,p2,q,qph,eikonal)
+c$$$         summt2 = eikonal * bornme
+c$$$         imtx = 1
+c$$$         iarun = iarunbck
+c$$$         return
+c$$$      endif
+
+c ---- matrix_model.F, righe 1173-1219
+c$$$      if (model.eq.'alpha') then
+c$$$! per ng = 0,1 e' inutile chiamare alpha...
+c$$$         if (ng.eq.0) then
+c$$$            iref = 1
+c$$$            summt2 = bornme
+c$$$            imtx = 1
+c$$$            return
+c$$$         endif
+c$$$         if (ng.eq.1) then
+c$$$            do i=0,3
+c$$$               q(i) = qph(1,i)
+c$$$            enddo
+c$$$c            call alpha_me('S',ng,p1,p2,qph,ialpha,emtxalpha)
+c$$$
+c$$$
+c$$$            call bk_me(pin1,pin2,p1,p2,q,summt2)
+c$$$ccc            call approxNg(ng,pin1,pin2,p1,p2,qph,summt2)
+c$$$ccc            ialpha = 1
+c$$$
+c$$$            summt2 = summt2/factorial(ng)
+c$$$            imtx = 1
+c$$$            return
+c$$$         endif
+c$$$******
+c$$$* for ALPHA, not released
+c$$$c         call alpha_me('S',ng,p1,p2,qph,ialpha,emtxalpha) ! summed over spins
+c$$$c         call alpha_me('R',ng,p1,p2,qph,ialpha,emtxalpha) ! random over spins
+c$$$         emt1 = emtxalpha
+c$$$         do k = 0,3
+c$$$            ptmp(k)  = qph(1,k)
+c$$$            qph(1,k) = qph(2,k)
+c$$$            qph(2,k) = ptmp(k)
+c$$$         enddo
+c$$$         call alpha_me('S',ng,p1,p2,qph,ialpha,emtxalpha) ! random over spins
+c$$$         emt2 = emtxalpha
+c$$$
+c$$$         print*,emt2/emt1
+c$$$
+c$$$
+c$$$c$$$         call approxNg(ng,pin1,pin2,p1,p2,qph,emtxalpha)
+c$$$c$$$         emtxalpha = emtxalpha/factorial(ng)
+c$$$c$$$         ialpha = 1
+c$$$
+c$$$         imtx   = ialpha
+c$$$         summt2 = emtxalpha
+c$$$         return
+c$$$      endif
+
+c ---- matrix_model.F, righe 2248-2299
+c$$$      ammu = ame
+c$$$      L   = log(-t/ammu/ammu)
+c$$$      L2  = L*L
+c$$$      L3  = L2*L
+c$$$      cf  = 383.d0/108.d0-11.d0/6.d0*pi*pi/6.d0
+c$$$      z3  = 1.2020569032d0
+c$$$      cfp = -z3/3.d0+3355.d0/1296.d0-19.d0/18.d0*pi**2/6.d0
+c$$$
+c$$$      fmu = -1.d0/36.d0*L3      ! * 0.d0
+c$$$     .     +19.d0/72.d0*L2      !* 0.d0
+c$$$     .     +(-1.d0/36.d0*pi*pi-265.d0/216.d0)*L+
+c$$$     .     cf + 19.d0/75.d0*pi*pi
+c$$$
+c$$$      v = 4.d0*(alpha/pi)**2*fmu * 32.d0*tm2 ! full virtual for t channel only
+c$$$      smt   = v
+c$$$      smtq2 = smt
+c$$$** real -- Arbuzov et al., formula 43 only t-channel
+c$$$      c = p3(3)/sqrt(tridot(p3,p3))
+c$$$      L = log(-t/ame/ame) ! - 1.d0 ! ?????
+c$$$      L2 = L**2
+c$$$      L3 = L2*L
+c$$$      delta = 1d0
+c$$$c      delta = 1.d0
+c$$$      ld = log(delta)
+c$$$cccccccccccccccccccccccc      ld = -ld
+c$$$      ddlog = ddilog((1.d0+c)/2.d0)
+c$$$      at = 56.d0/9.d0 -2.d0/3.d0*pi*pi+2.d0*ddlog
+c$$$      r  = 1.d0/3.d0*L3
+c$$$     .     +L2*(2.d0*ld-5.d0/3.d0)
+c$$$     .     +L*(4.d0*ld**2-20.d0/3.d0*ld+at)
+c$$$      r  = r * 1.d0/3.d0*alpha**2/pi/pi
+c$$$      r  = r *32.d0*tm2
+c$$$      r1 = r
+c$$$* tesi Oreste
+c$$$      L  = L ! + 1.d0
+c$$$      z2 = pi**2/6.d0
+c$$$      r  =  1.d0/18.d0*(L-2.d0*ld)**3
+c$$$     .     -5.d0/18.d0*(L-2.d0*ld)**2
+c$$$     .     +1.d0/9.d0*3.d0/2.d0*(56.d0/9.d0-4.d0*z2 + 0.*2*ddlog) ! Oreste
+c$$$     .     *(L-2.d0*ld)
+c$$$      r = r*2.d0
+c$$$      r = r*alpha**2/pi/pi *32.d0*tm2
+c$$$
+c$$$ccc ATTENZIONE: QUELLO DI ORESTE AUMENTA AL DIMINUIRE DI DELTA!!!
+c$$$ccc A ME SEMBRA POCO FISICO (INTEGRO SU UNO SPAZIO FASI PIU' AMPIO!!)
+c$$$
+c$$$c      print*,'TEST COPPIE!!!!'
+c$$$c      print*,r-r1,L
+c$$$c      r = r1
+c$$$      smt = r
+c$$$      smtq2 = smt
+c$$$      return
+

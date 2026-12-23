@@ -1,0 +1,28 @@
+c ---- mapmomenta.F, righe 63-80
+c$$$         do j = 1,4
+c$$$            if (j.le.2) then
+c$$$               x = q(0)/pj(0,j)
+c$$$            else
+c$$$               x = q(0)/(pj(0,j)+q(0))
+c$$$            endif
+c$$$            if (j.ge.3.and.(fs.eq.'pr'.or.fs.eq.'pp')) then
+c$$$               pf = 2.d0*(1.d0-x)/x
+c$$$            else
+c$$$               pf = (1.d0+(1.d0-x)**2)/x
+c$$$            endif
+c$$$            pf = max(pf,1.d-30)
+c$$$            cj(j) = 2.d0*(pj(0,j)*q(0)-tridot(pj(0,j),q))/pf
+c$$$         enddo
+c$$$         c1 = cj(1)
+c$$$         c2 = cj(2)
+c$$$         c3 = cj(3)
+c$$$         c4 = cj(4)
+
+c ---- mapmomenta.F, righe 952-957
+c$$$      
+c$$$      pout(4)=chb*pin(4)+shb*ppl
+c$$$      do j1=1,3
+c$$$         pout(j1)=pt(j1)+pl(j1)*(chb*ppl+shb*pin(4))/ppl
+c$$$      enddo
+c$$$c
+

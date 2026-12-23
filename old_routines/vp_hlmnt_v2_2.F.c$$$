@@ -1,0 +1,28 @@
+c ---- vp_hlmnt_v2_2.F, righe 104-129
+c$$$      program test
+c$$$      implicit none
+c$$$      real*8 energy,
+c$$$     &       vprehadsp, vprehadtm, vpimhad,
+c$$$     &       vprelepsp, vpreleptm, vpimlep,
+c$$$     &       vpretopsp, vpretoptm
+c$$$      integer nrflag
+c$$$c
+c$$$      nrflag=1
+c$$$      write(*,*) 'Contributions from narrow resonances included.'
+c$$$c     Set nrflag=0 to exclude J/psi, psi' and Upsilon(1-4S).
+c$$$c
+c$$$      write(*,*) 'Vacuum Polarisation to be calculated at energy/GeV ?'
+c$$$      read(*,*) energy
+c$$$      call vphlmntv2(energy,
+c$$$     & vprehadsp,vprehadtm,vpimhad,vprelepsp,vpreleptm,vpimlep,
+c$$$     & vpretopsp,vpretoptm,nrflag)
+c$$$      write(*,*) ' Re_had_sp  Re_had_tm  Im_had     Re_lep_sp',
+c$$$     &           '  Re_lep_tm  Im_lep'
+c$$$      write(*,98) vprehadsp,vprehadtm,vpimhad,
+c$$$     &            vprelepsp,vpreleptm,vpimlep
+c$$$      write(*,*) 'Re_top_sp    Re_top_tm'
+c$$$      write(*,99) vpretopsp,vpretoptm
+c$$$ 98   format(6F11.6)
+c$$$ 99   format(2F13.9)
+c$$$      end
+

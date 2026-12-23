@@ -1,0 +1,41 @@
+c ---- ALPHA.F, righe 78-108
+c$$$      jspn_ph_max = 2**ng
+c$$$      aa = 0.d0
+c$$$      bb = 0.d0
+c$$$      cc = 0.d0
+c$$$      dd = 0.d0
+c$$$      do jspn_f = 0, NFERMION_SPIN- 1
+c$$$         do jspn_ph = 0,jspn_ph_max-1
+c$$$            jspn = jspn_f + jspn_ph * NFERMION_SPIN
+c$$$
+c$$$c            print*,mod(jspn,2),mod(jspn/2,2),mod(jspn/4,2),mod(jspn/8,2)
+c$$$
+c$$$            call eemumu(p, jspn, optspn, mss, ng, pph, emtxalpha)
+c$$$            emtx2 = emtx2 + emtxalpha
+c$$$c            if (jspn_f.le.3) aa = aa + emtxalpha
+c$$$c            if (jspn_f.gt.3.and.jspn_f.le.7) bb = bb + emtxalpha
+c$$$c            if (jspn_f.gt.7.and.jspn_f.le.11) cc = cc + emtxalpha
+c$$$c            if (jspn_f.gt.11) dd = dd + emtxalpha
+c$$$c            print*,jspn_f,jspn_ph,emtxalpha
+c$$$         enddo
+c$$$      enddo
+c$$$
+c$$$c      print*,aa*(4.d0*pi*alpha)**(ng+2)
+c$$$c      print*,dd*(4.d0*pi*alpha)**(ng+2)
+c$$$c      print*,bb*(4.d0*pi*alpha)**(ng+2)
+c$$$c      print*,cc*(4.d0*pi*alpha)**(ng+2)
+c$$$c      print*,(aa-bb)*(4.d0*pi*alpha)**(ng+2)
+c$$$c      print*,NFERMION_SPIN- 1
+c$$$c      print*,NFERMION_SPIN/2- 1
+c$$$c      extraw = 2.d0
+c$$$c      extraw = 1.d0
+c$$$
+
+c ---- ALPHA.F, righe 124-129
+c$$$      extraw = 2**(4+ng)
+c$$$      call rndmgnrtr(r)
+c$$$      jspn = extraw*r
+c$$$      optspn = .false.
+c$$$      call eemumu(p,jspn,optspn,mss,ng,pph,emtxalpha)
+c$$$      emtx2 = emtx2 + emtxalpha
+

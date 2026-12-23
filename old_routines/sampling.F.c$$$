@@ -1,0 +1,37 @@
+c ---- sampling.F, righe 90-101
+c$$$      icount = icount + 1
+c$$$      ctrl = abs(r-ep)*1d20
+c$$$      if (ctrl.lt.1.d0) then
+c$$$         ipippo = ipippo + 1
+c$$$         if (ipippo.le.100) then
+c$$$            print*,'WARNING !! (printed up to 100 times) (',ipippo,')'
+c$$$            print*,'HIT CTRL in photonenergygg !! ',ctrl,icount
+c$$$         endif
+c$$$         om = omin
+c$$$         w  = 0.d0
+c$$$         return
+c$$$      endif
+
+c ---- sampling.F, righe 420-433
+c$$$         anorm = -2.d0*log(eps)-1.5d0+2.d0*eps-0.5d0*eps**2
+c$$$         if (csi(1).lt.psing) then
+c$$$            call ap_vertex(omin,omax,y,x)
+c$$$            om = omax*x
+c$$$            wi = 1.d0/anorm*(1+y**2)/(1.d0-y)
+c$$$            w = omax*1.d0/(psing*wi + pflat/(omax-omin))
+c$$$         else
+c$$$            call getrnd(csi,1)
+c$$$            om = (omax - omin)*csi(1) + omin
+c$$$            x = om/omax
+c$$$            y = 1.d0 - x
+c$$$            wsing = 1.d0/anorm*(1+y**2)/(1.d0-y)
+c$$$            w = 1.d0/(psing*wsing + pflat/(omax-omin))
+c$$$         endif
+
+c ---- sampling.F, righe 660-664
+c$$$         call getrnd(csi,1)
+c$$$         do i=1,3
+c$$$            if(csi*i.le.1.d0) n=i
+c$$$         endif
+c$$$         enddo
+

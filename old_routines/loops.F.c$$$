@@ -1,0 +1,369 @@
+c ---- loops.F, righe 70-88
+c$$$         cresult = vpolc(s)
+c$$$
+c$$$         s0bk = 2.d0*pi*alpha**2/s*(log(s/ame/ame)-1.d0)*convfac
+c$$$
+c$$$         s3gbk = 2.d0*alpha**3/s * convfac
+c$$$         s3gbk = s3gbk*(-(2.d0*v-1.d0)**2*(2.d0*log(ak)+1.d0)+3.d0)
+c$$$
+c$$$         ssvbk = 2.d0*alpha**3/s * convfac
+c$$$         ssvbk = ssvbk * (2.d0*(2.d0*v-1.d0)**2*log(ak)+4.d0/3.d0*v**3
+c$$$     .   +3.d0*v*v + v*(2.d0/3.d0*pi*pi-6.d0) -1.d0/12.d0*pi*pi)
+c$$$
+c$$$
+c$$$         print*,'s0    = ',s0bk
+c$$$         print*,'s_sv  = ',s0bk+ssvbk
+c$$$         print*,'s_r   = ',s3gbk
+c$$$         print*,'s_tot = ',s3gbk+s0bk+ssvbk
+c$$$         write(*,'(A,f15.12)')'\Delta\alpha_lep(s) = ',dallep
+c$$$         write(*,'(A,f15.12,A,f15.12)')'\Delta\alpha_had(s) = ',dalhad,
+c$$$     .        ' +- ',edalhad
+
+c ---- loops.F, righe 767-795
+c$$$      vertxbornd = (0.d0,0.d0)
+c$$$      vertxbornd = vertxbornd
+c$$$     &  + C22FFe * (  - 32*me4*t - 16*me4*s + 32*mpi2*me4 + 16*me2*t**2
+c$$$     &     + 16*me2*s*t + 8*me2*s**2 + 16*me2*mpi4 + 16*me2*me4 - 32*
+c$$$     &    me2*mpi2*t - 32*me2*mpi2*s )
+c$$$      vertxbornd = vertxbornd + C12FFe * ( 16*s*t**2 + 16*s**2*t + 16*
+c$$$     &    mpi4*s - 64*me4*t - 16*me4*s - 32*mpi2*s*t + 64*mpi2*me4 + 32
+c$$$     &    *me2*t**2 + 32*me2*mpi4 + 32*me2*me4 - 64*me2*mpi2*t - 32*me2
+c$$$     &    *mpi2*s )
+c$$$      vertxbornd = vertxbornd + C11FFe * (  - 32*me4*t - 16*me4*s + 32*
+c$$$     &    mpi2*me4 + 16*me2*t**2 + 16*me2*s*t + 8*me2*s**2 + 16*me2*
+c$$$     &    mpi4 + 16*me2*me4 - 32*me2*mpi2*t - 32*me2*mpi2*s )
+c$$$      vertxbornd = vertxbornd + C00FFe * (  - 32*t**2 - 32*s*t - 32*
+c$$$     &    mpi4 - 32*me4 + 64*mpi2*t + 64*me2*t + 32*me2*s - 64*me2*mpi2
+c$$$     &     )
+c$$$      vertxbornd = vertxbornd + C2FFe * ( 16*s*t**2 + 16*s**2*t + 16*
+c$$$     &    mpi4*s + 64*me4*t + 48*me4*s - 32*mpi2*s*t - 64*mpi2*me4 - 32
+c$$$     &    *me2*t**2 - 64*me2*s*t - 8*me2*s**2 - 32*me2*mpi4 - 32*me2*
+c$$$     &    me4 + 64*me2*mpi2*t )
+c$$$      vertxbornd = vertxbornd + C1FFe * ( 16*s*t**2 + 16*s**2*t + 16*
+c$$$     &    mpi4*s + 64*me4*t + 48*me4*s - 32*mpi2*s*t - 64*mpi2*me4 - 32
+c$$$     &    *me2*t**2 - 64*me2*s*t - 8*me2*s**2 - 32*me2*mpi4 - 32*me2*
+c$$$     &    me4 + 64*me2*mpi2*t )
+c$$$      vertxbornd = vertxbornd + C0FFe * ( 16*s*t**2 + 16*s**2*t + 16*
+c$$$     &    mpi4*s + 64*me4*t + 48*me4*s - 32*mpi2*s*t - 64*mpi2*me4 - 32
+c$$$     &    *me2*t**2 - 64*me2*s*t - 16*me2*s**2 - 32*me2*mpi4 - 32*me2*
+c$$$     &     me4 + 64*me2*mpi2*t + 32*me2*mpi2*s )
+c$$$      vertxbornd = vertxbornd + 16*t**2 + 16*s*t + 16*mpi4 + 16*me4 -
+c$$$     &     32*mpi2*t - 32*me2*t - 16*me2*s + 32*me2*mpi2
+
+c ---- loops.F, righe 913-944
+c$$$         vertxbornd = (0.d0,0.d0)
+c$$$     &  + C22FFpi * ( 8*s*t**2 + 8*s**2*t + 80*mpi4*t + 8*mpi4*s + 8*
+c$$$     &    me4*s - 40*mpi2*t**2 - 56*mpi2*s*t - 40*mpi2*mpi4 - 40*mpi2*
+c$$$     &    me4 - 16*me2*s*t - 8*me2*s**2 - 80*me2*mpi4 + 80*me2*mpi2*t
+c$$$     &     + 56*me2*mpi2*s )
+c$$$         vertxbornd = vertxbornd + C12FFpi * ( 24*s*t**2 + 24*s**2*t+160
+c$$$     &    *mpi4*t + 24*mpi4*s + 24*me4*s - 80*mpi2*t**2 - 128*mpi2*s*t
+c$$$     &     - 80*mpi2*mpi4 - 80*mpi2*me4 - 48*me2*s*t - 24*me2*s**2 -
+c$$$     &    160*me2*mpi4 + 160*me2*mpi2*t + 128*me2*mpi2*s )
+c$$$         vertxbornd = vertxbornd + C11FFpi * ( 8*s*t**2 + 8*s**2*t + 80*
+c$$$     &    mpi4*t + 8*mpi4*s + 8*me4*s - 40*mpi2*t**2 - 56*mpi2*s*t - 40
+c$$$     &    *mpi2*mpi4 - 40*mpi2*me4 - 16*me2*s*t - 8*me2*s**2 - 80*me2*
+c$$$     &    mpi4 + 80*me2*mpi2*t + 56*me2*mpi2*s )
+c$$$         vertxbornd = vertxbornd + C00FFpi * (  - 64*t**2 - 64*s*t - 64*
+c$$$     &    mpi4 - 64*me4 + 128*mpi2*t + 128*me2*t + 64*me2*s - 128*me2*
+c$$$     &    mpi2 )
+c$$$         vertxbornd = vertxbornd + C2FFpi * ( 24*s*t**2+ 24*s**2*t+ 128*
+c$$$     &    mpi4*t + 24*mpi4*s + 24*me4*s - 64*mpi2*t**2 - 112*mpi2*s*t
+c$$$     &     - 64*mpi2*mpi4 - 64*mpi2*me4 - 48*me2*s*t - 24*me2*s**2 -
+c$$$     &    128*me2*mpi4 + 128*me2*mpi2*t + 112*me2*mpi2*s )
+c$$$         vertxbornd = vertxbornd + C1FFpi * ( 24*s*t**2+ 24*s**2*t+ 128*
+c$$$     &    mpi4*t + 24*mpi4*s + 24*me4*s - 64*mpi2*t**2 - 112*mpi2*s*t
+c$$$     &     - 64*mpi2*mpi4 - 64*mpi2*me4 - 48*me2*s*t - 24*me2*s**2 -
+c$$$     &    128*me2*mpi4 + 128*me2*mpi2*t + 112*me2*mpi2*s )
+c$$$         vertxbornd = vertxbornd + C0FFpi * ( 16*s*t**2 + 16*s**2*t+ 64*
+c$$$     &    mpi4*t + 16*mpi4*s + 16*me4*s - 32*mpi2*t**2 - 64*mpi2*s*t -
+c$$$     &    32*mpi2*mpi4 - 32*mpi2*me4 - 32*me2*s*t - 16*me2*s**2 - 64*
+c$$$     &    me2*mpi4 + 64*me2*mpi2*t + 64*me2*mpi2*s )
+c$$$         vertxbornd = vertxbornd + B0FFsmpimpi * ( 8*t**2 + 8*s*t+8*mpi4
+c$$$     &     + 8*me4 - 16*mpi2*t - 16*me2*t - 8*me2*s + 16*me2*mpi2 )
+c$$$         vertxbornd = vertxbornd + 4*t**2 + 4*s*t + 4*mpi4 + 4*me4 - 8*
+c$$$     &        mpi2*t - 8*me2*t - 4*me2*s + 8*me2*mpi2
+
+c ---- loops.F, righe 1139-1181
+c$$$         boxd = (0.d0,0.d0)
+c$$$     &  + D33ltd * (  - 48*me4*t - 24*me4*s + 48*mpi2*me4 + 16*me2*t**2
+c$$$     &     + 16*me2*s*t + 16*me2*mpi4 + 32*me2*me4 - 32*me2*mpi2*t )
+c$$$         boxd = boxd + D23ltd * ( 16*s*t**2 + 16*s**2*t+ 16*mpi4*s + 24*
+c$$$     &    me4*s - 32*mpi2*s*t - 40*me2*s*t - 20*me2*s**2 + 40*me2*mpi2*
+c$$$     &    s )
+c$$$         boxd = boxd + D13ltd * (  - 16*t**3 - 16*s*t**2 - 48*mpi4*t-80*
+c$$$     &    me4*t - 28*me4*s + 48*mpi2*t**2 + 16*mpi2*s*t + 16*mpi2*mpi4
+c$$$     &     + 80*mpi2*me4 + 64*me2*t**2 + 44*me2*s*t + 64*me2*mpi4 + 32*
+c$$$     &    me2*me4 - 128*me2*mpi2*t - 20*me2*mpi2*s )
+c$$$         boxd = boxd + D22ltd * ( 16*s*t**2 + 16*s**2*t + 16*mpi4*s+16*
+c$$$     &    me4*s - 32*mpi2*s*t - 32*me2*s*t - 16*me2*s**2 + 32*me2*mpi2*
+c$$$     &    s )
+c$$$         boxd = boxd + D12ltd * ( 20*s*t**2 + 20*s**2*t + 20*mpi4*s+20*
+c$$$     &    me4*s - 40*mpi2*s*t - 40*me2*s*t - 20*me2*s**2 + 40*me2*mpi2*
+c$$$     &    s )
+c$$$         boxd = boxd + D11ltd * (  - 4*t**3 - 4*s*t**2 - 44*mpi4*t - 12*
+c$$$     &    me4*t - 4*me4*s + 28*mpi2*t**2 + 20*mpi2*s*t + 20*mpi2*mpi4
+c$$$     &     + 28*mpi2*me4 + 12*me2*t**2 + 8*me2*s*t + 44*me2*mpi4 + 4*
+c$$$     &    me2*me4 - 56*me2*mpi2*t - 20*me2*mpi2*s )
+c$$$         boxd = boxd + D00ltd * ( 64*t**2 + 64*s*t + 64*mpi4 + 80*me4 -
+c$$$     &    128*mpi2*t - 144*me2*t - 72*me2*s + 144*me2*mpi2 )
+c$$$         boxd = boxd + D3ltd * (  - 16*t**3 - 16*s*t**2 - 48*mpi4*t-112*
+c$$$     &    me4*t - 32*me4*s + 48*mpi2*t**2 + 16*mpi2*s*t + 16*mpi2*mpi4
+c$$$     &     + 80*mpi2*me4 + 80*me2*t**2 + 48*me2*s*t + 48*me2*mpi4 + 48*
+c$$$     &    me2*me4 - 128*me2*mpi2*t - 16*me2*mpi2*s )
+c$$$         boxd = boxd + D2ltd * ( 16*s*t**2 + 16*s**2*t + 16*mpi4*s + 16*
+c$$$     &    me4*s - 32*mpi2*s*t - 32*me2*s*t - 16*me2*s**2 + 32*me2*mpi2*
+c$$$     &    s )
+c$$$         boxd = boxd + D1ltd * (- 16*t**3 - 16*s*t**2 - 80*mpi4*t - 48*
+c$$$     &    me4*t - 16*me4*s + 64*mpi2*t**2 + 32*mpi2*s*t + 32*mpi2*mpi4
+c$$$     &     + 64*mpi2*me4 + 48*me2*t**2 + 32*me2*s*t + 80*me2*mpi4 + 16*
+c$$$     &        me2*me4 - 128*me2*mpi2*t - 32*me2*mpi2*s )
+c$$$         boxd = boxd + D0ltd * (  - 16*t**3 - 16*s*t**2-48*mpi4*t - 48*
+c$$$     &    me4*t - 16*me4*s + 48*mpi2*t**2 + 16*mpi2*s*t + 16*mpi2*mpi4
+c$$$     &     + 48*mpi2*me4 + 48*me2*t**2 + 32*me2*s*t + 48*me2*mpi4 + 16*
+c$$$     &    me2*me4 - 96*me2*mpi2*t - 16*me2*mpi2*s )
+c$$$         boxd = boxd + C2ltd * (  - 4*t**2 - 4*s*t - 4*mpi4 + 4*me4 + 8*
+c$$$     &    mpi2*t )
+c$$$         boxd = boxd + C1ltd * (  - 4*t**2 - 4*s*t - 4*mpi4 - 4*me4 + 8*
+c$$$     &    mpi2*t + 8*me2*t + 4*me2*s - 8*me2*mpi2 )
+c$$$         boxd = boxd + C0ltd * (  - 4*t**2 - 4*s*t - 4*mpi4 - 4*me4 + 8*
+c$$$     &        mpi2*t + 8*me2*t + 4*me2*s - 8*me2*mpi2 )
+
+c ---- loops.F, righe 1321-1367
+c$$$         boxc = (0.d0,0.d0)
+c$$$     &  + D33ltd * ( 16*me4*t + 8*me4*s - 16*mpi2*me4 - 16*me2*t**2 -
+c$$$     &    16*me2*s*t - 16*me2*mpi4 + 32*me2*mpi2*t )
+c$$$         boxc = boxc + D23ltd * (  - 16*s*t**2 - 16*s**2*t-16*mpi4*s-8
+c$$$     &    *me4*s + 32*mpi2*s*t + 24*me2*s*t + 12*me2*s**2 - 24*me2*mpi2
+c$$$     &    *s )
+c$$$         boxc = boxc + D13ltd * (  - 16*t**3 - 32*s*t**2 - 16*s**2*t-48*
+c$$$     &    mpi4*t - 16*mpi4*s - 16*me4*t - 12*me4*s + 48*mpi2*t**2 + 48*
+c$$$     &    mpi2*s*t + 16*mpi2*mpi4 + 16*mpi2*me4 + 32*me2*t**2 + 44*me2*
+c$$$     &    s*t + 12*me2*s**2 + 32*me2*mpi4 - 64*me2*mpi2*t - 36*me2*mpi2
+c$$$     &    *s )
+c$$$         boxc = boxc + D22ltd * (  - 16*s*t**2 - 16*s**2*t - 16*mpi4*s -
+c$$$     &    16*me4*s + 32*mpi2*s*t + 32*me2*s*t + 16*me2*s**2 - 32*me2*
+c$$$     &    mpi2*s )
+c$$$         boxc = boxc + D12ltd * (  - 20*s*t**2 - 20*s**2*t - 20*mpi4*s -
+c$$$     &    20*me4*s + 40*mpi2*s*t + 40*me2*s*t + 20*me2*s**2 - 40*me2*
+c$$$     &    mpi2*s )
+c$$$         boxc = boxc + D11ltd * (  - 4*t**3 - 8*s*t**2 - 4*s**2*t + 20*
+c$$$     &    mpi4*t - 4*mpi4*s - 12*me4*t - 8*me4*s - 4*mpi2*t**2 - 4*mpi2
+c$$$     &    *s*t - 12*mpi2*mpi4 - 4*mpi2*me4 + 12*me2*t**2 + 16*me2*s*t
+c$$$     &     + 4*me2*s**2 - 20*me2*mpi4 + 4*me2*me4 + 8*me2*mpi2*t + 4*
+c$$$     &    me2*mpi2*s )
+c$$$         boxc = boxc + D00ltd * (  - 64*t**2 - 64*s*t - 64*mpi4 - 48*me4
+c$$$     &     + 128*mpi2*t + 112*me2*t + 56*me2*s - 112*me2*mpi2 )
+c$$$         boxc = boxc + D3ltd * (  - 16*t**3 - 32*s*t**2-16*s**2*t - 48*
+c$$$     &    mpi4*t - 16*mpi4*s + 16*me4*t + 16*me4*s + 48*mpi2*t**2 + 48*
+c$$$     &    mpi2*s*t + 16*mpi2*mpi4 - 48*mpi2*me4 + 16*me2*t**2 + 16*me2*
+c$$$     &    s*t - 16*me2*mpi4 - 16*me2*me4 + 16*me2*mpi2*s )
+c$$$         boxc = boxc + D2ltd * (  - 16*s*t**2 - 16*s**2*t-16*mpi4*s-16
+c$$$     &    *me4*s + 32*mpi2*s*t + 32*me2*s*t + 16*me2*s**2 - 32*me2*mpi2
+c$$$     &    *s )
+c$$$         boxc = boxc + D1ltd * (- 16*t**3 - 32*s*t**2 - 16*s**2*t - 16*
+c$$$     &    mpi4*t - 16*mpi4*s - 48*me4*t - 32*me4*s + 32*mpi2*t**2 + 32*
+c$$$     &    mpi2*s*t + 32*mpi2*me4 + 48*me2*t**2 + 64*me2*s*t + 16*me2*
+c$$$     &    s**2 + 16*me2*mpi4 + 16*me2*me4 - 64*me2*mpi2*t - 32*me2*mpi2
+c$$$     &    *s )
+c$$$         boxc = boxc + D0ltd * (- 16*t**3 - 32*s*t**2 - 16*s**2*t - 48*
+c$$$     &    mpi4*t - 16*mpi4*s - 48*me4*t - 32*me4*s + 48*mpi2*t**2 + 48*
+c$$$     &    mpi2*s*t + 16*mpi2*mpi4 + 48*mpi2*me4 + 48*me2*t**2 + 64*me2*
+c$$$     &    s*t + 16*me2*s**2 + 48*me2*mpi4 + 16*me2*me4 - 96*me2*mpi2*t
+c$$$     &     - 48*me2*mpi2*s )
+c$$$         boxc = boxc + C2ltd * (4*t**2+4*s*t + 4*mpi4 + 12*me4 - 8*mpi2
+c$$$     &    *t - 16*me2*t - 8*me2*s + 16*me2*mpi2 )
+c$$$         boxc = boxc + C1ltd * (4*t**2+4*s*t + 4*mpi4 + 4*me4 - 8*mpi2*
+c$$$     &    t - 8*me2*t - 4*me2*s + 8*me2*mpi2 )
+c$$$         boxc = boxc + C0ltd * (4*t**2+4*s*t + 4*mpi4 + 4*me4 - 8*mpi2*
+c$$$     &        t - 8*me2*t - 4*me2*s + 8*me2*mpi2 )
+
+c ---- loops.F, righe 4487-4491
+c$$$
+c$$$        x34=    0.8934752924784175D0
+c$$$        x12= 1.040400000000000D0
+c$$$        x25=0.3947831043530346d-15
+c$$$
+
+c ---- loops.F, righe 8246-8252
+c$$$
+c$$$	print*,ffpiis
+c$$$        print*,ffpifs
+c$$$        print*,Cffpiis
+c$$$        print*,Cffpifs
+c$$$        print*,ffpifs2
+c$$$        print*,ffpiis2
+
+c ---- loops.F, righe 8378-8409
+c$$$
+c$$$        if(instabilities.eq.1) then
+c$$$        print*,virtual
+c$$$        print*, C0a0x25eee0
+c$$$        print*, C0apx24e0pe
+c$$$        print*, C0apx23e0pe
+c$$$
+c$$$        print*, D0a0x13pex24x25eep0
+c$$$        print*, D1a0x13pex24x25eep0
+c$$$        print*, D1a0x24px25x13eeep0
+c$$$        print*, D1apx250x24x13ep0ee
+c$$$
+c$$$        print*, D00aex34e0x25x15e00e
+c$$$        print*, D0aex34e0x25x15e00e
+c$$$        print*, D11aex34e0x25x15e00e
+c$$$        print*, D1aex34e0x25x15e00e
+c$$$        print*, D12aex34e0x25x15e00e
+c$$$        print*, D22aex34e0x25x15e00e
+c$$$        print*, D2aex34e0x25x15e00e
+c$$$        print*, D13aex34e0x25x15e00e
+c$$$        print*, D23aex34e0x25x15e00e
+c$$$        print*, D3aex34e0x25x15e00e
+c$$$
+c$$$        print*, D33aex34e0x25x15e00e
+c$$$        print*, D0a0x14pex23x25eep0
+c$$$        print*, D1a0x14pex23x25eep0
+c$$$        print*, D13aex34e0x15x25e00e
+c$$$        print*, D33aex34e0x15x25e00e
+c$$$        print*, D23ax34x150x25ee00ee
+c$$$        print*, D1apx250x23x14ep0ee
+c$$$        print*, D1a0x23px25x14eeep0
+c$$$           endif
+
+c ---- loops.F, righe 8863-8868
+c$$$        if(instabilities.eq.1) then
+c$$$        call find_closest_two(routing1,elmat1)
+c$$$
+c$$$        call find_closest_two(routing2,elmat2)
+c$$$
+c$$$	endif
+
+c ---- loops.F, righe 9219-9222
+c$$$      if(initialisation.eq.0.and.iffpi.eq.1) then
+c$$$         call SetMode_cll(2)
+c$$$         initialisation=1
+c$$$      endif
+
+c ---- loops.F, righe 10054-10062
+c$$$         do i=i1,i2
+c$$$            do j=1,2
+c$$$               virtual=virtual-real(
+c$$$     >              (rept(i,j)+ipart*impt(i,j))*cff(i,j)*ff(i,j))
+c$$$            enddo
+c$$$         enddo
+c$$$         print*,'PTLIKE',-virtual
+c$$$         
+c$$$         virtual =(0.d0,0.d0)
+
+c ---- loops.F, righe 11480-11486
+c$$$        if((abs(m12).le.1d-17).and.(abs(m22).le.1d-17)) then
+c$$$           indexnores=1
+c$$$!!!!  CON LA COMMON QUI SOPRA CHIAMO LE ROUTINE CHE HO GIÀ PER I PIONI FATTORIZZATI (M1=M2=0) MA ESCLUDENDO DAL CALCOLO LA MOLTIPLICAZIONE ESPLICITA DEL FF DEL VIRTUALE, CHE NON CI DEVE ESSERE NEL GVMD E RITORNA UN VALORE COMPLEX
+c$$$           call VirtualIFI_Pent(p1,p2,p3,p4,q,virtualpent,qph)
+c$$$           virtual=virtual+virtualpent/(4.d0*e6*alpha/(2.d0*pi))
+c$$$           indexnores=0
+c$$$        else
+
+c ---- loops.F, righe 11791-11802
+c$$$      call Dij_d(p3t,p3t+q,p1+p2,m12*re,mp2*re,mp2*re,m22*re,
+c$$$     >     D0md,Dimd,Dijmd)
+c$$$      D0ap0px12x35x45m1ppm2  = D0md
+c$$$      D1ap0px12x35x45m1ppm2  = Dimd(1)
+c$$$      D1ax350x45x12ppm1ppm2  = Dimd(2)
+c$$$      D3ap0px12x35x45m1ppm2  = Dimd(3)
+c$$$      D00ap0px12x35x45m1ppm2 = Dijmd(1)
+c$$$      D11ap0px12x35x45m1ppm2 = Dijmd(2)
+c$$$      D12ap0px12x35x45m1ppm2 = Dijmd(3)
+c$$$      D13ap0px12x35x45m1ppm2 = Dijmd(4)
+c$$$      D11ax350x45x12ppm1ppm2 = Dijmd(5)
+c$$$      D13ax350x45x12ppm1ppm2 = Dijmd(6)
+
+c ---- loops.F, righe 12032-12047
+c$$$            if(compttens.ne.0) then
+c$$$               m12 = (0.d0,0.d0)
+c$$$               m22 = (0.d0,0.d0)
+c$$$
+c$$$               call virtualIFI_ij_GVMD(p1,p2,p3,p4,m12,m22,q,
+c$$$     >              gvmdij,qph)
+c$$$
+c$$$               if(compttens.eq.1) then
+c$$$                  eta=dot(p3+p4,p3+p4)
+c$$$                  gvmdij=gvmdij*(-1.d0*eta/(lv2(i)-eta))
+c$$$               elseif(compttens.eq.2) then
+c$$$                  eta=dot(p1+p2,p1+p2)
+c$$$                  gvmdij=gvmdij*(-1.d0*eta/(lv2(i)-eta))
+c$$$               endif
+c$$$               virtual=virtual+a_n(i)*gvmdij
+c$$$            endif
+
+c ---- loops.F, righe 12532-12537
+c$$$  print*,impp,imdd
+c$$$  print*,imff,imbc,imir
+c$$$  print*,deltauv,lambda2,mu2dim
+c$$$  print*,redd,reboxpp,reboxpd
+c$$$  print*,rebox,imbox
+c$$$  print*,imir,imdd
+
+c ---- loops.F, righe 14133-14144
+c$$$         if(disp.eq.1) then
+c$$$            do i=1,4
+c$$$               if (massesbck(i).ge.4.d0*ampi**2) then
+c$$$                  if(abs(massesbck(i)/s-1.d0).le.1d-3) then
+c$$$                     call Di(k1,k2,k3,m1q*re,m2q*re,
+c$$$     >                    m3q*re,m4q*re,D0mq,Dimq)
+c$$$                     D0m=D0mq
+c$$$                     Dim=Dimq
+c$$$                  endif
+c$$$               endif
+c$$$            enddo
+c$$$         endif
+
+c ---- loops.F, righe 15649-15670
+c$$$      if(i.eq.1) then
+c$$$         include 'eerad/virtual/pv_collier.F'
+c$$$      elseif(i.eq.2) then
+c$$$         include 'eerad/virtual/rout15pt.F'
+c$$$      elseif(i.eq.3)	then
+c$$$         include 'eerad/virtual/rout25pt.F'
+c$$$      elseif(i.eq.4)	then
+c$$$         include 'eerad/virtual/rout35pt.F'
+c$$$      elseif(i.eq.5)	then
+c$$$         include 'eerad/virtual/rout45pt.F'
+c$$$      elseif(i.eq.6) then
+c$$$         include 'eerad/virtual/rout55pt.F'
+c$$$      elseif(i.eq.7) then
+c$$$         include 'eerad/virtual/rout65pt.F'
+c$$$      elseif(i.eq.8)	then
+c$$$         include 'eerad/virtual/rout75pt.F'
+c$$$      elseif(i.eq.9)	then
+c$$$         include 'eerad/virtual/rout85pt.F'
+c$$$      elseif(i.eq.10)	then
+c$$$         include 'eerad/virtual/rout95pt.F'
+c$$$
+c$$$      endif
+
+c ---- loops.F, righe 15770-15794
+c$$$  te = abs(dot(p1-p3,p1-p3))
+c$$$      tp = abs(dot(p2-p4,p2-p4))
+c$$$
+c$$$      if (tp.lt.te) then
+c$$$         p1r = p2
+c$$$         p2r = p1
+c$$$         p3r = p4
+c$$$         p4r = p3
+c$$$      else
+c$$$         p1r = p1
+c$$$         p2r = p2
+c$$$         p3r = p3
+c$$$         p4r = p4
+c$$$      endif
+c$$$c --- diagrammi di canale s: V_s B_s^*, V_s B_t^*
+c$$$      call radiative_bhabha(p1r,p2r,p3r,p4r,q,vss,vst,qph,i)
+c$$$
+c$$$c --- diagrammi di canale t, per crossing: V_t B_t^*, V_t B_s^*
+c$$$      do mu = 0,3
+c$$$         p2c(mu) = -p3r(mu)
+c$$$         p3c(mu) = -p2r(mu)
+c$$$      enddo
+c$$$      call radiative_bhabha(p1r,p2c,p3c,p4r,q,vtt,vts,qph,i)
+c$$$
+c$$$      virtual = vss + vst + vtt + vts
+

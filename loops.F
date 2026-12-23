@@ -67,25 +67,6 @@ cc      AINTSVGG=BORN*(DSV)
       if (ifirst.eq.0) then
          ifirst = 1
 
-c$$$         cresult = vpolc(s)
-c$$$
-c$$$         s0bk = 2.d0*pi*alpha**2/s*(log(s/ame/ame)-1.d0)*convfac
-c$$$
-c$$$         s3gbk = 2.d0*alpha**3/s * convfac
-c$$$         s3gbk = s3gbk*(-(2.d0*v-1.d0)**2*(2.d0*log(ak)+1.d0)+3.d0)
-c$$$
-c$$$         ssvbk = 2.d0*alpha**3/s * convfac
-c$$$         ssvbk = ssvbk * (2.d0*(2.d0*v-1.d0)**2*log(ak)+4.d0/3.d0*v**3
-c$$$     .   +3.d0*v*v + v*(2.d0/3.d0*pi*pi-6.d0) -1.d0/12.d0*pi*pi)
-c$$$
-c$$$
-c$$$         print*,'s0    = ',s0bk
-c$$$         print*,'s_sv  = ',s0bk+ssvbk
-c$$$         print*,'s_r   = ',s3gbk
-c$$$         print*,'s_tot = ',s3gbk+s0bk+ssvbk
-c$$$         write(*,'(A,f15.12)')'\Delta\alpha_lep(s) = ',dallep
-c$$$         write(*,'(A,f15.12,A,f15.12)')'\Delta\alpha_had(s) = ',dalhad,
-c$$$     .        ' +- ',edalhad
 c         stop
 
       endif
@@ -602,7 +583,7 @@ c         do hh = 15, 15 !15 ! only half, below the factor of 2!!
       integer igvmdwarning
       data igvmdwarning /0/
 
-      
+
       common/indexfsrdisp/iFSRdisp
       integer iFSRdisp
 #ifdef COLLIER
@@ -764,35 +745,6 @@ c#ifdef COLLIER
 c      print*,''
 c#endif
 c     stop
-c$$$      vertxbornd = (0.d0,0.d0)
-c$$$      vertxbornd = vertxbornd
-c$$$     &  + C22FFe * (  - 32*me4*t - 16*me4*s + 32*mpi2*me4 + 16*me2*t**2
-c$$$     &     + 16*me2*s*t + 8*me2*s**2 + 16*me2*mpi4 + 16*me2*me4 - 32*
-c$$$     &    me2*mpi2*t - 32*me2*mpi2*s )
-c$$$      vertxbornd = vertxbornd + C12FFe * ( 16*s*t**2 + 16*s**2*t + 16*
-c$$$     &    mpi4*s - 64*me4*t - 16*me4*s - 32*mpi2*s*t + 64*mpi2*me4 + 32
-c$$$     &    *me2*t**2 + 32*me2*mpi4 + 32*me2*me4 - 64*me2*mpi2*t - 32*me2
-c$$$     &    *mpi2*s )
-c$$$      vertxbornd = vertxbornd + C11FFe * (  - 32*me4*t - 16*me4*s + 32*
-c$$$     &    mpi2*me4 + 16*me2*t**2 + 16*me2*s*t + 8*me2*s**2 + 16*me2*
-c$$$     &    mpi4 + 16*me2*me4 - 32*me2*mpi2*t - 32*me2*mpi2*s )
-c$$$      vertxbornd = vertxbornd + C00FFe * (  - 32*t**2 - 32*s*t - 32*
-c$$$     &    mpi4 - 32*me4 + 64*mpi2*t + 64*me2*t + 32*me2*s - 64*me2*mpi2
-c$$$     &     )
-c$$$      vertxbornd = vertxbornd + C2FFe * ( 16*s*t**2 + 16*s**2*t + 16*
-c$$$     &    mpi4*s + 64*me4*t + 48*me4*s - 32*mpi2*s*t - 64*mpi2*me4 - 32
-c$$$     &    *me2*t**2 - 64*me2*s*t - 8*me2*s**2 - 32*me2*mpi4 - 32*me2*
-c$$$     &    me4 + 64*me2*mpi2*t )
-c$$$      vertxbornd = vertxbornd + C1FFe * ( 16*s*t**2 + 16*s**2*t + 16*
-c$$$     &    mpi4*s + 64*me4*t + 48*me4*s - 32*mpi2*s*t - 64*mpi2*me4 - 32
-c$$$     &    *me2*t**2 - 64*me2*s*t - 8*me2*s**2 - 32*me2*mpi4 - 32*me2*
-c$$$     &    me4 + 64*me2*mpi2*t )
-c$$$      vertxbornd = vertxbornd + C0FFe * ( 16*s*t**2 + 16*s**2*t + 16*
-c$$$     &    mpi4*s + 64*me4*t + 48*me4*s - 32*mpi2*s*t - 64*mpi2*me4 - 32
-c$$$     &    *me2*t**2 - 64*me2*s*t - 16*me2*s**2 - 32*me2*mpi4 - 32*me2*
-c$$$     &     me4 + 64*me2*mpi2*t + 32*me2*mpi2*s )
-c$$$      vertxbornd = vertxbornd + 16*t**2 + 16*s*t + 16*mpi4 + 16*me4 -
-c$$$     &     32*mpi2*t - 32*me2*t - 16*me2*s + 32*me2*mpi2
 
       Z1_= - t + 2*mpi2
       Z2_= - s + 2*Z1_
@@ -910,38 +862,6 @@ c$$$      delZ34= delZ34*alpha/4.d0/pi
          B0FFsmpimpi= b(0,0)
 #endif
 *
-c$$$         vertxbornd = (0.d0,0.d0)
-c$$$     &  + C22FFpi * ( 8*s*t**2 + 8*s**2*t + 80*mpi4*t + 8*mpi4*s + 8*
-c$$$     &    me4*s - 40*mpi2*t**2 - 56*mpi2*s*t - 40*mpi2*mpi4 - 40*mpi2*
-c$$$     &    me4 - 16*me2*s*t - 8*me2*s**2 - 80*me2*mpi4 + 80*me2*mpi2*t
-c$$$     &     + 56*me2*mpi2*s )
-c$$$         vertxbornd = vertxbornd + C12FFpi * ( 24*s*t**2 + 24*s**2*t+160
-c$$$     &    *mpi4*t + 24*mpi4*s + 24*me4*s - 80*mpi2*t**2 - 128*mpi2*s*t
-c$$$     &     - 80*mpi2*mpi4 - 80*mpi2*me4 - 48*me2*s*t - 24*me2*s**2 -
-c$$$     &    160*me2*mpi4 + 160*me2*mpi2*t + 128*me2*mpi2*s )
-c$$$         vertxbornd = vertxbornd + C11FFpi * ( 8*s*t**2 + 8*s**2*t + 80*
-c$$$     &    mpi4*t + 8*mpi4*s + 8*me4*s - 40*mpi2*t**2 - 56*mpi2*s*t - 40
-c$$$     &    *mpi2*mpi4 - 40*mpi2*me4 - 16*me2*s*t - 8*me2*s**2 - 80*me2*
-c$$$     &    mpi4 + 80*me2*mpi2*t + 56*me2*mpi2*s )
-c$$$         vertxbornd = vertxbornd + C00FFpi * (  - 64*t**2 - 64*s*t - 64*
-c$$$     &    mpi4 - 64*me4 + 128*mpi2*t + 128*me2*t + 64*me2*s - 128*me2*
-c$$$     &    mpi2 )
-c$$$         vertxbornd = vertxbornd + C2FFpi * ( 24*s*t**2+ 24*s**2*t+ 128*
-c$$$     &    mpi4*t + 24*mpi4*s + 24*me4*s - 64*mpi2*t**2 - 112*mpi2*s*t
-c$$$     &     - 64*mpi2*mpi4 - 64*mpi2*me4 - 48*me2*s*t - 24*me2*s**2 -
-c$$$     &    128*me2*mpi4 + 128*me2*mpi2*t + 112*me2*mpi2*s )
-c$$$         vertxbornd = vertxbornd + C1FFpi * ( 24*s*t**2+ 24*s**2*t+ 128*
-c$$$     &    mpi4*t + 24*mpi4*s + 24*me4*s - 64*mpi2*t**2 - 112*mpi2*s*t
-c$$$     &     - 64*mpi2*mpi4 - 64*mpi2*me4 - 48*me2*s*t - 24*me2*s**2 -
-c$$$     &    128*me2*mpi4 + 128*me2*mpi2*t + 112*me2*mpi2*s )
-c$$$         vertxbornd = vertxbornd + C0FFpi * ( 16*s*t**2 + 16*s**2*t+ 64*
-c$$$     &    mpi4*t + 16*mpi4*s + 16*me4*s - 32*mpi2*t**2 - 64*mpi2*s*t -
-c$$$     &    32*mpi2*mpi4 - 32*mpi2*me4 - 32*me2*s*t - 16*me2*s**2 - 64*
-c$$$     &    me2*mpi4 + 64*me2*mpi2*t + 64*me2*mpi2*s )
-c$$$         vertxbornd = vertxbornd + B0FFsmpimpi * ( 8*t**2 + 8*s*t+8*mpi4
-c$$$     &     + 8*me4 - 16*mpi2*t - 16*me2*t - 8*me2*s + 16*me2*mpi2 )
-c$$$         vertxbornd = vertxbornd + 4*t**2 + 4*s*t + 4*mpi4 + 4*me4 - 8*
-c$$$     &        mpi2*t - 8*me2*t - 4*me2*s + 8*me2*mpi2
 
       Z1_= - s + 7*mpi2
       Z2_=t - me2
@@ -1136,49 +1056,6 @@ c     &        + 16*me2*mpi2 )
          C2ltd = cne(0,0,1)
 #endif
 *
-c$$$         boxd = (0.d0,0.d0)
-c$$$     &  + D33ltd * (  - 48*me4*t - 24*me4*s + 48*mpi2*me4 + 16*me2*t**2
-c$$$     &     + 16*me2*s*t + 16*me2*mpi4 + 32*me2*me4 - 32*me2*mpi2*t )
-c$$$         boxd = boxd + D23ltd * ( 16*s*t**2 + 16*s**2*t+ 16*mpi4*s + 24*
-c$$$     &    me4*s - 32*mpi2*s*t - 40*me2*s*t - 20*me2*s**2 + 40*me2*mpi2*
-c$$$     &    s )
-c$$$         boxd = boxd + D13ltd * (  - 16*t**3 - 16*s*t**2 - 48*mpi4*t-80*
-c$$$     &    me4*t - 28*me4*s + 48*mpi2*t**2 + 16*mpi2*s*t + 16*mpi2*mpi4
-c$$$     &     + 80*mpi2*me4 + 64*me2*t**2 + 44*me2*s*t + 64*me2*mpi4 + 32*
-c$$$     &    me2*me4 - 128*me2*mpi2*t - 20*me2*mpi2*s )
-c$$$         boxd = boxd + D22ltd * ( 16*s*t**2 + 16*s**2*t + 16*mpi4*s+16*
-c$$$     &    me4*s - 32*mpi2*s*t - 32*me2*s*t - 16*me2*s**2 + 32*me2*mpi2*
-c$$$     &    s )
-c$$$         boxd = boxd + D12ltd * ( 20*s*t**2 + 20*s**2*t + 20*mpi4*s+20*
-c$$$     &    me4*s - 40*mpi2*s*t - 40*me2*s*t - 20*me2*s**2 + 40*me2*mpi2*
-c$$$     &    s )
-c$$$         boxd = boxd + D11ltd * (  - 4*t**3 - 4*s*t**2 - 44*mpi4*t - 12*
-c$$$     &    me4*t - 4*me4*s + 28*mpi2*t**2 + 20*mpi2*s*t + 20*mpi2*mpi4
-c$$$     &     + 28*mpi2*me4 + 12*me2*t**2 + 8*me2*s*t + 44*me2*mpi4 + 4*
-c$$$     &    me2*me4 - 56*me2*mpi2*t - 20*me2*mpi2*s )
-c$$$         boxd = boxd + D00ltd * ( 64*t**2 + 64*s*t + 64*mpi4 + 80*me4 -
-c$$$     &    128*mpi2*t - 144*me2*t - 72*me2*s + 144*me2*mpi2 )
-c$$$         boxd = boxd + D3ltd * (  - 16*t**3 - 16*s*t**2 - 48*mpi4*t-112*
-c$$$     &    me4*t - 32*me4*s + 48*mpi2*t**2 + 16*mpi2*s*t + 16*mpi2*mpi4
-c$$$     &     + 80*mpi2*me4 + 80*me2*t**2 + 48*me2*s*t + 48*me2*mpi4 + 48*
-c$$$     &    me2*me4 - 128*me2*mpi2*t - 16*me2*mpi2*s )
-c$$$         boxd = boxd + D2ltd * ( 16*s*t**2 + 16*s**2*t + 16*mpi4*s + 16*
-c$$$     &    me4*s - 32*mpi2*s*t - 32*me2*s*t - 16*me2*s**2 + 32*me2*mpi2*
-c$$$     &    s )
-c$$$         boxd = boxd + D1ltd * (- 16*t**3 - 16*s*t**2 - 80*mpi4*t - 48*
-c$$$     &    me4*t - 16*me4*s + 64*mpi2*t**2 + 32*mpi2*s*t + 32*mpi2*mpi4
-c$$$     &     + 64*mpi2*me4 + 48*me2*t**2 + 32*me2*s*t + 80*me2*mpi4 + 16*
-c$$$     &        me2*me4 - 128*me2*mpi2*t - 32*me2*mpi2*s )
-c$$$         boxd = boxd + D0ltd * (  - 16*t**3 - 16*s*t**2-48*mpi4*t - 48*
-c$$$     &    me4*t - 16*me4*s + 48*mpi2*t**2 + 16*mpi2*s*t + 16*mpi2*mpi4
-c$$$     &     + 48*mpi2*me4 + 48*me2*t**2 + 32*me2*s*t + 48*me2*mpi4 + 16*
-c$$$     &    me2*me4 - 96*me2*mpi2*t - 16*me2*mpi2*s )
-c$$$         boxd = boxd + C2ltd * (  - 4*t**2 - 4*s*t - 4*mpi4 + 4*me4 + 8*
-c$$$     &    mpi2*t )
-c$$$         boxd = boxd + C1ltd * (  - 4*t**2 - 4*s*t - 4*mpi4 - 4*me4 + 8*
-c$$$     &    mpi2*t + 8*me2*t + 4*me2*s - 8*me2*mpi2 )
-c$$$         boxd = boxd + C0ltd * (  - 4*t**2 - 4*s*t - 4*mpi4 - 4*me4 + 8*
-c$$$     &        mpi2*t + 8*me2*t + 4*me2*s - 8*me2*mpi2 )
 
          Z1_=mpi2*t
          Z2_=t**2
@@ -1318,53 +1195,6 @@ c$$$     &        mpi2*t + 8*me2*t + 4*me2*s - 8*me2*mpi2 )
          C2ltd=  cne(0,0,1)
 #endif
 *
-c$$$         boxc = (0.d0,0.d0)
-c$$$     &  + D33ltd * ( 16*me4*t + 8*me4*s - 16*mpi2*me4 - 16*me2*t**2 -
-c$$$     &    16*me2*s*t - 16*me2*mpi4 + 32*me2*mpi2*t )
-c$$$         boxc = boxc + D23ltd * (  - 16*s*t**2 - 16*s**2*t-16*mpi4*s-8
-c$$$     &    *me4*s + 32*mpi2*s*t + 24*me2*s*t + 12*me2*s**2 - 24*me2*mpi2
-c$$$     &    *s )
-c$$$         boxc = boxc + D13ltd * (  - 16*t**3 - 32*s*t**2 - 16*s**2*t-48*
-c$$$     &    mpi4*t - 16*mpi4*s - 16*me4*t - 12*me4*s + 48*mpi2*t**2 + 48*
-c$$$     &    mpi2*s*t + 16*mpi2*mpi4 + 16*mpi2*me4 + 32*me2*t**2 + 44*me2*
-c$$$     &    s*t + 12*me2*s**2 + 32*me2*mpi4 - 64*me2*mpi2*t - 36*me2*mpi2
-c$$$     &    *s )
-c$$$         boxc = boxc + D22ltd * (  - 16*s*t**2 - 16*s**2*t - 16*mpi4*s -
-c$$$     &    16*me4*s + 32*mpi2*s*t + 32*me2*s*t + 16*me2*s**2 - 32*me2*
-c$$$     &    mpi2*s )
-c$$$         boxc = boxc + D12ltd * (  - 20*s*t**2 - 20*s**2*t - 20*mpi4*s -
-c$$$     &    20*me4*s + 40*mpi2*s*t + 40*me2*s*t + 20*me2*s**2 - 40*me2*
-c$$$     &    mpi2*s )
-c$$$         boxc = boxc + D11ltd * (  - 4*t**3 - 8*s*t**2 - 4*s**2*t + 20*
-c$$$     &    mpi4*t - 4*mpi4*s - 12*me4*t - 8*me4*s - 4*mpi2*t**2 - 4*mpi2
-c$$$     &    *s*t - 12*mpi2*mpi4 - 4*mpi2*me4 + 12*me2*t**2 + 16*me2*s*t
-c$$$     &     + 4*me2*s**2 - 20*me2*mpi4 + 4*me2*me4 + 8*me2*mpi2*t + 4*
-c$$$     &    me2*mpi2*s )
-c$$$         boxc = boxc + D00ltd * (  - 64*t**2 - 64*s*t - 64*mpi4 - 48*me4
-c$$$     &     + 128*mpi2*t + 112*me2*t + 56*me2*s - 112*me2*mpi2 )
-c$$$         boxc = boxc + D3ltd * (  - 16*t**3 - 32*s*t**2-16*s**2*t - 48*
-c$$$     &    mpi4*t - 16*mpi4*s + 16*me4*t + 16*me4*s + 48*mpi2*t**2 + 48*
-c$$$     &    mpi2*s*t + 16*mpi2*mpi4 - 48*mpi2*me4 + 16*me2*t**2 + 16*me2*
-c$$$     &    s*t - 16*me2*mpi4 - 16*me2*me4 + 16*me2*mpi2*s )
-c$$$         boxc = boxc + D2ltd * (  - 16*s*t**2 - 16*s**2*t-16*mpi4*s-16
-c$$$     &    *me4*s + 32*mpi2*s*t + 32*me2*s*t + 16*me2*s**2 - 32*me2*mpi2
-c$$$     &    *s )
-c$$$         boxc = boxc + D1ltd * (- 16*t**3 - 32*s*t**2 - 16*s**2*t - 16*
-c$$$     &    mpi4*t - 16*mpi4*s - 48*me4*t - 32*me4*s + 32*mpi2*t**2 + 32*
-c$$$     &    mpi2*s*t + 32*mpi2*me4 + 48*me2*t**2 + 64*me2*s*t + 16*me2*
-c$$$     &    s**2 + 16*me2*mpi4 + 16*me2*me4 - 64*me2*mpi2*t - 32*me2*mpi2
-c$$$     &    *s )
-c$$$         boxc = boxc + D0ltd * (- 16*t**3 - 32*s*t**2 - 16*s**2*t - 48*
-c$$$     &    mpi4*t - 16*mpi4*s - 48*me4*t - 32*me4*s + 48*mpi2*t**2 + 48*
-c$$$     &    mpi2*s*t + 16*mpi2*mpi4 + 48*mpi2*me4 + 48*me2*t**2 + 64*me2*
-c$$$     &    s*t + 16*me2*s**2 + 48*me2*mpi4 + 16*me2*me4 - 96*me2*mpi2*t
-c$$$     &     - 48*me2*mpi2*s )
-c$$$         boxc = boxc + C2ltd * (4*t**2+4*s*t + 4*mpi4 + 12*me4 - 8*mpi2
-c$$$     &    *t - 16*me2*t - 8*me2*s + 16*me2*mpi2 )
-c$$$         boxc = boxc + C1ltd * (4*t**2+4*s*t + 4*mpi4 + 4*me4 - 8*mpi2*
-c$$$     &    t - 8*me2*t - 4*me2*s + 8*me2*mpi2 )
-c$$$         boxc = boxc + C0ltd * (4*t**2+4*s*t + 4*mpi4 + 4*me4 - 8*mpi2*
-c$$$     &        t - 8*me2*t - 4*me2*s + 8*me2*mpi2 )
 
          Z1_=mpi2*t
          Z2_=2*Z1_
@@ -1493,7 +1323,7 @@ c$$$     &        t - 8*me2*t - 4*me2*s + 8*me2*mpi2 )
       elseif (what_ffpi.eq.'bwsum') then
          call ffpi(s,ffpis,ffpis2)
          nres = 6
-         
+
       elseif (what_ffpi.eq.'cmd2') then
          call ffpi_bwsum2(s,ffpis,ffpis2)
          nres = 3
@@ -2023,118 +1853,6 @@ c     +              rsoftISR,rsoftFSR,rsoftIFI)
       END
 
 
-***
-      function soft_integral_gg(egmax,p1,p2,p3,p4)
-! this should work also for massless momenta...
-      implicit double precision (a-h,l,m,o-z)
-      parameter (npart = 4)
-      double precision p1(0:3),p2(0:3),p3(0:3),p4(0:3)
-      dimension p(0:3),q(0:3),pmat(npart,0:3)
-      double precision mass(5)
-      dimension masses(npart),eta(npart)
-      common/sffcommonNEW/ao2pi,masses,eta,alog2,ifirst
-      data ifirst/0/
-      common/parameters/ame,ammu,convfac,alpha,pi
-      double precision phmass
-      common/softphotonmass/phmass
-
-* #include "invariants.h"
-
-! ch are the charges of the field (not anti-field!!)
-! Use this convention: the integer factor in front of the charge
-! must be
-! -1 --> for incoming particle
-! -1 --> for outgoing anti-particle
-! +1 --> for outgoing particle
-! +1 --> for incoming anti-particle
-
-      if (ifirst.eq.0) then
-
-         eta(1) = -1.d0 * (1.d0)
-         eta(2) = -1.d0 * (-1.d0)
-         eta(3) =  0.d0
-         eta(4) =  0.d0
-
-         masses(1) = ame*ame
-         masses(2) = masses(1)
-         masses(3) = 0.d0
-         masses(4) = 0.d0
-
-         ao2pi = alpha/2.d0/pi
-         alog2 = log(2.d0)
-
-c         phmass = sqrt(getlambda())
-
-         ifirst = 1
-      endif
-
-      linfra    = log(egmax/phmass)
-      linfrapl2 = linfra + alog2
-
-      pmat(1,:) = p1
-      pmat(2,:) = p2
-      pmat(3,:) = p3
-      pmat(4,:) = p4
-
-      npartl = npart
-
-! off-diagonal contributions
-      softint = 0.d0
-      do i = 1,npartl-1
-         do j = i+1,npartl
-            etaij = eta(i) * eta(j)
-
-            if (abs(etaij).gt.1.d-3) then
-               call rescale_momenta_gg(npart,i,j,pmat,masses,p,q,rho)
-               q2 = masses(j)
-               vl = 0.5d0*(rho*rho*masses(i) - q2)
-               v  = vl/(p(0) - q(0))
-               arglog = 1.d0+2.d0*vl/q2
-
-               terminfra = 0.d0
-               if (arglog.gt.0.d0) then
-                  terminfra = linfrapl2*log(arglog)
-                  tot = terminfra + termfinite_gg(p,q,v,rho,i,j)
-               else
-                  tot = 0.d0
-               endif
-
-               tot = -tot * 2.d0*dot(p,q)/vl* etaij
-               tot =  tot * 2.d0 ! this is the double product when
-                                ! squaring the eikonal
-               softint  = softint + tot
-            endif
-         enddo
-      enddo
-      soft_integral_gg = softint
-
-! diagonal contributions
-      softint = 0.d0
-
-c     only boxes
-c      goto 666
-
-      do  i = 1,npartl
-         etaii = eta(i)*eta(i)
-         if (etaii.gt.1.d-3) then
-            betai=1.d0-masses(i)/pmat(i,0)/pmat(i,0)
-            betai=sqrt(betai)
-
-            if (betai.gt.1.d-12) then
-               bterm =  log((1.d0-betai)/(1.d0+betai))/betai
-            else
-               bterm = -2.d0
-            endif
-            term = 2.d0*linfrapl2  + bterm
-            term = -2.d0 * term * etaii
-            softint = softint + term
-         endif
-      enddo
-! divide by 2 to obtain exactly what is inside {} in Dittmaier & Kraemer
-! paper (hep-ph/0109062)
- 666  soft_integral_gg = 0.5d0*(soft_integral_gg + softint)*ao2pi
-      return
-      end
 ***********************************************************************************************
       subroutine soft_integral_pions(egmax,p1,p2,p3,p4,rsoft,risr,rfsr,
      .     rifi)
@@ -2379,8 +2097,118 @@ c      goto 666
  666  soft_integral_ee = 0.5d0*(soft_integral_ee + softint)*ao2pi
       return
       end
+**********************************************************
+      function soft_integral_gg(egmax,p1,p2,p3,p4)
+! this should work also for massless momenta...
+      implicit double precision (a-h,l,m,o-z)
+      parameter (npart = 4)
+      double precision p1(0:3),p2(0:3),p3(0:3),p4(0:3)
+      dimension p(0:3),q(0:3),pmat(npart,0:3)
+      double precision mass(5)
+      dimension masses(npart),eta(npart)
+      common/sffcommonNEW/ao2pi,masses,eta,alog2,ifirst
+      data ifirst/0/
+      common/parameters/ame,ammu,convfac,alpha,pi
+      double precision phmass
+      common/softphotonmass/phmass
 
+* #include "invariants.h"
 
+! ch are the charges of the field (not anti-field!!)
+! Use this convention: the integer factor in front of the charge
+! must be
+! -1 --> for incoming particle
+! -1 --> for outgoing anti-particle
+! +1 --> for outgoing particle
+! +1 --> for incoming anti-particle
+
+      if (ifirst.eq.0) then
+
+         eta(1) = -1.d0 * (1.d0)
+         eta(2) = -1.d0 * (-1.d0)
+         eta(3) =  0.d0
+         eta(4) =  0.d0
+
+         masses(1) = ame*ame
+         masses(2) = masses(1)
+         masses(3) = 0.d0
+         masses(4) = 0.d0
+
+         ao2pi = alpha/2.d0/pi
+         alog2 = log(2.d0)
+
+c         phmass = sqrt(getlambda())
+
+         ifirst = 1
+      endif
+
+      linfra    = log(egmax/phmass)
+      linfrapl2 = linfra + alog2
+
+      pmat(1,:) = p1
+      pmat(2,:) = p2
+      pmat(3,:) = p3
+      pmat(4,:) = p4
+
+      npartl = npart
+
+! off-diagonal contributions
+      softint = 0.d0
+      do i = 1,npartl-1
+         do j = i+1,npartl
+            etaij = eta(i) * eta(j)
+
+            if (abs(etaij).gt.1.d-3) then
+               call rescale_momenta_gg(npart,i,j,pmat,masses,p,q,rho)
+               q2 = masses(j)
+               vl = 0.5d0*(rho*rho*masses(i) - q2)
+               v  = vl/(p(0) - q(0))
+               arglog = 1.d0+2.d0*vl/q2
+
+               terminfra = 0.d0
+               if (arglog.gt.0.d0) then
+                  terminfra = linfrapl2*log(arglog)
+                  tot = terminfra + termfinite_gg(p,q,v,rho,i,j)
+               else
+                  tot = 0.d0
+               endif
+
+               tot = -tot * 2.d0*dot(p,q)/vl* etaij
+               tot =  tot * 2.d0 ! this is the double product when
+                                ! squaring the eikonal
+               softint  = softint + tot
+            endif
+         enddo
+      enddo
+      soft_integral_gg = softint
+
+! diagonal contributions
+      softint = 0.d0
+
+c     only boxes
+c      goto 666
+
+      do  i = 1,npartl
+         etaii = eta(i)*eta(i)
+         if (etaii.gt.1.d-3) then
+            betai=1.d0-masses(i)/pmat(i,0)/pmat(i,0)
+            betai=sqrt(betai)
+
+            if (betai.gt.1.d-12) then
+               bterm =  log((1.d0-betai)/(1.d0+betai))/betai
+            else
+               bterm = -2.d0
+            endif
+            term = 2.d0*linfrapl2  + bterm
+            term = -2.d0 * term * etaii
+            softint = softint + term
+         endif
+      enddo
+! divide by 2 to obtain exactly what is inside {} in Dittmaier & Kraemer
+! paper (hep-ph/0109062)
+ 666  soft_integral_gg = 0.5d0*(soft_integral_gg + softint)*ao2pi
+      return
+      end
 **********************************************************
       function soft_integral_muons(egmax,p1,p2,p3,p4)
 ! this should work also for massless momenta...
@@ -4375,125 +4203,6 @@ c         elmat2=32.d0*e4/s2*((t2+u2)/4.d0+s*(me2+mm2)-(me2+mm2)**2/2.d0)
 
 
 
-*****************************************
-      subroutine qedvertex_isr(p1,p2,p3,p4,virtual)
-#ifdef COLLIER
-        use collier
-#endif
-        implicit none
-        double precision p1(0:3),p2(0:3),p3(0:3),p4(0:3),q(0:3)
-        double precision qph(40,0:3)
-        double precision virtual,virtual1
-        real*8 p1p2,p1p3,p1p4,kp1,p2p3,p2p4,kp2,p3p4,kp3,kp4
-        real*8 x12,x13,x14,x15,x23,x24,x25,x34,x35,x45,xsum
-        real*8 e2,e6,me2,me4,me6,mm2,mm4,mm6
-        double precision ame,ammu,convfac,alpha,pi,ame2,ammu2,amu
-        common/parameters/ame,ammu,convfac,alpha,pi
-        double complex cnpi(0:1,0:2,0:2)
-        double complex elmat
-        double complex cnpiuv(0:1,0:2,0:2)
-        external dot
-        double precision dot,born
-        external  soft_integral_muons
-        double precision soft_integral_muons
-        Complex*16 A0ae
-        Complex*16 B0ax12ee
-        Complex*16 B0ae0e
-
-        Complex*16 C00aeex12e0e
-	Complex*16 C0aeex12e0e
-        Complex*16 C2aeex12e0e
-        Complex*16 C12aeex12e0e
-        Complex*16 C22aeex12e0e
-        Complex*16 C12aex12e0ee
-        Complex*16 DB0e0e
-        complex*16 dpsi
-        double precision egmax
-        common/egmaxforrecola/egmax
-        double complex c1
-        parameter (c1 = (1.d0,0.d0))
-        double complex b1
-        parameter (b1 = (1.d0,0.d0))
-        double complex a1
-	parameter (a1 = (1.d0,0.d0))
-
-        e2 = 4.d0*pi*alpha
-        e6 = e2*e2*e2
-                ame2=ame*ame
-                me2=ame2
-                amu=ammu
-                ammu2=ammu*ammu
-                mm2=ammu2
-                p1p2 = dot(p1,p2)
-                p1p3 = dot(p1,p3)
-                p1p4 = dot(p1,p4)
-                p2p3 = dot(p2,p3)
-                p2p4 = dot(p2,p4)
-                p3p4 = dot(p3,p4)
-
-        x12  = 2d0*ame2+2.d0*p1p2
-#ifdef COLLIER
-
-        call DB0_cll(DB0e0e,b1*ame2,b1*0d0,b1*ame2)
-        call A0_cll(A0ae,a1*ame2)
-	call B0_cll(B0ae0e,b1*ame2,b1*0d0,b1*ame2)
-
-        call B0_cll(B0ax12ee,b1*x12,b1*ame2,b1*ame2)
-
-
-       call C_cll(cnpi,cnpiuv,c1*ame2,c1*ame2,c1*x12,c1*ame2,
-     >     c1*0d0,c1*ame2,2)
-       C00aeex12e0e=cnpi(1,0,0)
-       C0aeex12e0e=cnpi(0,0,0)
-       C2aeex12e0e=cnpi(0,0,1)
-       C12aeex12e0e=cnpi(0,1,1)
-       C22aeex12e0e=cnpi(0,0,2)
-
-       call C_cll(cnpi,cnpiuv,c1*ame2,c1*x12,c1*ame2,
-     >     c1*0d0,c1*ame2,c1*ame2,2)
-       C12aex12e0ee=cnpi(0,1,1)
-#endif
-
-       dpsi =(4d0*ame2**2*DB0e0e-A0ae+ame2)/ame2
-
-
-              elmat = -(((p1p4*p2p3 + p1p3*p2p4 +
-     &        ame**2*(p3p4 + amu**2*2D0) +
-     &        B0ax12ee*2D0*
-     &         (p1p4*p2p3 + p1p3*p2p4 +
-     &           ame**2*(p3p4 + amu**2*2D0)) +
-     &        amu**2*C0aeex12e0e*p1p2**2*4D0 -
-     &        B0ae0e*(p1p4*p2p3 + p1p3*p2p4 +
-     &           ame**2*(p3p4 + amu**2*2D0))*4D0 +
-     &        (ame**2*(C12aex12e0ee + C22aeex12e0e)*
-     &            (ame**2*(amu**2 + p3p4) -
-     &              1D0*(p1p3 - p2p3*1D0)*(p1p4 - p2p4*1D0))
-     &            + ame**2*C2aeex12e0e*
-     &            (ame**2*(amu**2 + p3p4) -
-     &              1D0*(p1p3 - p2p3*1D0)*(p1p4 - p2p4*1D0))
-     &            + C00aeex12e0e*
-     &            (p1p4*p2p3 + p1p3*p2p4 +
-     &              ame**2*(p3p4 + amu**2*2D0)))*4D0 +
-     &        p1p2*(amu**2 + amu**2*B0ax12ee*2D0 -
-     &           amu**2*B0ae0e*4D0 +
-     &           amu**2*C00aeex12e0e*4D0 -
-     &           ame**2*amu**2*C12aex12e0ee*4D0 -
-     &           ame**2*amu**2*C2aeex12e0e*4D0 -
-     &           ame**2*C12aex12e0ee*p3p4*4D0 -
-     &           ame**2*C2aeex12e0e*p3p4*4D0 -
-     &           ame**2*C22aeex12e0e*(amu**2 + p3p4)*4D0 +
-     &           C0aeex12e0e*
-     &            (p1p4*p2p3 + p1p3*p2p4 +
-     &              ame**2*(p3p4 + amu**2*2D0))*4D0))*8D0)/
-     &      (amu**2*2D0 + p3p4*2D0)**2)
-
-              born=(2D0*(amu**2*p1p2 + p1p4*p2p3 + p1p3*p2p4 +
-     &             ame**2*(p3p4 + amu**2*2D0)))/(amu**2 + p3p4)**2
-              virtual=4d0*(elmat+dpsi*born)*e2*e2*alpha/(2d0*pi)/
-     &         (4d0*born*e2*e2) +
-     &             soft_integral_muons(egmax,p1,p2,p3,p4)
-
-       end
 ****
 ***********************************
 
@@ -4663,7 +4372,7 @@ C CON IL BORN FSR, POI PER SIMMETRIA PORTO TUTTO QUESTO AL SIMMETRICO, OSSIA VIR
 	Complex*16 D111aeex340x12x25e0ee
 	Complex*16 D001aeex340x12x25e0ee
 
-
+        elmat11 = (0.d0,0.d0)
 
 	e2 = 4.d0*pi*alpha
 	e6 = e2*e2*e2
@@ -4715,11 +4424,6 @@ C CON IL BORN FSR, POI PER SIMMETRIA PORTO TUTTO QUESTO AL SIMMETRICO, OSSIA VIR
         mm6=mm2**3
         me4=me2**2
         me6=me2**3
-c$$$
-c$$$        x34=    0.8934752924784175D0
-c$$$        x12= 1.040400000000000D0
-c$$$        x25=0.3947831043530346d-15
-c$$$
 #ifdef COLLIER
 !     call SetDeltaUV_cll(1000000d0)
 
@@ -5653,8 +5357,6 @@ c	double precision routing(5)
       double precision dot
       common/lt/ltint,quadevents,ilt
       integer ltint,quadevents,ilt
-
-
       common/instabilities/instabilities
       integer instabilities
 
@@ -6331,7 +6033,7 @@ C CON IL BORN FSR, POI PER SIMMETRIA PORTO TUTTO QUESTO AL SIMMETRICO, OSSIA VIR
         common/resonancesgvmd/nres
         integer nres
         real*16 delta,delta1,math,form
-        
+
         common/gvmdchecks/iscoll,fscoll
         integer iscoll,fscoll
 ********FsQED
@@ -6427,7 +6129,7 @@ C CON IL BORN FSR, POI PER SIMMETRIA PORTO TUTTO QUESTO AL SIMMETRICO, OSSIA VIR
 
 	e2 = 4.d0*pi*alpha
 	e6 = e2*e2*e2
-        
+
 	ame2=ame*ame
 	ampi2=ampi*ampi
         me2=ame2
@@ -6483,9 +6185,9 @@ C CON IL BORN FSR, POI PER SIMMETRIA PORTO TUTTO QUESTO AL SIMMETRICO, OSSIA VIR
 
 #ifdef COLLIER
 	call GetMuUV2_cll(mu2dim)
-        
+
         call GetDeltaUV_cll(deltauv)
-        
+
 !       call SetDeltaUV_cll(1000000d0)
 	call A0_cll(A0ap,a1*ampi2)
 
@@ -6607,7 +6309,7 @@ C CON IL BORN FSR, POI PER SIMMETRIA PORTO TUTTO QUESTO AL SIMMETRICO, OSSIA VIR
         if(iFSRdisp.eq.1) then
            if(iffpi.eq.2) then
 !!!!! GIÀ DEFINITI COSÌ NEL FF,OSSIA A_N/CT
-              im=(0.d0,1.d0)           
+              im=(0.d0,1.d0)
               do i=1,nres
 
                  lv2(i) = m_n(i)**2 - im*m_n(i)*g_n(i)
@@ -6622,27 +6324,27 @@ C CON IL BORN FSR, POI PER SIMMETRIA PORTO TUTTO QUESTO AL SIMMETRICO, OSSIA VIR
                     endif
                  enddo
                  delta=1.q-10
-                 
+
                  if(fscoll.eq.1) then
                     delta=1.q-5
                  endif
-                 
+
                  mq=lv2(i)*1.q0
-                 
+
 !!!!  CT li aggiungo qui in quad_precision, 0 stands for value,1 for the analytical derivative
-                 
+
                  call ct_purefsr_quad(p1,p2,p3,p4,q,mq,gvmdq,qph,0)
                  virtual=virtual+real(a_n(i)*cij*gvmdq)
-                 
+
                  call purefsr_quad(p1,p2,p3,p4,q,mq,gvmdq,qph)
                  virtual=virtual+real(a_n(i)*cij*gvmdq)
 !!!!!!!!!!!!!TO FIND DERIVATIVE
-                 
+
                  call purefsr_quad(p1,p2,p3,p4,q,mq*(1.q0+1.q0*delta)
      >                ,gvmdq1,qph)
 
                  derampl=(gvmdq1-gvmdq)/(delta*mq)
-                 
+
                  if(fscoll.eq.1) then
                     call purefsr_quad(p1,p2,p3,p4,q,mq*(1.q0-1.q0*delta)
      >                   ,gvmdq,qph)
@@ -6651,7 +6353,7 @@ C CON IL BORN FSR, POI PER SIMMETRIA PORTO TUTTO QUESTO AL SIMMETRICO, OSSIA VIR
                  virtual=virtual+real(a_n(i)**2*lv2(i)*derampl)
 
 !!!   LA DERIVATA DEI CT è fatta qui
-                 
+
                  call ct_purefsr_quad(p1,p2,p3,p4,q,mq,derampl,qph,1)
 
                  virtual=virtual+real(a_n(i)**2*lv2(i)*derampl)
@@ -6660,32 +6362,32 @@ C CON IL BORN FSR, POI PER SIMMETRIA PORTO TUTTO QUESTO AL SIMMETRICO, OSSIA VIR
 *---------------------------------------------
 *------------------FsQED----------------------
 *---------------------------------------------
-              
+
            elseif(iffpi.eq.3) then
               if(compttens.eq.3) then
                  virtual=(0.d0,0.d0)
               endif
 
-!--------QUI GENERO S' TRA 4*MP^2 E 9 GeV^2 (ASSUMIAMO VALIDO IL FF FINO A 3 GEV)------           
-              
+!--------QUI GENERO S' TRA 4*MP^2 E 9 GeV^2 (ASSUMIAMO VALIDO IL FF FINO A 3 GEV)------
+
               spmin = 4.d0*mp2
               spmax = 9.d0
               call sp_disp(spmin,spmax,sp,wsp)
               call ffpi(real(sp),ffpisp,ffpifs2)
-              
+
               call purefsr_disp(p1,p2,p3,p4,q,sp,dispsp,qph)
 
               virtual=virtual-2.d0/pi*real(aimag(ffpisp)/sp*dispsp/wsp)
 !--------QUI IL DOPPIO DISPERSIVO
-              
+
               call sp_disp(spmin,spmax,ss,wss)
               call ffpi(real(ss),ffpiss,ffpifs2)
-              
+
               call purefsr_disp(p1,p2,p3,p4,q,ss,dispss,qph)
-              
+
 !-------Se |s'-s''|/s'<10^-5 il rapporto in doppia potrebbe diventare instabile--------!
 !-------quindi switcho in 4-pla precisione per calcolare il ratio----------------------!
-              
+
               if(abs((sp-ss)/sp).ge.1d-5) then
 
                  virtual=virtual+1.d0/(pi**2)*
@@ -6704,27 +6406,27 @@ C CON IL BORN FSR, POI PER SIMMETRIA PORTO TUTTO QUESTO AL SIMMETRICO, OSSIA VIR
      >                qph,0)
                  call purefsr_quad(p1,p2,p3,p4,q,ss*1.q0,dispq1,qph)
                  dispssq=dispq1+dispq1ct
-                 
+
                  derampl=(dispssq*ss*1.q0-dispspq*sp*1.q0)
      >                /(ss*1.q0-sp*1.q0)
-                 
+
                  virtual=virtual+1.d0/(pi**2)*
      >                real(aimag(ffpiss)/ss/wss
      >                *aimag(ffpisp)/sp/wsp*derampl)
               endif
 
-              
-              
-              
+
+
+
            endif
         endif
-        
+
 	virtual=4d0*virtual*e6*alpha/(2d0*pi)
-        return        
+        return
       end
 *****************************************************
       subroutine purefsr_disp(p1,p2,p3,p4,q,mq,virtual,qph)
-#ifdef COLLIER 
+#ifdef COLLIER
         use collier
 #endif
         implicit complex*16 (z)
@@ -6757,7 +6459,7 @@ C CON IL BORN FSR, POI PER SIMMETRIA PORTO TUTTO QUESTO AL SIMMETRICO, OSSIA VIR
 	character*2 fs
 	character*3 ifc
 	common/finalstate/fs
-	
+
 	real*8 deltauv,lambda2,mu2dim,m2min
 	common/loop/deltauv,lambda2,mu2dim,m2min
 
@@ -6768,19 +6470,19 @@ C CON IL BORN FSR, POI PER SIMMETRIA PORTO TUTTO QUESTO AL SIMMETRICO, OSSIA VIR
 	integer ier
 c	double precision routing(5), average
 	double complex routing(5), average
-	
+
 
         external vpolc
         double complex vpolc,alphar
-        
-        common/ialpharunning/iarun 
-        integer iarun 	
-        
+
+        common/ialpharunning/iarun
+        integer iarun
+
 	integer i
 
         common/lt/ltint,quadevents,ilt
         integer ltint,quadevents,ilt
-        
+
 	common/softphotonmass/phmass
 	real*8 phmass
 
@@ -6789,12 +6491,12 @@ c	double precision routing(5), average
 
 ***********CLL
       	double complex cnpi(0:1,0:2,0:2)
-	double complex cnpiuv(0:1,0:2,0:2)	
+	double complex cnpiuv(0:1,0:2,0:2)
 	double complex dnpi(0:1,0:2,0:2,0:2)
-	double complex dnpiuv(0:1,0:2,0:2,0:2)    
-	         
+	double complex dnpiuv(0:1,0:2,0:2,0:2)
+
 	double complex d1
-	parameter (d1 = (1.d0,0.d0))    
+	parameter (d1 = (1.d0,0.d0))
 	double complex c1
 	parameter (c1 = (1.d0,0.d0))
 
@@ -6891,7 +6593,7 @@ c	double precision routing(5), average
         complex*16 D00ap0x12px45x34m1ppp,D11ap0x12px45x34m1ppp
         complex*16 D12ap0x12px45x34m1ppp
         complex*16 D13ap0x12px45x34m1ppp,D22ap0x12px45x34m1ppp
-        complex*16 D23ap0x12px45x34m1ppp,D33ap0x12px45x34m1ppp        
+        complex*16 D23ap0x12px45x34m1ppp,D33ap0x12px45x34m1ppp
 ************FILL COMMON FOR PAVE REDUCTION
         p1red = p1
         p2red = p2
@@ -6899,13 +6601,13 @@ c	double precision routing(5), average
         p4red = p4
         kred  = q
 
-        
+
         re =(1.q0,0.q0)
         e = sqrt(4.q0*pi*alpha*1.q0)
         e3 =  e*e*e
         e5 =  e*e*e*e*e
         pi2 = pi*pi*1.q0
-        
+
 	e2 = 4.q0*pi*alpha*1.q0
 	e6 = e2*e2*e2*1.q0
 	ame2=(ame*1.q0)*(ame*1.q0)*re
@@ -6943,35 +6645,35 @@ c$$$        print*,'mp2',mp2
         x35 = qdot(p3q+qq,p3q+qq)*re
         x45 = qdot(p4q+qq,p4q+qq)*re
 
-        
+
         elmat1=(0.q0,0.q0)
         elmat2=(0.q0,0.q0)
-        
+
 **************
 	ffpifs=(1.d0,0.d0)
 	ffpifs2=1.d0
-        
+
 	ffpiis=(1.d0,0.d0)
 	ffpiis2=1.d0
 	s=2.d0*(ame**2+p1p2)
 	s1=2.d0*(ampi**2+p3p4)
 	if(iffpi.gt.0) then
 
-		call ffpi(s,ffpifs,ffpifs2) 
+		call ffpi(s,ffpifs,ffpifs2)
 		call ffpi(s1,ffpiis,ffpiis2)
-	        
-	endif	
 
-******ALPHA RUNNING	
+	endif
+
+******ALPHA RUNNING
 	ffpiis=ffpiis*vpolc(s1)
 	ffpiis2=ffpiis*CONJG(ffpiis)
-	
+
 	ffpifs=ffpifs*vpolc(s)
 	ffpifs2=ffpifs*CONJG(ffpifs)
 ****************
 !        print*,'deltauv',deltauv
 
-        
+
 !        print*,'deltauv',deltauv
         m1      = sqrt(mq)
         m12     = mq
@@ -7069,7 +6771,7 @@ c$$$        print*,'mp2',mp2
 #ifdef COLLIER
 
         call A0_cll(A0ap,mp2*c1)
-        
+
         call A0_cll(A0am1,mq*c1)
 
         call B0_cll(B0ax34pp,x34*c1,mp2*c1,mp2*c1)
@@ -7137,7 +6839,7 @@ c$$$        print*,'mp2',mp2
         C12apx12x35m1pp = cnpi(0,1,1)
         C12ax35x12pm1pp = cnpi(0,1,1)
         C11ax35x12pm1pp = cnpi(0,0,2)
-!!!!!!!!!!!For simmetry of PaVe                                                                                                                                                                               
+!!!!!!!!!!!For simmetry of PaVe
         C0apx35x12pm1p  = C0ax35x12pm1pp
         c0apx12x35m1pp  = C0ax35x12pm1pp
         C2apx35x12pm1p  = cnpi(0,0,1)
@@ -7190,12 +6892,12 @@ c$$$        print*,'mp2',mp2
         D33ap0x12px45x34m1ppp = dnpi(0,0,0,2)
 
 #endif
-        
-                     
+
+
         include 'pipirad/gvmd/purefsrtot_isr.f'
 
         if(ifisrfsr.eq.11) then
-           
+
            virtual = elmat1*ffpifs*CONJG(ffpiis)
 
         elseif(ifisrfsr.eq.01) then
@@ -7204,9 +6906,9 @@ c$$$        print*,'mp2',mp2
 
         endif
 
-        
+
         include 'pipirad/gvmd/purefsrtot_fsr.f'
-                
+
         virtual = virtual + elmat2*ffpifs2
 !        print*,'PURE FSR NO CT',virtual
 
@@ -7214,7 +6916,7 @@ c$$$        print*,'mp2',mp2
 ***************CT_s factorise over born (ISR), so here we have (|M_FSR^0|^2+M_FSR^0 x M_ISR^{0,\dagger})*dzphi****
 ******************************************************************************************************************
 ***************REMARK: THE CT_S FOR THE POINT LIKE PART ARE EVALUATED IN CT_PR EXPLOITING THE EXISTING************
-******************************************POINTLIKE CALCULATION***************************************************        
+******************************************POINTLIKE CALCULATION***************************************************
 
         call FSR_pr(p1,p2,p3,p4,q,elmatfsrd,qph)
 
@@ -7226,13 +6928,13 @@ c$$$        print*,'mp2',mp2
         dzphi  = dzphi/(4.q0*e6)
 *****************************************
         dmpi=-(2.q0*A0am1-A0ap+(4.q0*mp2-mq)*B0appm1)/mp2
-           
-         
+
+
 *************THE IFI GIVES M_ISR*M_FSR^dagger, here i need its c.c.***********************************************
 *************IN THE PT.LIKE THIS WAS NOT NEEDED SINCE CT_S WERE REAL*********************************************
 
         if(ifisrfsr.eq.11) then
-           
+
            virtual = virtual
      >          +dzphi*(elmatfsrd*1.q0+CONJG(elmatifid)*1.q0)
         elseif(ifisrfsr.eq.01) then
@@ -7244,15 +6946,15 @@ c$$$        print*,'mp2',mp2
 
         include 'pipirad/Virtual/CT/CTmpiISR.F'
 	include 'pipirad/Virtual/CT/CTmpiFSR.F'
-	
-	if(ifisrfsr.eq.01) then		
+
+	if(ifisrfsr.eq.01) then
            virtual=virtual+elmat1*ffpifs2
-	elseif(ifisrfsr.eq.11) then	
-           
+	elseif(ifisrfsr.eq.11) then
+
            virtual=virtual+elmat2*ffpifs*CONJG(ffpiis)
-     >          +elmat1*ffpifs2	
+     >          +elmat1*ffpifs2
 	endif
-        
+
 #ifdef LOOPTOOLS
         call clearcache
 #endif
@@ -7324,7 +7026,7 @@ c$$$        print*,'mp2',mp2
 
         common/resonancesgvmd/nres
         integer nres
-        
+
 	real*16 delta,delta1
         parameter (delta = 1.q-10)
 
@@ -7348,7 +7050,7 @@ c$$$        print*,'mp2',mp2
 	Complex*16 C0appx34p0p
 	Complex*16 C2appx34p0p
 
-**********GVMD 
+**********GVMD
         Complex*16 A0am1,B0appm1,B0a0m1m1
         Complex*16 B0ax34pp,C0appx34pm1p,C0appx34pm1pf
         Complex*16 C0appx34pm1pb,C0a0ppm1m1p
@@ -7441,7 +7143,7 @@ c$$$        print*,'mp2',mp2
         if(iFSRdisp.eq.1) then
            if(iffpi.eq.2) then
 !!!!! GIÀ DEFINITI COSÌ NEL FF,OSSIA A_N/CT
-              im=(0.d0,1.d0)           
+              im=(0.d0,1.d0)
               do i=1,nres
 
                  lv2(i) = m_n(i)**2 - im*m_n(i)*g_n(i)
@@ -7449,10 +7151,10 @@ c$$$        print*,'mp2',mp2
 
 !!!!!!!!!!!!!!!NOW CALCULATION AS I IMPLEMENTED IT IN THE LATEX
               do i=1,nres
-                 
+
                  cij=-a_n(i)
                  do k=1,nres
-                    
+
                     if(k.ne.i) then
                        cij = cij + 2.d0*a_n(k)*lv2(k)/(lv2(i)-lv2(k))
                     endif
@@ -7461,42 +7163,42 @@ c$$$        print*,'mp2',mp2
 !!!!!!!!!!!!!!CENTRAL VALUE
                  call mixedfsr_quad(p1,p2,p3,p4,q,mq,gvmdq,qph)
 !!!!!!!!!!!!!TO FIND DERIVATIVE
-                 
+
                  call mixedfsr_quad(p1,p2,p3,p4,q,mq*(1.q0+1.q0*delta)
      >                ,gvmdq1,qph)
-                 
+
                  derampl=(gvmdq1-gvmdq)/(delta*mq)
-                 
+
                  virtual=virtual+real(a_n(i)*cij*gvmdq)
                  virtual=virtual+real(a_n(i)**2*lv2(i)*derampl)
               enddo
 *---------------------------------------------
 *------------------FsQED----------------------
 *---------------------------------------------
-              
+
            elseif(iffpi.eq.3) then
               if(compttens.eq.3) then
                  virtual=(0.d0,0.d0)
               endif
 
-!--------QUI GENERO S' TRA 4*MP^2 E 9 GeV^2 (ASSUMIAMO VALIDO IL FF FINO A 3 GEV)------           
+!--------QUI GENERO S' TRA 4*MP^2 E 9 GeV^2 (ASSUMIAMO VALIDO IL FF FINO A 3 GEV)------
               spmin = 4.d0*mp2
               spmax = 9.d0
               call sp_disp(spmin,spmax,sp,wsp)
               call ffpi(real(sp),ffpisp,ffpifs2)
-              
+
               call mixedfsr_disp(p1,p2,p3,p4,q,sp,dispsp,qph)
 
               virtual=virtual-2.d0/pi*real(aimag(ffpisp)/sp*dispsp/wsp)
 
 !--------QUI IL DOPPIO DISPERSIVO
-              
+
               call sp_disp(spmin,spmax,ss,wss)
               call ffpi(real(ss),ffpiss,ffpifs2)
-              
+
               call mixedfsr_disp(p1,p2,p3,p4,q,ss,dispss,qph)
 
-              
+
 !-------Se |s'-s''|/s'<10^-2 il rapporto in doppia potrebbe diventare instabile--------!
 !-------quindi switcho in 4-pla precisione per calcolare il ratio----------------------!
               if(abs((sp-ss)/sp).ge.1d-5) then
@@ -7506,13 +7208,13 @@ c$$$        print*,'mp2',mp2
      >                *aimag(ffpisp)/sp/wsp*
      >                1.d0/(ss-sp)*(dispss*ss-dispsp*sp))
               else
-                 
+
                  call mixedfsr_quad(p1,p2,p3,p4,q,sp*1.q0,gvmdq,qph)
                  call mixedfsr_quad(p1,p2,p3,p4,q,ss*1.q0,gvmdq1,qph)
 
                  derampl=(gvmdq1*ss*1.q0-gvmdq*sp*1.q0)
      >                /(ss*1.q0-sp*1.q0)
-                 
+
                  virtual=virtual+1.d0/(pi**2)*
      >                real(aimag(ffpiss)/ss/wss
      >                *aimag(ffpisp)/sp/wsp*derampl)
@@ -7524,10 +7226,10 @@ c$$$        print*,'mp2',mp2
 	virtual=4d0*virtual*e6*alpha/(2d0*pi)
 
 	end
-     
+
 
       subroutine mixedfsr_disp(p1,p2,p3,p4,q,mq,virtual,qph)
-#ifdef COLLIER 
+#ifdef COLLIER
         use collier
 #endif
         implicit complex*16 (z)
@@ -7550,14 +7252,14 @@ c$$$        print*,'mp2',mp2
 	external qdot
         external dotq
         real*16 dotq,qdot
-        
+
         real*8 elmatisrd
         complex*16 elmatifid
 	complex*32 elmat,elmat1,elmat2,elmati,elmatf
 	character*2 fs
 	character*3 ifc
 	common/finalstate/fs
-	
+
 	real*8 deltauv,lambda2,mu2dim,m2min
 	common/loop/deltauv,lambda2,mu2dim,m2min
 
@@ -7568,19 +7270,19 @@ c$$$        print*,'mp2',mp2
 	integer ier
 c	double precision routing(5), average
 	double complex routing(5), average
-	
+
 
         external vpolc
         double complex vpolc,alphar
-        
-        common/ialpharunning/iarun 
-        integer iarun 	
-        
+
+        common/ialpharunning/iarun
+        integer iarun
+
 	integer i
 
         common/lt/ltint,quadevents,ilt
         integer ltint,quadevents,ilt
-        
+
 	common/softphotonmass/phmass
 	real*8 phmass
 
@@ -7609,7 +7311,7 @@ c	double precision routing(5), average
 	parameter (c1 = (1.d0,0.d0))
 
         re =(1.q0,0.q0)
-        
+
 	e2 = 4.d0*pi*alpha
 	e6 = e2*e2*e2
 	ame2=(ame*1.q0)*(ame*1.q0)*re
@@ -7624,9 +7326,9 @@ c	double precision routing(5), average
         pt3=p3
         pt4=p4
 
-        
+
         call shellquad(p1,p2,p3,p4,q,p1q,p2q,p3q,p4q,qq)
-        
+
         p1p2 = qdot(p1q,p2q)*re
         p1p3 = qdot(p1q,p3q)*re
         p1p4 = qdot(p1q,p4q)*re
@@ -7652,22 +7354,22 @@ c	double precision routing(5), average
 **************
 	ffpifs=(1.d0,0.d0)
 	ffpifs2=1.d0
-        
+
 	ffpiis=(1.d0,0.d0)
 	ffpiis2=1.d0
 	s=2.d0*(ame**2+p1p2)
 	s1=2.d0*(ampi**2+p3p4)
 	if(iffpi.gt.0) then
 
-		call ffpi(s,ffpifs,ffpifs2) 
+		call ffpi(s,ffpifs,ffpifs2)
 		call ffpi(s1,ffpiis,ffpiis2)
-	        
-	endif	
 
-******ALPHA RUNNING	
+	endif
+
+******ALPHA RUNNING
 	ffpiis=ffpiis*vpolc(s1)
 	ffpiis2=ffpiis*CONJG(ffpiis)
-	
+
 	ffpifs=ffpifs*vpolc(s)
 	ffpifs2=ffpifs*CONJG(ffpifs)
 ****************
@@ -7678,7 +7380,7 @@ c	double precision routing(5), average
         virtual  = (0.q0,0.q0)
 #ifdef COLLIER
         call A0_cll(A0ap,mp2*c1)
-        
+
         call A0_cll(A0am1,mq*c1)
 
         call B0_cll(B0ax34pp,x34*c1,mp2*c1,mp2*c1)
@@ -7692,26 +7394,26 @@ c	double precision routing(5), average
 
 #endif
 
-       
+
         include 'pipirad/gvmd/mixedfsrisrtot_isr.f'
-        
+
         virtual = elmat1*ffpiis2
 
         include 'pipirad/gvmd/mixedfsrisrtot_fsr.f'
-        
+
         virtual=virtual+elmat2*ffpiis*CONJG(ffpifs)
 
-        
+
 ***************CT_s factorise over born (ISR), so here we have (|M_ISR^0|^2+M_ISR^0 x M_FSR^{0,\dagger})*dzphi****
 ******************************************************************************************************************
 ***************REMARK: THE CT_S FOR THE POINT LIKE PART ARE EVALUATED IN CT_PR EXPLOITING THE EXISTING************
-******************************************POINTLIKE CALCULATION***************************************************        
+******************************************POINTLIKE CALCULATION***************************************************
 
         call ISR_pr(p1,p2,p3,p4,q,elmatisrd,qph)
 
         call IFI_pr(p1,p2,p3,p4,q,elmatifid,qph)
 
-        
+
         dzphi = (2.q0*B0appm1+(4.q0*mp2-mq)*DB0apm1p)
 
 **************TO MATCH THE FACTOR IN LOOPS
@@ -7816,7 +7518,7 @@ c	double precision routing(5), average
         double complex m12,m22
         m12=0.d0
         m22=0.d0
-        
+
 	e2 = 4.d0*pi*alpha
 	e6 = e2*e2*e2
 	ame2=ame*ame
@@ -7898,12 +7600,12 @@ c	double precision routing(5), average
 
 
 *******BOX
-             
+
         call C0_cll(C0ax15ex34m1em2,c1*x15,c1*ame2,c1*x34,
      >       c1*m12,c1*ame2,c1*m22)
-       
+
         call D_cll(dnpi,dnpiuv,c1*ame2,c1*x15,c1*ame2,c1*x25,
-     >   c1*0.d0,c1*x34,c1*ame2,c1*m12,c1*ame2,c1*m22,2) 
+     >   c1*0.d0,c1*x34,c1*ame2,c1*m12,c1*ame2,c1*m22,2)
         D0aex15ex250x34em1em2  = dnpi(0,0,0,0)
         D1aex15ex250x34em1em2  = dnpi(0,1,0,0)
         D3aex15ex250x34em1em2  = dnpi(0,0,0,1)
@@ -7921,7 +7623,7 @@ c	double precision routing(5), average
 	include 'pipirad/Virtual_new/triangisr.f'
 **************************
 
-	virtualc=elmat1*CONJG(ffpiis)*ffpifs+ 
+	virtualc=elmat1*CONJG(ffpiis)*ffpifs+
      >		elmat2*ffpiis2
 
 **************** CROSSATO CON BORN FSR
@@ -8286,7 +7988,7 @@ c	double precision routing(5), average
 ********************
 
 	virtualc=virtualc+elmat1*ffpifs2+
-     >		elmat2*ffpiis*CONJG(ffpifs)	
+     >		elmat2*ffpiis*CONJG(ffpifs)
 
 
 	virtualc=4d0*virtualc*e6*alpha/(2d0*pi)
@@ -8456,7 +8158,7 @@ c	double precision routing(5), average
 		call ffpi(2.d0*(ame**2+p1p2),ffpifs,ffpifs2)
 		call ffpi(2.d0*(ampi**2+p3p4),ffpiis,ffpiis2)
 
-	endif	
+	endif
 
         Cffpiis=CONJG(ffpiis)
         Cffpifs=CONJG(ffpifs)
@@ -8472,17 +8174,10 @@ c	double precision routing(5), average
 
 	ffpifs=ffpifs*vpolc(2.d0*(ame**2+p1p2))
         Cffpifs=Cffpifs*CONJG(vpolc(2.d0*(ame**2+p1p2)))
-        
+
         ffpiis2=ffpiis*Cffpiis
         ffpifs2=ffpifs*Cffpifs
 ****************
-c$$$
-c$$$	print*,ffpiis
-c$$$        print*,ffpifs
-c$$$        print*,Cffpiis
-c$$$        print*,Cffpifs
-c$$$        print*,ffpifs2
-c$$$        print*,ffpiis2
 !*********PENTAGONS WITH PHOTON ATTACHED TO FS
 #ifdef COLLIER
 
@@ -8608,38 +8303,6 @@ c$$$      print*,elmat2
 c$$$ 	print*,'diag4',elmati,elmatf
 !        print*,'virtual fin',virtual
 	virtual=4d0*virtual*e6*alpha/(2d0*pi)
-c$$$
-c$$$        if(instabilities.eq.1) then
-c$$$        print*,virtual
-c$$$        print*, C0a0x25eee0
-c$$$        print*, C0apx24e0pe
-c$$$        print*, C0apx23e0pe
-c$$$
-c$$$        print*, D0a0x13pex24x25eep0
-c$$$        print*, D1a0x13pex24x25eep0
-c$$$        print*, D1a0x24px25x13eeep0
-c$$$        print*, D1apx250x24x13ep0ee
-c$$$
-c$$$        print*, D00aex34e0x25x15e00e
-c$$$        print*, D0aex34e0x25x15e00e
-c$$$        print*, D11aex34e0x25x15e00e
-c$$$        print*, D1aex34e0x25x15e00e
-c$$$        print*, D12aex34e0x25x15e00e
-c$$$        print*, D22aex34e0x25x15e00e
-c$$$        print*, D2aex34e0x25x15e00e
-c$$$        print*, D13aex34e0x25x15e00e
-c$$$        print*, D23aex34e0x25x15e00e
-c$$$        print*, D3aex34e0x25x15e00e
-c$$$
-c$$$        print*, D33aex34e0x25x15e00e
-c$$$        print*, D0a0x14pex23x25eep0
-c$$$        print*, D1a0x14pex23x25eep0
-c$$$        print*, D13aex34e0x15x25e00e
-c$$$        print*, D33aex34e0x15x25e00e
-c$$$        print*, D23ax34x150x25ee00ee
-c$$$        print*, D1apx250x23x14ep0ee
-c$$$        print*, D1a0x23px25x14eeep0
-c$$$           endif
 	end
 
       subroutine virtualIFI_Pent_5pt_pr(p1,p2,p3,p4,q,virtual,qph,i)
@@ -9093,12 +8756,6 @@ c$$$        print*,'fsr',routing2
 c$$$        print*,'isr',routing1
 c$$$        print*,'isr',routing2
 
-c$$$        if(instabilities.eq.1) then
-c$$$        call find_closest_two(routing1,elmat1)
-c$$$
-c$$$        call find_closest_two(routing2,elmat2)
-c$$$
-c$$$	endif
 
 
    	if(i.eq.2) then
@@ -9114,9 +8771,9 @@ c$$$
 
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 !!!!!!ROUTINE FOR FULL PENTAGON !!!!!!!!!!!!!!!!!!!
-!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!      
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
-      subroutine VirtualIFI_Pent(pin1,pin2,p1,p2,q,virtual1,qphmat) 
+      subroutine VirtualIFI_Pent(pin1,pin2,p1,p2,q,virtual1,qphmat)
 #ifdef COLLIER
       use collier
 #endif
@@ -9137,12 +8794,12 @@ c$$$
       integer nres
       integer igvmdwarning
       data igvmdwarning /0/
-      
-      common/ialpharunning/iarun 
+
+      common/ialpharunning/iarun
       integer iarun,iarunbck
-      
+
       common/radoption/ifisrfsr
-      integer ifisrfsr  
+      integer ifisrfsr
 
       common/instabilities/instabilities
       integer instabilities
@@ -9151,7 +8808,7 @@ c$$$
 
       double precision eikfull
       complex*32 quademtx
-            
+
 
       virtual1=0.d0
       if(ltint.eq.0) then
@@ -9171,11 +8828,11 @@ c$$$
      >        virtual,qphmat,2)
 !          print*,virtual
          virtual1=virtual1+virtual
-         
+
       endif
-      
+
       call virtualIFI_Pent_5pt_pr(pin1,pin2,p1,p2,q,
-     >     virtual,qphmat,1)  
+     >     virtual,qphmat,1)
 !       print*,virtual
       virtual1=virtual1+virtual
       call virtualIFI_Pent_5pt_pr(pin1,pin2,p1,p2,q,
@@ -9440,7 +9097,7 @@ c$$$
       double precision eikfull
       complex*32 quademtx
 
-      
+
       common/colliermodedisp/initialisation
       integer initialisation
 
@@ -9448,11 +9105,7 @@ c$$$
       integer compttens
 
       double precision time1,time2
-      
-c$$$      if(initialisation.eq.0.and.iffpi.eq.1) then
-c$$$         call SetMode_cll(2)
-c$$$         initialisation=1
-c$$$      endif
+
 
         virtual1=0d0
 
@@ -9509,7 +9162,7 @@ c$$$      endif
          if(iffpi.eq.1.or.iffpi.eq.0) then
 
      		call virtualIFI_triang_pr(pin1,pin2,p1,p2,q,
-     >          virtualc,qphmat) 
+     >          virtualc,qphmat)
            virtual1=virtual1+real(virtualc)
 
      		call virtualIFI_Boxes_pr(pin1,pin2,p1,p2,q,
@@ -9538,8 +9191,8 @@ c$$$      endif
       !  FsQED ROUTINES FOR IFI IN \PI\PI\GAMMA           !   MG 24/04/26
       !===================================================!
 
-!===================================================!                                                                                         
-!  ROUTINE FOR IFI WITH MASSES M1,M2 IN \PI\PI\GAMMA!                                                                                         
+!===================================================!
+!  ROUTINE FOR IFI WITH MASSES M1,M2 IN \PI\PI\GAMMA!
 !===================================================!
 
       subroutine virtualIFI_ij_Box_disp(p1,p2,p3,p4,m12,m22
@@ -9552,8 +9205,8 @@ c     in virtual diagram. In the latter case Re(elmat(l,m))==0
 c     If i=3 we're evaluating the Im(tilde{elmat(l,m)}) where
 c     tilde stands for the fact that the ImD0 is subtracted by the
 c     Im part behaving as in i=2
-c     No FF included in this routine. 
-#ifdef COLLIER 
+c     No FF included in this routine.
+#ifdef COLLIER
         use collier
 #endif
 	implicit double complex (z)
@@ -9581,16 +9234,16 @@ c     No FF included in this routine.
 	common/loop/deltauv,lambda2,mu2dim,m2min
 	common/softphotonmass/phmass
 	real*8 phmass
-	
+
 	external dot
 	real*8 dot
-	
-        double complex vpolc,alphar
-        
-        common/ialpharunning/iarun 
-        integer iarun 	
 
-        
+        double complex vpolc,alphar
+
+        common/ialpharunning/iarun
+        integer iarun
+
+
         complex*16 D0md,re
 	complex*16 Dimd(3)
         complex*16 Dijmd(7)
@@ -9614,12 +9267,12 @@ c     No FF included in this routine.
 *************GVMD COMMON
         common/gvmdrad/indexnores
         integer indexnores
-        
+
         common/gvmdchecks/iscoll,fscoll
         integer iscoll,fscoll
         common/checkform/intltgvmd
         integer intltgvmd
-        
+
         common/compotontensor/compttens
         integer compttens
 *--------FsQED
@@ -9666,7 +9319,7 @@ c     No FF included in this routine.
         double complex D13aex15ex250x34em1em2
         double complex D23aex15ex250x34em1em2
         double complex D33aex15ex250x34em1em2
-        
+
 **************  BOXES  PAVE *******************
 !!!!!!!!!! DIAGRAMS 1-12 IFI_BOXES !!!!!!!!!!!!
         double complex C0ax12px45m2m1p
@@ -9718,7 +9371,7 @@ c     No FF included in this routine.
         double complex D1aex14px34px25m1epm2
         double complex D2aex34px14x25pem1m2p
         double complex D3aex34px14x25pem1m2p
-        
+
         double complex C1apx35x12m1pm2
 
         double complex C1apx35x12m2pm1
@@ -9745,7 +9398,7 @@ c     No FF included in this routine.
         external tridot
         common/momentadisp/momenta
         double precision momenta(4,0:3)
-        
+
 #ifdef COLLIER
         call GetDeltaUV_cll(deltauv)
         call GetMuUV2_cll(mu2dim)
@@ -9764,11 +9417,11 @@ c     No FF included in this routine.
         momenta(2,:)=p2
         momenta(3,:)=p3
         momenta(4,:)=p4
-        
+
         mudimreg2= mu2dim
         eulergamma= 0.57721566490153286060d0
         oneoeps= log(lambda2/mudimreg2) + eulergamma - log(4.d0*pi)
-                
+
         re =(1.d0,0.d0)
         virtual=(0.d0,0.d0)
         e2 = 4.d0*pi*alpha
@@ -9790,12 +9443,12 @@ c     No FF included in this routine.
 	p1p4 = dot(p1,p4)
 	kp1  = dot(p1,q)
 	p2p3 = dot(p2,p3)
-	p2p4 = dot(p2,p4) 
+	p2p4 = dot(p2,p4)
 	kp2  = dot(p2,q)
 	kp3 = dot(p3,q)
 	p3p4 = dot(p3,p4)
 	kp4  = dot(p4,q)
-					
+
 	x12  = 2d0*ame2+2.d0*p1p2
 	x13  = ame2+ampi2-2.d0*p1p3
 	x14  = ame2+ampi2-2.d0*p1p4
@@ -9817,12 +9470,12 @@ c     No FF included in this routine.
 	ffpiis=(1.d0,0.d0)
 	ffpiis2=1.d0
 	if(iffpi.gt.0) then
-		call ffpi(2.d0*(ame**2+p1p2),ffpifs,ffpifs2) 
+		call ffpi(2.d0*(ame**2+p1p2),ffpifs,ffpifs2)
 		call ffpi(2.d0*(ampi**2+p3p4),ffpiis,ffpiis2)
 
                  endif
 
-******ALPHA RUNNING	
+******ALPHA RUNNING
 	ffpiis=ffpiis*vpolc(2.d0*(ampi**2+p3p4))
 	ffpiis2=ffpiis*CONJG(ffpiis)
 
@@ -9844,13 +9497,13 @@ c     No FF included in this routine.
         call B0_cll(B0aeem2,c1*ame2,c1*ame2,c1*m22)
 
         call B0_cll(B0ax12m1m2,c1*x12,c1*m12,c1*m22)
-        
+
         call B0_cll(B0ax15em1,c1*x15,c1*ame2,c1*m12)
 
         call B0_cll(B0ax25em2,c1*x25,c1*ame2,c1*m22)
 
         call B0_cll(B0ax34m1m2,c1*x34,c1*m12,c1*m22)
-        
+
         call C0_cll(C0aeex12m1em2,c1*ame2,c1*ame2,c1*x12,
      >       c1*m12,c1*ame2,c1*m22)
 
@@ -9863,7 +9516,7 @@ c     No FF included in this routine.
         call C0_cll(C0ax15ex34m1em2,c1*x15,c1*ame2,c1*x34,
      >       c1*m12,c1*ame2,c1*m22)
 
-        
+
 #endif
         if(onlyis.eq.1) then
            call Dij_d(-p1,-q,+p2-q,me2*re,m12,me2*re,
@@ -9905,11 +9558,11 @@ c     No FF included in this routine.
 *-----real photon is IS photon, when ep2=0 & ep3=1 the real is FS--------
         ep2=1.d0
         ep3=0.d0
-        
+
         include 'pipirad/gvmd/triang_isr.f'
         elmatre(1,1) = elmatre(1,1)+real(elmat1)
         elmatim(1,1) = elmatim(1,1)+aimag(elmat1)
-        
+
         include 'pipirad/gvmd/triang_fsr.f'
         elmatre(1,2) = elmatre(1,2)+real(elmat2)
         elmatim(1,2) = elmatim(1,2)+aimag(elmat2)
@@ -9920,12 +9573,12 @@ c     No FF included in this routine.
         include 'pipirad/gvmd/triang_isr.f'
         elmatre(2,1) = elmatre(2,1)+real(elmat1)
         elmatim(2,1) = elmatim(2,1)+aimag(elmat1)
-        
+
         include 'pipirad/gvmd/triang_fsr.f'
         elmatre(2,2) = elmatre(2,2)+real(elmat2)
         elmatim(2,2) = elmatim(2,2)+aimag(elmat2)
 
-        
+
 **************BOXES  *******************
 !!!!!!!!!!DIAGRAMS 1-12 IFI_BOXES !!!!!!!!!!!!
 #ifdef COLLIER
@@ -9984,15 +9637,15 @@ c     No FF included in this routine.
         endif
 !     If i=2 i have to take into account only Im D0_s propto 1/(eta-s')
 !     that are these one below
-        
+
         if(i.eq.2) then
            do l=1,2
-              do m=1,2                 
+              do m=1,2
                  elmatre(l,m)=0.d0
                  elmatim(l,m)=0.d0
               enddo
            enddo
-           include 'pipirad/gvmd/initial_ifi.f'        
+           include 'pipirad/gvmd/initial_ifi.f'
         endif
         if(onlyfs.eq.1) then
            call Di_disp(-p1,-p1+p3,p2,me2*re,m12,mp2*re,m22,
@@ -10036,11 +9689,11 @@ c     No FF included in this routine.
 !!!!!!Diag 4
            call Di_disp(-p1,p2,p2-p4,me2*re,m22,m12,mp2*re,
      >          x12,i,D0md,Dimd)
-           
+
            D0aex12px24ex35em1m2p = D0md
            D1aex12px24ex35em1m2p = Dimd(1)
            D3aex12px24ex35em1m2p = Dimd(3)
-           
+
            call Di_disp(p1,p1+p2,p3+q,m22,me2*re,m12,mp2*re,
      >          x12,i,D0md,Dimd)
            D1aeepx35x12x24m1em2p = Dimd(1)
@@ -10056,7 +9709,7 @@ c     No FF included in this routine.
            call Di_disp(-p2t,-p3t,-p3t-p4t,m12,me2*re,mp2*re,m22,
      >          x34,i,D0md,Dimd)
            D1aex23px34px15m2epm1 = Dimd(1)
-           
+
 !!!!!!Diag 6
            call Di_disp(-p1t+qt,p2t,p2t-p4t,me2*re,m22,m12,mp2*re,
      >          x34,i,D0md,Dimd)
@@ -10090,7 +9743,7 @@ c     No FF included in this routine.
      >          x34,i,D0md,Dimd)
            D1aex14px34px25m1epm2 = Dimd(1)
         endif
-        
+
 !!!!!!Diag 11
         D0aex12x45x13epem1m2p = D0aepx45ex13x12em1pm2
         D2aex12x45x13epem1m2p = D3aepx45ex13x12em1pm2
@@ -10101,15 +9754,15 @@ c     No FF included in this routine.
         D1aex12px23ex45em1m2p = D1aex45pex23x12em1pm2
         D3aex12px23ex45em1m2p = D2aex45pex23x12em1pm2
 
-        
+
 *--------Same as before-------*
         ep2=1.d0
         ep3=0.d0
-        
+
         include 'pipirad/gvmd/box_isr.f'
         elmatre(1,1) = elmatre(1,1)+real(elmat1)
         elmatim(1,1) = elmatim(1,1)+aimag(elmat1)
-        
+
         include 'pipirad/gvmd/box_fsr.f'
         elmatre(1,2) = elmatre(1,2)+real(elmat2)
         elmatim(1,2) = elmatim(1,2)+aimag(elmat2)
@@ -10133,8 +9786,8 @@ c     No FF included in this routine.
       end
 
 
-!===================================================!                                                                                                                     
-!       ROUTINE FOR FULL FsQED IFI IN \PI\PI\GAMMA  !                                                                                                               
+!===================================================!
+!       ROUTINE FOR FULL FsQED IFI IN \PI\PI\GAMMA  !
 !===================================================!
       subroutine virtualIFI_disp(p1,p2,p3,p4,q,emtx,qph)
       implicit none
@@ -10207,7 +9860,7 @@ c     No FF included in this routine.
       double precision ffpiis2
       double complex ffpifs
       double precision ffpifs2
-      
+
       common/compotontensor/compttens
       integer compttens
 
@@ -10215,13 +9868,13 @@ c     No FF included in this routine.
       common/momquad/p1q,p2q,p3q,p4q,qq
 
       double precision timein,timefin
-      
+
       i1=1
       i2=2
 
       onlyis = 1
       onlyfs = 1
-      
+
       if(compttens.eq.1) then
          i2=1
       elseif(compttens.eq.2) then
@@ -10233,11 +9886,11 @@ c     No FF included in this routine.
       call shellquad(p1,p2,p3,p4,q,p1q,p2q,p3q,p4q,qq)
 
       if(iffpi.gt.0) then
-         call ffpi(2.d0*(ame**2+dot(p1,p2)),ffpifs,ffpifs2) 
+         call ffpi(2.d0*(ame**2+dot(p1,p2)),ffpifs,ffpifs2)
          call ffpi(2.d0*(ampi**2+dot(p3,p4)),ffpiis,ffpiis2)
       endif
 
-      
+
       cff(1,1)=conjg(ffpiis)
       cff(1,2)=conjg(ffpifs)
       cff(2,1)=conjg(ffpiis)
@@ -10267,15 +9920,15 @@ c     No FF included in this routine.
          resp=(0.d0,0.d0)
          imsp=(0.d0,0.d0)
          mz=(0.d0,0.d0)
-         
+
 *------POINTLIKE NEEDED FOR IR BEHAVIOR OF RE RE---------
 *     We need Re(ptlike*ff(eta))*real(C(ff(eta')))
          onlysp = 1
-         
+
          disp=1
          call virtualIFI_ij_Box_disp(p1,p2,p3,p4,mz,mz,q,
      >        re,im,qph,disp)
-         
+
          call VirtualIFI_ij_Pent_disp_full(p1,p2,p3,p4,q,mz,mz
      >     ,res,ims,resp,imsp,qph,disp)
 
@@ -10284,15 +9937,6 @@ c     No FF included in this routine.
 !!!!! Metto -ptlike per vedere che torni la IR cancellation
 !         print*,cff
 !         print*,ff
-c$$$         do i=i1,i2
-c$$$            do j=1,2
-c$$$               virtual=virtual-real(
-c$$$     >              (rept(i,j)+ipart*impt(i,j))*cff(i,j)*ff(i,j))
-c$$$            enddo
-c$$$         enddo
-c$$$         print*,'PTLIKE',-virtual
-c$$$         
-c$$$         virtual =(0.d0,0.d0)
 *     IR part coming from ReRe (not to be weighted MC)
          do i=i1,i2
             do j=1,2
@@ -10302,23 +9946,23 @@ c$$$         virtual =(0.d0,0.d0)
          enddo
 *---- Generate s' and evaluate F_pi(s')
          spmin = 4.d0*ampi**2
-         spmax = 9.d0 
+         spmax = 9.d0
          if(spmax.le.ecmsnom**2*1.5d0) spmax=ecmsnom**2*1.5d0
-     
+
 !         call sp_multich(spmin,spmax,aimag(ff(1,1)),sp,wsp)
 !         call sp_oosp(spmin,spmax,sp,wsp)
          call sp_pv(spmin,spmax,eta(1,1),sp,wsp)
-         call ffpi(real(sp),ffpisp,ffpifs2) 
+         call ffpi(real(sp),ffpisp,ffpifs2)
          spbck=sp
          wbck=wsp
-         
+
 *---- DISPERSIVE s'
          onlysp=0
-        
+
          disp=1
          call virtualIFI_ij_Box_disp(p1,p2,p3,p4,mz,sp,q,
      >        re,im,qph,disp)
-         
+
 
          call VirtualIFI_ij_Pent_disp_full(p1,p2,p3,p4,q,mz,sp
      >        ,res,ims,resp,imsp,qph,disp)
@@ -10329,14 +9973,14 @@ c$$$         virtual =(0.d0,0.d0)
          impents   = ims
          impentsp =  imsp
          imbox    = im
-         
+
          call virtualIFI_ij_Box_disp(p1,p2,p3,p4,sp,mz,q,
      >        re,im,qph,disp)
-         
+
 
          call VirtualIFI_ij_Pent_disp_full(p1,p2,p3,p4,q,sp,mz
      >        ,res,ims,resp,imsp,qph,disp)
-	
+
          redisp	= redisp +re +resp
          imdisp = imdisp +im +imsp
          impents  = impents + ims
@@ -10346,11 +9990,11 @@ c$$$         virtual =(0.d0,0.d0)
 *-------------------------------------
 *------------REAL PART----------------
 *-------------------------------------
-         
+
 *     REAL PART (CHECK THAT DOES NOT DEPEND ON LAMBDA)
 *     We need amp(s',lambda^2)+amp(lambda^2,s')+eta/(s'-eta)*amp(lambda^2,lambda^2)
 *-----------------------------------
-*---------------------------------         
+*---------------------------------
 *     PV integral
 !         virtual=0.d0
 !         print*,'SP',sp
@@ -10375,7 +10019,7 @@ c$$$         virtual =(0.d0,0.d0)
 
                disp=1
                call virtualIFI_ij_Box_disp(p1,p2,p3,p4,mz,sppv,q,
-     >              re,im,qph,disp)               
+     >              re,im,qph,disp)
 
                call VirtualIFI_ij_Pent_disp_full(p1,p2,p3,p4,q,mz,
      >              sppv,res,ims,resp,imsp,qph,disp)
@@ -10384,10 +10028,10 @@ c$$$         virtual =(0.d0,0.d0)
                impv = im + imsp
                call virtualIFI_ij_Box_disp(p1,p2,p3,p4,sppv,mz,q,
      >              re,im,qph,disp)
-               
+
                call VirtualIFI_ij_Pent_disp_full(p1,p2,p3,p4,q,sppv,
      >              mz,res,ims,resp,imsp,qph,disp)
-               
+
                repv	= repv +re +resp
                impv     = impv +im +imsp
 *     Must take into account that we're generating s' over all range and adding the simmetric, these contribution must be divided by 2
@@ -10412,12 +10056,12 @@ c$$$         virtual =(0.d0,0.d0)
          onlyis = 1
          onlyfs = 1
 !         print*,'after pv-real',virtual
-  
+
 *     Here we have to carefully take into account for the Sokhotski-Plemelj
          do i=i1,i2
 *     In the subtracted Real amplitude
 *     amp(s',lambda^2)+amp(lambda^2,s')+eta/(s'-eta)*amp(lambda^2,lambda^2)
-            
+
             if(i.eq.1) then
                onlyis = 1
                onlyfs = 0
@@ -10428,20 +10072,20 @@ c$$$         virtual =(0.d0,0.d0)
 
             sp=eta(i,1)*(1.d0-1.d0/10.d0**8)*rpart
             onlysp = 1
-            
+
             disp=1
             call virtualIFI_ij_Box_disp(p1,p2,p3,p4,mz,sp,q,
      >           re,im,qph,disp)
-            
+
 
             call VirtualIFI_ij_Pent_disp_full(p1,p2,p3,p4,q,mz,sp
      >           ,res,ims,resp,imsp,qph,disp)
 
             imresidual = im + imsp
-            
+
             call virtualIFI_ij_Box_disp(p1,p2,p3,p4,sp,mz,q,
      >           re,im,qph,disp)
-            
+
 
             call VirtualIFI_ij_Pent_disp_full(p1,p2,p3,p4,q,sp,mz
      >           ,res,ims,resp,imsp,qph,disp)
@@ -10449,7 +10093,7 @@ c$$$         virtual =(0.d0,0.d0)
             imresidual = imresidual + im +imsp
 
             do j=1,2
-*     The dispersive amplitudes has finite limit just on the left, so we have a first term            
+*     The dispersive amplitudes has finite limit just on the left, so we have a first term
 *     -1/pi*(pi/2*f(eta-)) where f(s')=Im(f(s'))/s'*Im(amp(s',lambda^2)+amp(lambda^2,s'))*(eta-s')
 
                virtual=virtual-1.d0/2.d0*aimag(ff(i,j))/eta(i,j)*
@@ -10460,15 +10104,15 @@ c$$$         virtual =(0.d0,0.d0)
          onlyis = 1
          onlyfs = 1
          sp=spbck
-         
-         
-         
-*-------------------------------------         
+
+
+
+*-------------------------------------
 *---------IMAGINARY PART--------------
 *-------------------------------------
 *     Here we have to underline that we ALWAYS have to call -CONJG(im(ff(eta')) due to the fact
 *     that i*i=-1
-         
+
 !         virtual=0.d0
 *     We start from the pointlike imaginary part
          do i=i1,i2
@@ -10477,7 +10121,7 @@ c$$$         virtual =(0.d0,0.d0)
             enddo
          enddo
 !         print*,'ptlikeim',virtual
-         
+
 !     write(12, *) real(sp), real(virtual)
 !         virtual=(0.d0,0.d0)
 *     We evaluate the subtracted one. We have already evaluated all the quantities needed
@@ -10486,7 +10130,7 @@ c$$$         virtual =(0.d0,0.d0)
             do j=1,2
                virtual=virtual-1.d0/pi*(
      >              (aimag(ffpisp)-aimag(ff(i,j)))*imbox(i,j)                 !box
-     >              +aimag(ffpisp)*impentsp(i,j)                              !pent 
+     >              +aimag(ffpisp)*impentsp(i,j)                              !pent
      >              -aimag(ff(i,j))*impents(i,j)                              !pent
      >              )/real(sp)/wsp*(-aimag(cff(i,j)))
             enddo
@@ -10497,47 +10141,47 @@ c$$$         virtual =(0.d0,0.d0)
          disp=2
          call virtualIFI_ij_Box_disp(p1,p2,p3,p4,mz,sp,q,
      >        re,im,qph,disp)
-         
+
          call VirtualIFI_ij_Pent_disp_full(p1,p2,p3,p4,q,mz,sp
      >        ,res,ims,resp,imsp,qph,disp)
 
          imdispIR = +im +ims
-         
+
          call virtualIFI_ij_Box_disp(p1,p2,p3,p4,sp,mz,q,
      >        re,im,qph,disp)
 
          call VirtualIFI_ij_Pent_disp_full(p1,p2,p3,p4,q,sp,mz
      >        ,res,ims,resp,imsp,qph,disp)
-	
+
          imdispIR = imdispIR +im +ims
-         
+
          do i=i1,i2
             do j=1,2
                virtual=virtual-1.d0/pi*(imdispIR(i,j)*aimag(ff(i,j))
      >              *(-aimag(cff(i,j))))
             enddo
          enddo
-         
+
 !         print*,'imir',virtual
-         
+
 !         write(14, *) real(sp), real(virtual)
 !         virtual=(0.d0,0.d0)
 *     We evaluate the remaining Dispersive integral over s' of all other PaVe
          disp=3
          call virtualIFI_ij_Box_disp(p1,p2,p3,p4,mz,sp,q,
      >        re,im,qph,disp)
-         
+
          call VirtualIFI_ij_Pent_disp_full(p1,p2,p3,p4,q,mz,sp
      >        ,res,ims,resp,imsp,qph,disp)
 
          imdispfin = +im +ims
-         
+
          call virtualIFI_ij_Box_disp(p1,p2,p3,p4,sp,mz,q,
      >        re,im,qph,disp)
 
          call VirtualIFI_ij_Pent_disp_full(p1,p2,p3,p4,q,sp,mz
      >        ,res,ims,resp,imsp,qph,disp)
-	
+
          imdispfin = imdispfin +im +ims
 
          do i=i1,i2
@@ -10547,7 +10191,7 @@ c$$$         virtual =(0.d0,0.d0)
             enddo
          enddo
 !         print*,'after adding piece disp',virtual
-         
+
 !     emtx=real(virtual)
 !         return
 *---- Double dispersive------
@@ -10557,20 +10201,20 @@ c$$$         virtual =(0.d0,0.d0)
          call sp_disp(spmin,spmax,sp,wsp)
          call ffpi(real(sp),ffpisp,ffpifs2)
          call sp_disp(spmin,spmax,spp,wspp)
-         call ffpi(real(spp),ffpispp,ffpifs2) 
+         call ffpi(real(spp),ffpispp,ffpifs2)
          onlysp = 1
-         
+
          disp=1
          call virtualIFI_ij_Box_disp(p1,p2,p3,p4,sp,spp,q,
      >        re,im,qph,disp)
-         
+
 
          call VirtualIFI_ij_Pent_disp_full(p1,p2,p3,p4,q,sp,spp
      >        ,res,ims,resp,imsp,qph,disp)
 
          redoubledisp = +re +resp
          imdoubledisp = +im +imsp
-                  
+
          do i=i1,i2
             do j=1,2
                virtual=virtual+1.d0/(pi**2)*aimag(ffpisp)*aimag(ffpispp)
@@ -10578,7 +10222,7 @@ c$$$         virtual =(0.d0,0.d0)
      >              *cff(i,j))/real(sp)/real(spp)/wsp/wspp
             enddo
          enddo
-         
+
 !     print*,'double disp',virtual
 !         stop
          emtx= real(virtual)
@@ -10587,7 +10231,7 @@ c$$$         virtual =(0.d0,0.d0)
 !     print*,'dd',virtual
       return
       end
-      
+
 
 !     Questa routine fa la doppia chiamata ai pent (direct e cross)
       subroutine VirtualIFI_ij_Pent_disp_full(p1,p2,p3,p4,q,m12,m22
@@ -10602,10 +10246,10 @@ c$$$         virtual =(0.d0,0.d0)
       real*8 elmatres(2,2),elmatims(2,2)
       real*8 elmatresp(2,2),elmatimsp(2,2)
       integer l,m
-      
+
       call VirtualIFI_ij_Pent_disp(p1,p2,p3,p4,q,m12,m22
      >     ,elmatres,elmatims,elmatresp,elmatimsp,qph,1,disp)
-      
+
       call VirtualIFI_ij_Pent_disp(p1,p2,p3,p4,q,m12,m22
      >     ,elmatres1,elmatims1,elmatresp1,elmatimsp1,qph,2,disp)
 
@@ -10617,13 +10261,13 @@ c$$$         virtual =(0.d0,0.d0)
             elmatimsp(l,m)=elmatimsp(l,m)+elmatimsp1(l,m)
          enddo
       enddo
-      
+
       return
       end
 
 
       subroutine VirtualIFI_ij_Pent_disp(p1,p2,p3,p4,q,m12,m22
-     >     ,elmatres,elmatims,elmatresp,elmatimsp,qph,ind,disp) 
+     >     ,elmatres,elmatims,elmatresp,elmatimsp,qph,ind,disp)
 #ifdef COLLIER
       use collier
 #endif
@@ -10634,7 +10278,7 @@ c$$$         virtual =(0.d0,0.d0)
       double precision p1f(0:3),p2f(0:3),p3f(0:3),p4f(0:3),qf(0:3)
       double precision qph(40,0:3),p3t(0:3),p4t(0:3)
       double complex virtual,virtualpent
-      integer ind,disp,dispbck,i      
+      integer ind,disp,dispbck,i
       complex*32 virtual1
       real*8 p1p2,p1p3,p1p4,kp1,p2p3,p2p4,kp2,p3p4,kp3,kp4
       real*8 x12,x13,x14,x15,x23,x24,x25,x34,x35,x45
@@ -10649,18 +10293,18 @@ c$$$         virtual =(0.d0,0.d0)
       common/loop/deltauv,lambda2,mu2dim,m2min
       common/softphotonmass/phmass
       real*8 phmass
-      
+
       external dot
       real*8 dot
-      
+
       double complex vpolc,alphar
-      
-      common/ialpharunning/iarun 
+
+      common/ialpharunning/iarun
       integer iarun
-      
+
       common/onlysp/onlysp
       integer onlysp
-      
+
       complex*16 D0md,re
       complex*32 rq
       complex*16 Dimd(3)
@@ -10689,15 +10333,15 @@ c$$$         virtual =(0.d0,0.d0)
       integer l,m
       double complex setrez
       double precision masses(2)
-      
+
 *************GVMD COMMON
       common/gvmdrad/indexnores
       integer indexnores
-      
+
       common/gvmdchecks/iscoll,fscoll
       integer iscoll,fscoll
 
-      
+
       common/compotontensor/compttens
       integer compttens
 
@@ -10743,43 +10387,43 @@ c$$$         virtual =(0.d0,0.d0)
       double complex E33aeex450x35x12x13ppx24m1em2pp
       double complex E34aeex450x35x12x13ppx24m1em2pp
 
-**************PENT  PAVE *******************                                                                                                                                                                                                           
-!!!!!!!!!!DIAGRAMS 3 IFI_PENT !!!!!!!!!!!!                                                                                                                                                                                                             
+**************PENT  PAVE *******************
+!!!!!!!!!!DIAGRAMS 3 IFI_PENT !!!!!!!!!!!!
 
       double complex E4ae0x24px34x15x13epx25m2eepm1
       double complex E3ae0x24px34x15x13epx25m2eepm1
       double complex E1ax150x13px34ex24x25pem2eepm1
       double complex E1ae0x24px34x15x13epx25m2eepm1
-      double complex E14ax150x13px34ex24x25pem2eepm1 
+      double complex E14ax150x13px34ex24x25pem2eepm1
       double complex E14ae0x24px34x15x13epx25m2eepm1
-      double complex E13ax150x13px34ex24x25pem2eepm1 
+      double complex E13ax150x13px34ex24x25pem2eepm1
       double complex E13ae0x24px34x15x13epx25m2eepm1
-      double complex E12ae0x24px34x15x13epx25m2eepm1 
+      double complex E12ae0x24px34x15x13epx25m2eepm1
       double complex E11ax150x13px34ex24x25pem2eepm1
       double complex E11ae0x24px34x15x13epx25m2eepm1
       double complex E0ae0x24px34x15x13epx25m2eepm1
       double complex E00ae0x24px34x15x13epx25m2eepm1
       double complex E44ae0x24px34x15x13epx25m2eepm1
       double complex E34ae0x24px34x15x13epx25m2eepm1
-      double complex E33ae0x24px34x15x13epx25m2eepm1 
+      double complex E33ae0x24px34x15x13epx25m2eepm1
 
       double complex D0apex15px24x34pm1em2
       double complex D3apex15px24x34pm1em2
       double complex D2apex15px24x34pm1em2
       double complex D1apex15px24x34pm1em2
-      
+
       double complex D0apx25epx13x34pm1em2
       double complex D2apx25epx13x34pm1em2
-      double complex D1apx25epx13x34pm1em2      
+      double complex D1apx25epx13x34pm1em2
       double complex D1appex25x34x13m1pm2e
-      
+
       double complex D1aex25ex150x34em1em2
       double complex D0a0ex34ex15x25eem2m1
       double complex D1a0ex34ex25x15eem1m2
       double complex D1a0ex34ex15x25eem2m1
-      
+
       double complex D1aepx130x24x25em1pe
-      double complex D1a0x13pex24x25eepm1      
+      double complex D1a0x13pex24x25eepm1
       double complex D1a0epx13x25x24eem1p
       double complex D0a0epx13x25x24eem1p
 
@@ -10789,11 +10433,11 @@ c$$$         virtual =(0.d0,0.d0)
 
       common/dispisfs/onlyis,onlyfs
       integer onlyis,onlyfs
-     
+
       C0ax24peepm1   = (0.d0,0.d0)
       C0ax13px25epm1 = (0.d0,0.d0)
       C0appx34m2pm1  = (0.d0,0.d0)
-      
+
       masses(1)  = real(m12)
       masses(2)  = real(m22)
 
@@ -10830,12 +10474,12 @@ c$$$         virtual =(0.d0,0.d0)
       p1p4 = dot(p1,p4t)
       kp1  = dot(p1,q)
       p2p3 = dot(p2,p3t)
-      p2p4 = dot(p2,p4t) 
+      p2p4 = dot(p2,p4t)
       kp2  = dot(p2,q)
       kp3 = dot(p3t,q)
       p3p4 = dot(p3t,p4t)
       kp4  = dot(p4t,q)
-      
+
       x12  = 2d0*ame2+2.d0*p1p2
       x13  = ame2+ampi2-2.d0*p1p3
       x14  = ame2+ampi2-2.d0*p1p4
@@ -10857,7 +10501,7 @@ c$$$         virtual =(0.d0,0.d0)
 !!!!!!!!!!!!!!!PENT 1(FSR)!!!!!!!!!!!!!!!!!
       if(onlyfs.eq.1) then
          if(disp.eq.1) then
-            
+
             call Eij_disp(p1,p1+p2,p3t,p3t+q,m12*re,me2*re,m22*re,mp2*re
      >           ,mp2*re,x12,disp,E0md,Eimd,Eijmd)
             if(fscoll.eq.1) then
@@ -10904,11 +10548,11 @@ c$$$         virtual =(0.d0,0.d0)
             continue
          else
             if(disp.eq.1) disp=disp+3
-            
+
 !     print*,'DISP CAMBIA SOLO SE DISP=1',disp
 !     Qui ora valuto la i coefficienti in \eta e non in s' ( sia in penti_isr/fsr.f
 !     che nella riduzione delle Eij)
-            
+
             call Eij_disp(p1,p1+p2,p3t,p3t+q,m12*re,me2*re,m22*re,mp2*re
      >           ,mp2*re,x12,disp,E0md,Eimd,Eijmd)
             if(fscoll.eq.1) then
@@ -10955,7 +10599,7 @@ c$$$         virtual =(0.d0,0.d0)
             endif
             elmatres(2,2) = elmatres(2,2)+real(elmat2)
             elmatims(2,2) = elmatims(2,2)+aimag(elmat2)
-            
+
             m12  =  masses(1)*(1.d0,0.d0)
             m22  =  masses(2)*(1.d0,0.d0)
 
@@ -10968,7 +10612,7 @@ c$$$         virtual =(0.d0,0.d0)
 c     Le C0 non danno i poli 1/(eta-s'), quindi per i=2 vanno spente
       if(onlyis.eq.1) then
          if(disp.eq.1) then
-            
+
 #ifdef COLLIER
 
             call C0_cll(C0ax24peepm1,c1*x24,c1*mp2,c1*me2,
@@ -10979,17 +10623,17 @@ c     Le C0 non danno i poli 1/(eta-s'), quindi per i=2 vanno spente
 
             call C0_cll(C0appx34m2pm1,c1*mp2,c1*mp2,c1*x34,
      >           c1*m22,c1*mp2,c1*m12)
-            
-#endif      
+
+#endif
 
             call Eij_disp(-p1f,-p1f+qf,-p3f,-p3f-p4f,
      >           m22*re,me2*re,me2*re,mp2*re,m12*re,x34,
      >           disp,E0md,Eimd,Eijmd)
-            
+
             if(iscoll.eq.1) then
                call Eij_dispq(-p1f,-p1f+qf,-p3f,-p3f-p4f,
      >              m22*re,me2*re,me2*re,mp2*re,m12*re,x34,
-     >              disp,E0mq,Eimq,Eijmq)   
+     >              disp,E0mq,Eimq,Eijmq)
                E0md  = E0mq
                Eimd  = Eimq
                Eijmd = Eijmq
@@ -11008,7 +10652,7 @@ c     Le C0 non danno i poli 1/(eta-s'), quindi per i=2 vanno spente
             E13ax150x13px34ex24x25pem2eepm1  = Eijmd(7)
             E14ax150x13px34ex24x25pem2eepm1  = Eijmd(8)
             E33ae0x24px34x15x13epx25m2eepm1  = Eijmd(9)
-            E34ae0x24px34x15x13epx25m2eepm1  = Eijmd(10)     
+            E34ae0x24px34x15x13epx25m2eepm1  = Eijmd(10)
             E44ae0x24px34x15x13epx25m2eepm1  = Eijmd(11)
 
             call Di_disp(-p4f,p2f-p4f,p3f,mp2*re,m12*re,
@@ -11017,56 +10661,56 @@ c     Le C0 non danno i poli 1/(eta-s'), quindi per i=2 vanno spente
             D1apex15px24x34pm1em2 = Dimd(1)
             D2apex15px24x34pm1em2 = Dimd(2)
             D3apex15px24x34pm1em2 = Dimd(3)
-            
-            
+
+
             call Di_disp(-p4f,-p1f+p3f,p3f,mp2*re,m12*re,
      >           me2*re,m22*re,x34,disp,D0md,Dimd)
-            
+
             D0apx25epx13x34pm1em2 = D0md
             D2apx25epx13x34pm1em2 = Dimd(2)
             D1apx25epx13x34pm1em2 = Dimd(1)
-            
-            
+
+
             call Di_disp(p4f,p3f+p4f,p2f-qf,m12*re,mp2*re,
      >           m22*re,me2*re,x34,disp,D0md,Dimd)
-            
-            D1appex25x34x13m1pm2e = Dimd(1)  
-            
+
+            D1appex25x34x13m1pm2e = Dimd(1)
+
             call Di_disp(-p2f,-qf,p1f-qf,me2*re,m12*re,me2*re,
      >           m22*re,x34,disp,D0md,Dimd)
             D1aex25ex150x34em1em2 = Dimd(1)
             D0a0ex34ex15x25eem2m1 = D0md
             D1a0ex34ex15x25eem2m1 = Dimd(2)
-            
+
             call Di_disp(qf,-p2f+qf,p1f,me2*re,me2*re,m12*re,
      >           m22*re,x34,disp,D0md,Dimd)
             D1a0ex34ex25x15eem1m2 =Dimd(1)
-            
-            
+
+
             call Di_disp(qf,-p2f+qf,p1f-p3f,me2*re,me2*re,
      >           m12*re,mp2*re,x34,disp,D0md,Dimd)
-            
+
             D1a0epx13x25x24eem1p = Dimd(1)
             D0a0epx13x25x24eem1p = D0md
             D1aepx130x24x25em1pe = Dimd(2)
-            
+
             call Di_disp(-qf,p4f-p2f,-p2f,me2*re,me2*re,
      >           mp2*re,m12*re,x34,disp,D0md,Dimd)
             D1a0x13pex24x25eepm1 =Dimd(1)
 
 !     Solo se disp=1 mi serve il tutto con i coefficienti s'
 
-            
+
             include 'pipirad/gvmd/pent3_isr.f'
             if(ind.eq.2) then
                elmat1=-elmat1
             endif
-            
+
             elmatresp(1,1) = elmatresp(1,1)+real(elmat1)
             elmatimsp(1,1) = elmatimsp(1,1)+aimag(elmat1)
 
             include 'pipirad/gvmd/pent3_fsr.f'
-            
+
             elmatresp(1,2) = elmatresp(1,2)+real(elmat2)
             elmatimsp(1,2) = elmatimsp(1,2)+aimag(elmat2)
 
@@ -11093,16 +10737,16 @@ c     Le C0 non danno i poli 1/(eta-s'), quindi per i=2 vanno spente
 
                call C0_cll(C0appx34m2pm1,c1*mp2,c1*mp2,c1*x34,
      >              c1*m22,c1*mp2,c1*m12)
-               
+
 #endif
                if(disp.eq.3) then
                   C0ax24peepm1=setrez(C0ax24peepm1)
                   C0ax13px25epm1=setrez(C0ax13px25epm1)
                   C0appx34m2pm1=setrez(C0appx34m2pm1)
                endif
-               
+
             endif
-            
+
             call Eij_disp(-p1f,-p1f+qf,-p3f,-p3f-p4f,
      >           m22*re,me2*re,me2*re,mp2*re,m12*re,x34,
      >           disp,E0md,Eimd,Eijmd)
@@ -11131,7 +10775,7 @@ c     Le C0 non danno i poli 1/(eta-s'), quindi per i=2 vanno spente
             E13ax150x13px34ex24x25pem2eepm1  = Eijmd(7)
             E14ax150x13px34ex24x25pem2eepm1  = Eijmd(8)
             E33ae0x24px34x15x13epx25m2eepm1  = Eijmd(9)
-            E34ae0x24px34x15x13epx25m2eepm1  = Eijmd(10)     
+            E34ae0x24px34x15x13epx25m2eepm1  = Eijmd(10)
             E44ae0x24px34x15x13epx25m2eepm1  = Eijmd(11)
 
             if(disp.ne.4) disp=disp+3
@@ -11142,45 +10786,45 @@ c     Le C0 non danno i poli 1/(eta-s'), quindi per i=2 vanno spente
             D1apex15px24x34pm1em2 = Dimd(1)
             D2apex15px24x34pm1em2 = Dimd(2)
             D3apex15px24x34pm1em2 = Dimd(3)
-            
-            
+
+
             call Di_disp(-p4f,-p1f+p3f,p3f,mp2*re,m12*re,
      >           me2*re,m22*re,x34,disp,D0md,Dimd)
-            
+
             D0apx25epx13x34pm1em2 = D0md
             D2apx25epx13x34pm1em2 = Dimd(2)
             D1apx25epx13x34pm1em2 = Dimd(1)
-            
-            
+
+
             call Di_disp(p4f,p3f+p4f,p2f-qf,m12*re,mp2*re,
      >           m22*re,me2*re,x34,disp,D0md,Dimd)
-            
-            D1appex25x34x13m1pm2e = Dimd(1)  
-            
+
+            D1appex25x34x13m1pm2e = Dimd(1)
+
             call Di_disp(-p2f,-qf,p1f-qf,me2*re,m12*re,me2*re,
      >           m22*re,x34,disp,D0md,Dimd)
             D1aex25ex150x34em1em2 = Dimd(1)
             D0a0ex34ex15x25eem2m1 = D0md
             D1a0ex34ex15x25eem2m1 = Dimd(2)
-            
+
             call Di_disp(qf,-p2f+qf,p1f,me2*re,me2*re,m12*re,
      >           m22*re,x34,disp,D0md,Dimd)
             D1a0ex34ex25x15eem1m2 =Dimd(1)
-            
-            
+
+
             call Di_disp(qf,-p2f+qf,p1f-p3f,me2*re,me2*re,
      >           m12*re,mp2*re,x34,disp,D0md,Dimd)
-            
+
             D1a0epx13x25x24eem1p = Dimd(1)
             D0a0epx13x25x24eem1p = D0md
             D1aepx130x24x25em1pe = Dimd(2)
-            
+
             call Di_disp(-qf,p4f-p2f,-p2f,me2*re,me2*re,
      >           mp2*re,m12*re,x34,disp,D0md,Dimd)
             D1a0x13pex24x25eepm1 =Dimd(1)
 
             disp = dispbck
-            
+
             do i=1,2
                if (masses(i).ge.4.d0*ampi**2) then
                   if (i.eq.1) m12 = x34*re
@@ -11192,12 +10836,12 @@ c     Le C0 non danno i poli 1/(eta-s'), quindi per i=2 vanno spente
             if(ind.eq.2) then
                elmat1=-elmat1
             endif
-            
+
             elmatres(1,1) = elmatres(1,1)+real(elmat1)
             elmatims(1,1) = elmatims(1,1)+aimag(elmat1)
 
             include 'pipirad/gvmd/pent3_fsr.f'
-            
+
             elmatres(1,2) = elmatres(1,2)+real(elmat2)
             elmatims(1,2) = elmatims(1,2)+aimag(elmat2)
 
@@ -11213,22 +10857,22 @@ c     Le C0 non danno i poli 1/(eta-s'), quindi per i=2 vanno spente
       elmatimsp	= elmatimsp*4.d0*alpha*e6/(2.d0*pi)
 
       end
-      
-      
 
-      
+
+
+
 
       !===================================================!
       !  GVMD ROUTINES FOR IFI IN \PI\PI\GAMMA            !   MG 13/02/26
       !===================================================!
 
-!===================================================!                                                                                                                     
-!  ROUTINE FOR IFI WITH MASSES M1,M2 IN \PI\PI\GAMMA!                                                                                                               
+!===================================================!
+!  ROUTINE FOR IFI WITH MASSES M1,M2 IN \PI\PI\GAMMA!
 !===================================================!
 
       subroutine virtualIFI_ij_GVMD(p1,p2,p3,p4,m12,m22
      >     ,q,virtual,qph)
-#ifdef COLLIER 
+#ifdef COLLIER
         use collier
 #endif
 	implicit double complex (z)
@@ -11251,16 +10895,16 @@ c     Le C0 non danno i poli 1/(eta-s'), quindi per i=2 vanno spente
 	common/loop/deltauv,lambda2,mu2dim,m2min
 	common/softphotonmass/phmass
 	real*8 phmass
-	
+
 	external dot
 	real*8 dot
-	
-        double complex vpolc,alphar
-        
-        common/ialpharunning/iarun 
-        integer iarun 	
 
-        
+        double complex vpolc,alphar
+
+        common/ialpharunning/iarun
+        integer iarun
+
+
         complex*16 D0md,re
 	complex*16 Dimd(3)
         complex*16 Dijmd(7)
@@ -11281,12 +10925,12 @@ c     Le C0 non danno i poli 1/(eta-s'), quindi per i=2 vanno spente
 *************GVMD COMMON
         common/gvmdrad/indexnores
         integer indexnores
-        
+
         common/gvmdchecks/iscoll,fscoll
         integer iscoll,fscoll
         common/checkform/intltgvmd
         integer intltgvmd
-        
+
         common/compotontensor/compttens
         integer compttens
 *********CLL STUFF
@@ -11322,7 +10966,7 @@ c     Le C0 non danno i poli 1/(eta-s'), quindi per i=2 vanno spente
         double complex D13aex15ex250x34em1em2
         double complex D23aex15ex250x34em1em2
         double complex D33aex15ex250x34em1em2
-        
+
 **************  BOXES  PAVE *******************
 !!!!!!!!!! DIAGRAMS 1-12 IFI_BOXES !!!!!!!!!!!!
         double complex C0ax12px45m2m1p
@@ -11374,7 +11018,7 @@ c     Le C0 non danno i poli 1/(eta-s'), quindi per i=2 vanno spente
         double complex D1aex14px34px25m1epm2
         double complex D2aex34px14x25pem1m2p
         double complex D3aex34px14x25pem1m2p
-        
+
         double complex C1apx35x12m1pm2
 
         double complex C1apx35x12m2pm1
@@ -11389,7 +11033,7 @@ c     Le C0 non danno i poli 1/(eta-s'), quindi per i=2 vanno spente
         double complex D1aex12px23ex45em1m2p
         double complex D3aex12px23ex45em1m2p
 
-        
+
         B0aeem1 = (0d0,0d0)
 	B0aeem2 = (0d0,0d0)
 	B0ax12m1m2 = (0d0,0d0)
@@ -11399,7 +11043,7 @@ c     Le C0 non danno i poli 1/(eta-s'), quindi per i=2 vanno spente
 	C0aex15x34m2em1 = (0d0,0d0)
 	B0ax34m1m2 = (0d0,0d0)
 	C0aex25x34m1em2 = (0d0,0d0)
-        
+
         re =(1.d0,0.d0)
 
         e2 = 4.d0*pi*alpha
@@ -11421,12 +11065,12 @@ c     Le C0 non danno i poli 1/(eta-s'), quindi per i=2 vanno spente
 	p1p4 = dot(p1,p4)
 	kp1  = dot(p1,q)
 	p2p3 = dot(p2,p3)
-	p2p4 = dot(p2,p4) 
+	p2p4 = dot(p2,p4)
 	kp2  = dot(p2,q)
 	kp3 = dot(p3,q)
 	p3p4 = dot(p3,p4)
 	kp4  = dot(p4,q)
-					
+
 	x12  = 2d0*ame2+2.d0*p1p2
 	x13  = ame2+ampi2-2.d0*p1p3
 	x14  = ame2+ampi2-2.d0*p1p4
@@ -11448,15 +11092,15 @@ c     Le C0 non danno i poli 1/(eta-s'), quindi per i=2 vanno spente
 	ffpiis=(1.d0,0.d0)
 	ffpiis2=1.d0
 	if(iffpi.gt.0) then
-		call ffpi(2.d0*(ame**2+p1p2),ffpifs,ffpifs2) 
+		call ffpi(2.d0*(ame**2+p1p2),ffpifs,ffpifs2)
 		call ffpi(2.d0*(ampi**2+p3p4),ffpiis,ffpiis2)
-	         
-	endif	
 
-******ALPHA RUNNING	
+	endif
+
+******ALPHA RUNNING
 	ffpiis=ffpiis*vpolc(2.d0*(ampi**2+p3p4))
 	ffpiis2=ffpiis*CONJG(ffpiis)
-	
+
 	ffpifs=ffpifs*vpolc(2.d0*(ame**2+p1p2))
 	ffpifs2=ffpifs*CONJG(ffpifs)
 ****************
@@ -11468,13 +11112,13 @@ c     Le C0 non danno i poli 1/(eta-s'), quindi per i=2 vanno spente
         call B0_cll(B0aeem2,c1*ame2,c1*ame2,c1*m22)
 
         call B0_cll(B0ax12m1m2,c1*x12,c1*m12,c1*m22)
-        
+
         call B0_cll(B0ax15em1,c1*x15,c1*ame2,c1*m12)
 
         call B0_cll(B0ax25em2,c1*x25,c1*ame2,c1*m22)
 
         call B0_cll(B0ax34m1m2,c1*x34,c1*m12,c1*m22)
-        
+
         call C0_cll(C0aeex12m1em2,c1*ame2,c1*ame2,c1*x12,
      >       c1*m12,c1*ame2,c1*m22)
 
@@ -11487,7 +11131,7 @@ c     Le C0 non danno i poli 1/(eta-s'), quindi per i=2 vanno spente
         call C0_cll(C0ax15ex34m1em2,c1*x15,c1*ame2,c1*x34,
      >       c1*m12,c1*ame2,c1*m22)
 
-        
+
 #endif
 
         call Dij_d(-p1,-q,+p2-q,me2*re,m12,me2*re,m22,D0md,Dimd,Dijmd)
@@ -11501,11 +11145,11 @@ c     Le C0 non danno i poli 1/(eta-s'), quindi per i=2 vanno spente
        D13aex15ex250x34em1em2  = Dijmd(4)
        D23aex15ex250x34em1em2  = Dijmd(6)
        D33aex15ex250x34em1em2  = Dijmd(7)
-       
+
 !!!!! QUI NON BISOGNA PIÙ MOLTIPLICARE ESPLICITAMENTE PER NESSUN FF IL VIRTUALE !!!!!!!!!
-!!!!!            VIENE IN MODO NATURALE DALL'INTEGRAZIONE DI LOOP               !!!!!!!!!  
-!!!!!                   IL BORN INVECE VA TENUTO ESPLICITO                      !!!!!!!!! 
-       
+!!!!!            VIENE IN MODO NATURALE DALL'INTEGRAZIONE DI LOOP               !!!!!!!!!
+!!!!!                   IL BORN INVECE VA TENUTO ESPLICITO                      !!!!!!!!!
+
 ********QUARTIC VERTEX
        virtual = (0.d0,0.d0)
 **************** CROSSATO CON BORN ISR
@@ -11516,7 +11160,7 @@ c     Le C0 non danno i poli 1/(eta-s'), quindi per i=2 vanno spente
 	virtual=elmat1*CONJG(ffpiis)
 
 ****************CROSSATO CON BORN FSR
-	
+
 	include 'pipirad/gvmd/ifitriang_fsr.f'
 **************************
 	virtual=virtual+elmat2*CONJG(ffpifs)
@@ -11553,7 +11197,7 @@ c     Le C0 non danno i poli 1/(eta-s'), quindi per i=2 vanno spente
 
 #endif
 
-!!!!!!!!Diag 1        
+!!!!!!!!Diag 1
         call Di_d(-p1,-p1+p3,p2,me2*re,m12,mp2*re,m22,D0md,Dimd)
 
         D0aepx45ex13x12em1pm2  = D0md
@@ -11589,7 +11233,7 @@ c     Le C0 non danno i poli 1/(eta-s'), quindi per i=2 vanno spente
 
 !!!!!!Diag 4
         call Di_d(-p1,p2,p2-p4,me2*re,m12,m22,mp2*re,D0md,Dimd)
-        
+
         D0aex12px24ex35em1m2p = D0md
         D1aex12px24ex35em1m2p = Dimd(1)
         D3aex12px24ex35em1m2p = Dimd(3)
@@ -11611,7 +11255,7 @@ c     Le C0 non danno i poli 1/(eta-s'), quindi per i=2 vanno spente
         D1aex23px34px15m2epm1 = Dimd(1)
 
 !!!!!!Diag 6
-        
+
         call Di_d(-p1+q,p2,p2-p4,me2*re,m12,m22,mp2*re,D0md,Dimd)
         D0ax15x34px24epem1m2p = D0md
         D1ax15x34px24epem1m2p = Dimd(1)
@@ -11621,7 +11265,7 @@ c     Le C0 non danno i poli 1/(eta-s'), quindi per i=2 vanno spente
         D1aex24px34px15m2epm1 = Dimd(1)
 
 !!!!!!Diag 7
-        
+
         call Di_d(p1,-p2+q,p1-p3,me2*re,m12,m22,mp2*re,D0md,Dimd)
         D0aex34px13x25pem1m2p = D0md
         D2aex34px13x25pem1m2p = Dimd(2)
@@ -11668,9 +11312,9 @@ c     Le C0 non danno i poli 1/(eta-s'), quindi per i=2 vanno spente
 	virtual=virtual+elmat1*CONJG(ffpiis)
 
 
-        
+
 ****************CROSSATO CON BORN FSR
-	
+
 	include 'pipirad/gvmd/ifiboxes_fsr.f'
 **************************
         virtual = virtual + elmat2*CONJG(ffpifs)
@@ -11694,29 +11338,22 @@ c     Le C0 non danno i poli 1/(eta-s'), quindi per i=2 vanno spente
 
            include	'pipirad/gvmd/box_fsr.f'
            virtual=virtual+elmat2*CONJG(ffpifs)
-           
+
 !           print*,'UP TO BOXES',virtual*4.d0*e6*alpha/(2d0*pi)
         endif
 
-        
+
 !        virtual = virtual*4.d0*e6*alpha/(2.d0*pi)
 !        return
 **************PENT  *******************
 !!!!!!!!!!DIAGRAMS 1-4 IFI_PENT!!!!!!!!!
-                
-*--------------------------------------------------------------------------------------------*        
+
+*--------------------------------------------------------------------------------------------*
 !!!!!!!!!!HERE WE CALL VirtualIFI_Pent TO GET THE AMPLITUDE WITH M1=M2=0!!!!!!!!!!!!!!!!!!!!!!
 !!!!!!!!!!THEN WE CALL TWICE VirtualIFI_ij_Pent WHERE WE EVALUATE DIAGRAMS!!!!!!!!!!!!!!!!!!!!
-!!!!!!!!!!1 AND 3 OF IFI_PENT WITH THE FIRST CALL AND 2-4 WITH THE SECOND!!!!!!!!!!!!!!!!!!!!!        
+!!!!!!!!!!1 AND 3 OF IFI_PENT WITH THE FIRST CALL AND 2-4 WITH THE SECOND!!!!!!!!!!!!!!!!!!!!!
 *--------------------------------------------------------------------------------------------*
-        
-c$$$        if((abs(m12).le.1d-17).and.(abs(m22).le.1d-17)) then
-c$$$           indexnores=1
-c$$$!!!!  CON LA COMMON QUI SOPRA CHIAMO LE ROUTINE CHE HO GIÀ PER I PIONI FATTORIZZATI (M1=M2=0) MA ESCLUDENDO DAL CALCOLO LA MOLTIPLICAZIONE ESPLICITA DEL FF DEL VIRTUALE, CHE NON CI DEVE ESSERE NEL GVMD E RITORNA UN VALORE COMPLEX
-c$$$           call VirtualIFI_Pent(p1,p2,p3,p4,q,virtualpent,qph)
-c$$$           virtual=virtual+virtualpent/(4.d0*e6*alpha/(2.d0*pi))
-c$$$           indexnores=0
-c$$$        else
+
 !           compttens=0
            call VirtualIFI_ij_Pent(p1,p2,p3,p4,q,m12,m22
      >          ,virtualpent,qph,1)
@@ -11726,14 +11363,14 @@ c$$$        else
            call VirtualIFI_ij_Pent(p1,p2,p3,p4,q,m12,m22
      >          ,virtualpent,qph,2)
            virtual=virtual+virtualpent
-           
+
 c$$$        endif
         virtual=4d0*virtual*e6*alpha/(2d0*pi)
 
 	end
 
       subroutine VirtualIFI_ij_Pent(p1,p2,p3,p4,q,m12,m22
-     >     ,virtual,qph,ind) 
+     >     ,virtual,qph,ind)
 #ifdef COLLIER
       use collier
 #endif
@@ -11758,16 +11395,16 @@ c$$$        endif
       common/loop/deltauv,lambda2,mu2dim,m2min
       common/softphotonmass/phmass
       real*8 phmass
-      
+
       external dot
       real*8 dot
-      
-      double complex vpolc,alphar
-      
-      common/ialpharunning/iarun 
-      integer iarun 	
 
-      
+      double complex vpolc,alphar
+
+      common/ialpharunning/iarun
+      integer iarun
+
+
       complex*16 D0md,re
       complex*32 rq
       complex*16 Dimd(3)
@@ -11795,11 +11432,11 @@ c$$$        endif
 *************GVMD COMMON
       common/gvmdrad/indexnores
       integer indexnores
-      
+
       common/gvmdchecks/iscoll,fscoll
       integer iscoll,fscoll
 
-      
+
       common/compotontensor/compttens
       integer compttens
 
@@ -11845,43 +11482,43 @@ c$$$        endif
       double complex E33aeex450x35x12x13ppx24m1em2pp
       double complex E34aeex450x35x12x13ppx24m1em2pp
 
-**************PENT  PAVE *******************                                                                                                                                                                                                           
-!!!!!!!!!!DIAGRAMS 3 IFI_PENT !!!!!!!!!!!!                                                                                                                                                                                                             
+**************PENT  PAVE *******************
+!!!!!!!!!!DIAGRAMS 3 IFI_PENT !!!!!!!!!!!!
 
       double complex E4ae0x24px34x15x13epx25m2eepm1
       double complex E3ae0x24px34x15x13epx25m2eepm1
       double complex E1ax150x13px34ex24x25pem2eepm1
       double complex E1ae0x24px34x15x13epx25m2eepm1
-      double complex E14ax150x13px34ex24x25pem2eepm1 
+      double complex E14ax150x13px34ex24x25pem2eepm1
       double complex E14ae0x24px34x15x13epx25m2eepm1
-      double complex E13ax150x13px34ex24x25pem2eepm1 
+      double complex E13ax150x13px34ex24x25pem2eepm1
       double complex E13ae0x24px34x15x13epx25m2eepm1
-      double complex E12ae0x24px34x15x13epx25m2eepm1 
+      double complex E12ae0x24px34x15x13epx25m2eepm1
       double complex E11ax150x13px34ex24x25pem2eepm1
       double complex E11ae0x24px34x15x13epx25m2eepm1
       double complex E0ae0x24px34x15x13epx25m2eepm1
       double complex E00ae0x24px34x15x13epx25m2eepm1
       double complex E44ae0x24px34x15x13epx25m2eepm1
       double complex E34ae0x24px34x15x13epx25m2eepm1
-      double complex E33ae0x24px34x15x13epx25m2eepm1 
+      double complex E33ae0x24px34x15x13epx25m2eepm1
 
       double complex D0apex15px24x34pm1em2
       double complex D3apex15px24x34pm1em2
       double complex D2apex15px24x34pm1em2
       double complex D1apex15px24x34pm1em2
-      
+
       double complex D0apx25epx13x34pm1em2
       double complex D2apx25epx13x34pm1em2
-      double complex D1apx25epx13x34pm1em2      
+      double complex D1apx25epx13x34pm1em2
       double complex D1appex25x34x13m1pm2e
-      
+
       double complex D1aex25ex150x34em1em2
       double complex D0a0ex34ex15x25eem2m1
       double complex D1a0ex34ex25x15eem1m2
       double complex D1a0ex34ex15x25eem2m1
-      
+
       double complex D1aepx130x24x25em1pe
-      double complex D1a0x13pex24x25eepm1      
+      double complex D1a0x13pex24x25eepm1
       double complex D1a0epx13x25x24eem1p
       double complex D0a0epx13x25x24eem1p
 
@@ -11915,12 +11552,12 @@ c$$$        endif
       p1p4 = dot(p1,p4t)
       kp1  = dot(p1,q)
       p2p3 = dot(p2,p3t)
-      p2p4 = dot(p2,p4t) 
+      p2p4 = dot(p2,p4t)
       kp2  = dot(p2,q)
       kp3 = dot(p3t,q)
       p3p4 = dot(p3t,p4t)
       kp4  = dot(p4t,q)
-      
+
       x12  = 2d0*ame2+2.d0*p1p2
       x13  = ame2+ampi2-2.d0*p1p3
       x14  = ame2+ampi2-2.d0*p1p4
@@ -11942,15 +11579,15 @@ c$$$        endif
       ffpiis=(1.d0,0.d0)
       ffpiis2=1.d0
       if(iffpi.gt.0) then
-         call ffpi(2.d0*(ame**2+p1p2),ffpifs,ffpifs2) 
+         call ffpi(2.d0*(ame**2+p1p2),ffpifs,ffpifs2)
          call ffpi(2.d0*(ampi**2+p3p4),ffpiis,ffpiis2)
-         
-      endif	
 
-******ALPHA RUNNING	
+      endif
+
+******ALPHA RUNNING
       ffpiis=ffpiis*vpolc(2.d0*(ampi**2+p3p4))
       ffpiis2=ffpiis*CONJG(ffpiis)
-      
+
       ffpifs=ffpifs*vpolc(2.d0*(ame**2+p1p2))
       ffpifs2=ffpifs*CONJG(ffpifs)
 ****************
@@ -11961,6 +11598,18 @@ c$$$        endif
       elseif(compttens.eq.2) then
          ep2=0.d0
       endif
+
+!     Initialisation
+      D0ap0px12x35x45m1ppm2  = 0.d0
+      D1ap0px12x35x45m1ppm2  = 0.d0
+      D1ax350x45x12ppm1ppm2  = 0.d0
+      D3ap0px12x35x45m1ppm2  = 0.d0
+      D00ap0px12x35x45m1ppm2 = 0.d0
+      D11ap0px12x35x45m1ppm2 = 0.d0
+      D12ap0px12x35x45m1ppm2 = 0.d0
+      D13ap0px12x35x45m1ppm2 = 0.d0
+      D11ax350x45x12ppm1ppm2 = 0.d0
+      D13ax350x45x12ppm1ppm2 = 0.d0
 
 !!!!!!!!!!!!!!!PENT 1(FSR)!!!!!!!!!!!!!!!!!
 
@@ -11986,7 +11635,7 @@ c$$$        endif
          E33aeep0px12x24x45x35x13m1em2pp  = Eijmd(11)
 
 !!!SE SONO COLLINEARE A FS, LE E_IJ LE VALUTO CON ROUTINE IN 4-PLA
-      
+
       elseif(fscoll.eq.1) then
         call Eij(p1,p1+p2,p3t,p3t+q,m12*re,me2*re,m22*re,mp2*re,mp2*re
      >      ,E0mq,Eimq,Eijmq)
@@ -12008,21 +11657,9 @@ c$$$        endif
          E34aeex450x35x12x13ppx24m1em2pp  = Eijmq(10)
          E33aeep0px12x24x45x35x13m1em2pp  = Eijmq(11)
       endif
-      
-c$$$      call Dij_d(p3t,p3t+q,p1+p2,m12*re,mp2*re,mp2*re,m22*re,
-c$$$     >     D0md,Dimd,Dijmd)
-c$$$      D0ap0px12x35x45m1ppm2  = D0md
-c$$$      D1ap0px12x35x45m1ppm2  = Dimd(1)
-c$$$      D1ax350x45x12ppm1ppm2  = Dimd(2)
-c$$$      D3ap0px12x35x45m1ppm2  = Dimd(3)
-c$$$      D00ap0px12x35x45m1ppm2 = Dijmd(1)
-c$$$      D11ap0px12x35x45m1ppm2 = Dijmd(2)
-c$$$      D12ap0px12x35x45m1ppm2 = Dijmd(3)
-c$$$      D13ap0px12x35x45m1ppm2 = Dijmd(4)
-c$$$      D11ax350x45x12ppm1ppm2 = Dijmd(5)
-c$$$      D13ax350x45x12ppm1ppm2 = Dijmd(6)
 
-      
+
+
       include 'pipirad/gvmd/pent1_isr.f'
 
       virtual = ep3*elmat1*CONJG(ffpiis)
@@ -12032,7 +11669,7 @@ c$$$      D13ax350x45x12ppm1ppm2 = Dijmd(6)
       if(ind.eq.2) then
          elmat2=-elmat2
       endif
-      
+
       virtual = virtual+ ep3*elmat2*CONJG(ffpifs)
 
 !!!!!!!!!!!!!!!!!PENT 3 (ISR)!!!!!!!!!!!!!!!!!
@@ -12047,13 +11684,13 @@ c$$$      D13ax350x45x12ppm1ppm2 = Dijmd(6)
 
       call C0_cll(C0appx34m2pm1,c1*mp2,c1*mp2,c1*x34,
      >     c1*m22,c1*mp2,c1*m12)
-      
-#endif      
+
+#endif
 
       if(iscoll.eq.0) then
          call Eij_d(-p1,-p1+q,-p3t,-p3t-p4t,
      >        m22*re,me2*re,me2*re,mp2*re,m12*re,E0md,Eimd,Eijmd)
-         
+
          E0ae0x24px34x15x13epx25m2eepm1   = E0md
          E1ae0x24px34x15x13epx25m2eepm1   = Eimd(1)
          E1ax150x13px34ex24x25pem2eepm1   = Eimd(2)
@@ -12068,7 +11705,7 @@ c$$$      D13ax350x45x12ppm1ppm2 = Dijmd(6)
          E13ax150x13px34ex24x25pem2eepm1  = Eijmd(7)
          E14ax150x13px34ex24x25pem2eepm1  = Eijmd(8)
          E33ae0x24px34x15x13epx25m2eepm1  = Eijmd(9)
-         E34ae0x24px34x15x13epx25m2eepm1  = Eijmd(10)     
+         E34ae0x24px34x15x13epx25m2eepm1  = Eijmd(10)
          E44ae0x24px34x15x13epx25m2eepm1  = Eijmd(11)
 
       call Di_d(-p4t,p2-p4t,p3t,mp2*re,m12*re,me2*re,m22*re,D0md,Dimd)
@@ -12086,8 +11723,8 @@ c$$$      D13ax350x45x12ppm1ppm2 = Dijmd(6)
 
 
        call Di_d(p4t,p3t+p4t,p2-q,m12*re,mp2*re,m22*re,me2*re,D0md,Dimd)
-         
-         D1appex25x34x13m1pm2e = Dimd(1)  
+
+         D1appex25x34x13m1pm2e = Dimd(1)
 
          call Di_d(-p2,-q,p1-q,me2*re,m12*re,me2*re,m22*re,D0md,Dimd)
          D1aex25ex150x34em1em2 = Dimd(1)
@@ -12126,12 +11763,12 @@ c$$$      D13ax350x45x12ppm1ppm2 = Dijmd(6)
          E13ax150x13px34ex24x25pem2eepm1  = Eijmq(7)
          E14ax150x13px34ex24x25pem2eepm1  = Eijmq(8)
          E33ae0x24px34x15x13epx25m2eepm1  = Eijmq(9)
-         E34ae0x24px34x15x13epx25m2eepm1  = Eijmq(10)     
+         E34ae0x24px34x15x13epx25m2eepm1  = Eijmq(10)
          E44ae0x24px34x15x13epx25m2eepm1  = Eijmq(11)
 
          rq= (1.q0,0.q0)
-         
-         
+
+
          call Di(-p4t,p2-p4t,p3t,mp2*rq,m12*rq,me2*rq,m22*rq,D0mq,Dimq)
          D0apex15px24x34pm1em2 = D0mq
          D1apex15px24x34pm1em2 = Dimq(1)
@@ -12145,8 +11782,8 @@ c$$$      D13ax350x45x12ppm1ppm2 = Dijmd(6)
          D1apx25epx13x34pm1em2 = Dimq(1)
 
          call Di(p4t,p3t+p4t,p2-q,m12*rq,mp2*rq,m22*rq,me2*rq,D0mq,Dimq)
-         
-         D1appex25x34x13m1pm2e = Dimq(1)  
+
+         D1appex25x34x13m1pm2e = Dimq(1)
 
          call Di(-p2,-q,p1-q,me2*rq,m12*rq,me2*rq,m22*rq,D0mq,Dimq)
          D1aex25ex150x34em1em2 = Dimq(1)
@@ -12166,30 +11803,30 @@ c$$$      D13ax350x45x12ppm1ppm2 = Dijmd(6)
          D1a0x13pex24x25eepm1 =Dimq(1)
       endif
 
-      
+
       include 'pipirad/gvmd/pent3_isr.f'
-      
+
       if(ind.eq.2) then
          elmat1=-elmat1
       endif
       virtual =  virtual+ ep2*elmat1*CONJG(ffpiis)
-      
+
       include 'pipirad/gvmd/pent3_fsr.f'
 
       virtual = virtual+ ep2*elmat2*CONJG(ffpifs)
 
       end
 
-      
-!===================================================!                                                                                                                     
-!       ROUTINE FOR FULL GVMD IFI IN \PI\PI\GAMMA   !                                                                                                               
+
+!===================================================!
+!       ROUTINE FOR FULL GVMD IFI IN \PI\PI\GAMMA   !
 !===================================================!
 
       subroutine virtualIFI_GVMD(p1,p2,p3,p4,q,emtx,qph)
       implicit double precision (b-i,v)
       character*2 fs
       common/finalstate/fs
-     
+
       double precision p1(0:3),p2(0:3),p3(0:3),p4(0:3),q(0:3)
       double precision qph(40,0:3)
       double complex virtual,virtual1,bornc
@@ -12220,13 +11857,13 @@ c$$$      D13ax350x45x12ppm1ppm2 = Dijmd(6)
       double precision ffpiis2
       double complex ffpifs
       double precision ffpifs2
-      
 
-      
+
+
       common/compotontensor/compttens
       integer compttens
-      
-      
+
+
       virtual   =  (0.d0,0.d0)
       virtualq  =  (0.d0,0.d0)
       if(iffpi.eq.2) then
@@ -12235,7 +11872,7 @@ c$$$      D13ax350x45x12ppm1ppm2 = Dijmd(6)
          call virtualIFI_ij_GVMD(p1,p2,p3,p4,m12,m22,q,
      >        virtual,qph)
 !!!!! GIÀ DEFINITI COSÌ NEL FF,OSSIA A_N/CT
-         im=(0.d0,1.d0)           
+         im=(0.d0,1.d0)
 
 !         virtual=(0.d0,0.d0)
          do i=1,nres
@@ -12250,33 +11887,17 @@ c$$$      D13ax350x45x12ppm1ppm2 = Dijmd(6)
             virtual = virtual -a_n(i)*gvmdij
 
 !!!!!!!!!COMPT TENS
-c$$$            if(compttens.ne.0) then
-c$$$               m12 = (0.d0,0.d0)
-c$$$               m22 = (0.d0,0.d0)
-c$$$
-c$$$               call virtualIFI_ij_GVMD(p1,p2,p3,p4,m12,m22,q,
-c$$$     >              gvmdij,qph)
-c$$$
-c$$$               if(compttens.eq.1) then
-c$$$                  eta=dot(p3+p4,p3+p4)
-c$$$                  gvmdij=gvmdij*(-1.d0*eta/(lv2(i)-eta))
-c$$$               elseif(compttens.eq.2) then
-c$$$                  eta=dot(p1+p2,p1+p2)
-c$$$                  gvmdij=gvmdij*(-1.d0*eta/(lv2(i)-eta))
-c$$$               endif
-c$$$               virtual=virtual+a_n(i)*gvmdij
-c$$$            endif
 
          enddo
-         
+
          do i=1,nres
             do j=1,nres
-               
+
                m12 = lv2(i)
                m22 = lv2(j)
                call virtualIFI_ij_GVMD(p1,p2,p3,p4,m12,m22,q,
      >              gvmdij,qph)
-               
+
                virtual = virtual + a_n(i)*a_n(j)*gvmdij
             enddo
          enddo
@@ -12289,7 +11910,7 @@ c$$$            endif
 
       return
       end
-	
+
 *-------------------------------------------------------------------------------
 
 
@@ -12710,11 +12331,11 @@ c            cts=2.d0*dphi/16.d0/pi/pi*alpha*4.d0*pi
 ! endif
 
 !!! (2)
-!     immax=(sqrt(s)-sqrt(lambda2))**2
-!     imbc=MC_1D(box_only_BC_mc,s,t,u,0d0,spmin,
-!     .            immax,xi)
-!     imbc=(-2d0)/pi*imbc*imffs
-
+!            immax=(sqrt(s)-sqrt(lambda2))**2
+!            imbc=MC_1D(box_only_BC_mc,s,t,u,0d0,spmin,
+!     .           immax,xi)
+!            imbc=(-2d0)/pi*imbc*imffs
+            imbc=0.d0
                   !!! (4)
             imir=-2d0/pi*imffs*
      .           boxdm_moretti_lambda(p1,p2,p3,p4,s,t,u,lambda2)
@@ -12727,6 +12348,7 @@ c            cts=2.d0*dphi/16.d0/pi/pi*alpha*4.d0*pi
 
             imboxpp=impp
             imboxpd=imff+imbc+imir
+
             imboxdd = imdd
 
 ******************CHECK OK****************
@@ -12749,12 +12371,6 @@ c            cts=2.d0*dphi/16.d0/pi/pi*alpha*4.d0*pi
                CTpi_disp=CTpi_disp*dconjg(ffi)/ff2
                cts = cts+CTpi_disp
             endif
-c$$$  print*,impp,imdd
-c$$$  print*,imff,imbc,imir
-c$$$  print*,deltauv,lambda2,mu2dim
-c$$$  print*,redd,reboxpp,reboxpd
-c$$$  print*,rebox,imbox
-c$$$  print*,imir,imdd
 
 !     virtual = virtual+FSR_disp
 ccccccccc In my convention, virtual is the correction divided by the born. So I have to multiply by e^2
@@ -12785,132 +12401,11 @@ ccccccccc for the coupling of the amplitude and divide by the loop factor 16pi^2
       return
       END
 
-      function boxdm_loopt_integrand(s,t,u,lambda2)
-      implicit none
-      real*8 boxdm_loopt_integrand
-      real*8 s,t,u,lambda2
-      real*8 C1,C2
-      real*8 ame,ammu,convfac,alpha,pi,ampi
-      common/parameters/ame,ammu,convfac,alpha,pi
-      common/hparam/ampi
-      real*8 mp2,me2
-
-      real*8 I1lt,I2lt
-      external I1lt
-      external I2lt
-      real*8 I1,I2
-
-      real*8 k,lognum,logden,logd0
-
-      mp2=ampi**2
-      me2=ame**2
-
-      C1=4d0*s*(me2+mp2-t)*(me2*(2d0*mp2-t+u-lambda2)
-     . +2d0*mp2**2-2d0*mp2*t+t*(t-u+lambda2))
-      C1=C1/(4d0*mp2*s-s**2+(t-u)**2)
-
-      C2=-4d0*s*(me2-t)*(me2+mp2-t)
-      C2=C2/(4d0*mp2*s-s**2+(t-u)**2)
-
-      I1=I1lt(s,t,lambda2)
-      I2=I2lt(s,t,lambda2)
-
-      boxdm_loopt_integrand=I1*C1+I2*C2
-      return
-      end
-
-      function I1lt(s,t,lambda2)      ! int ds'/s' Im(D0)
-      implicit none
-      real*8 s,t,lambda2,lambda
-      real*8 I1lt
-      real*8 logs
-      real*8 ame,ammu,convfac,alpha,pi,ampi
-      common/parameters/ame,ammu,convfac,alpha,pi
-      common/hparam/ampi
-      real*8 mp2,me2
-      real*8 betap2
-      real*8 f,lognum,logden,logd0,k
-      mp2=ampi**2
-      me2=ame**2
-      betap2=1d0-4d0*mp2/s
-
-      lambda=sqrt(lambda2)
-      f = (mp2-me2-t)**2 - 4.d0*me2*t
-      logs=log(lambda/sqrt(s))+log(1d0)
-     .    -log(betap2*s/(4d0*mp2))
 
 
-      k = me2*me2 + (mp2-t)**2 - 2d0*me2*(mp2+t)
-      lognum= me2+mp2-t+sqrt(k)
-      logden= me2+mp2-t-sqrt(k)
-      logd0=0.5d0*log(lognum/(logden))
-
-      I1lt=-2d0*pi/(sqrt(f)*s)*logs*logd0
-
-      return
-      end
 
 
-      function I2lt(s,t,lambda2)      ! int ds' Im(D0)
-      implicit none
-      real*8 s,t,lambda2,lambda
-      real*8 I2lt
-      real*8 logs
-      real*8 ame,ammu,convfac,alpha,pi,ampi
-      common/parameters/ame,ammu,convfac,alpha,pi
-      common/hparam/ampi
-      real*8 mp2,me2
-      real*8 betap2
-      real*8 f,lognum,logden,logd0,k
-      mp2=ampi**2
-      me2=ame**2
 
-      betap2=1d0-4d0*mp2/s
-
-      lambda=sqrt(lambda2)
-      f = (mp2-me2-t)**2 - 4.d0*me2*t
-      logs=log(lambda/sqrt(s))+log((1d0)/betap2)
-      k = me2*me2 + (mp2-t)**2 - 2d0*me2*(mp2+t)
-      lognum= me2+mp2-t+sqrt(k)
-      logden= me2+mp2-t-sqrt(k)
-      logd0=0.5d0*log(lognum/(logden))
-
-      I2lt=-2d0*pi/(sqrt(f))*logs*logd0
-
-      return
-      end
-
-      function MC_1D(func,s,t,u,y2,min,max,xi)
-      implicit none
-      real*8 func
-      external func
-      real*8 s,t,u,y2,x2
-      real*8 min,max,xi
-      real*8 MC_1D
-      real*8 funci
-
-      x2 = min + xi*(max-min)
-
-      funci = func(s,t,u,x2,y2)*(max-min)
-      MC_1D=funci
-      return
-      end
-
-      function MC_1D_c(func,s,t,u,y2,min,max,xi)
-      implicit none
-      complex*16 func
-      external func
-      real*8 s,t,u,y2,x2
-      real*8 min,max,xi
-      complex*16 MC_1D_C
-      complex*16 funci
-
-      x2 = min + xi*(max-min)
-
-      funci = func(s,t,u,x2,y2)*(max-min)
-      MC_1D_C=funci
-      return
-      end
 
       function mc_2d(func,s,t,u,min1,max1,min2,max2,xi,csi)
       implicit none
@@ -13148,27 +12643,6 @@ c      endif
       return
       end
 
-      function box_only_BC_mc(s,t,u,x2,y2)
-      implicit none
-      real*8 box_only_BC_mc
-      real*8 s,t,u,x2,y2
-
-      real*8 BoxDM_nod0
-      external BoxDM_nod0
-
-      external ffpi
-      real*8 ff2p
-      complex*16 ffp
-
-      real*8 Boxsubt,boxsubu
-
-      boxsubt=BoxDM_nod0(s,t,u,x2,0d0)
-      boxsubu=-BoxDM_nod0(s,u,t,x2,0d0)
-
-      box_only_BC_mc=(boxsubt+boxsubu)/x2
-
-      return
-      End
 
       function BoxDM(s,t,u,x2,y2)
 
@@ -13268,93 +12742,6 @@ c$$$     >     ,d0eeppstxeyp
       end
 
 
-      function BoxDM_nod0(s,t,u,x2,y2)
-
-#ifdef COLLIER
-      use collier
-#endif
-
-      implicit none
-      real*8 s,t,u,x2,y2
-      complex*16 B0ppy,B0pxp,B0sxy
-      complex*16 C0eptexp,C0epteyp,C0eesxey,C0ppsxpy
-      complex*16 d0eeppstxeyp
-      real*8 deltauv,lambda2,mu2dim,m2min
-      common/loop/deltauv,lambda2,mu2dim,m2min
-      real*8 ame,ammu,convfac,alpha,pi,ampi
-      common/parameters/ame,ammu,convfac,alpha,pi
-      common/hparam/ampi
-
-      complex*16 BoxDM,C0eptepy,BoxDIR
-      real*8 BoxDM_nod0
-      real*8 me2,mp2
-
-      double complex c1
-      parameter (c1 = (1.d0,0.d0))
-
-#ifdef LOOPTOOLS
-#include "looptools.h"
-      call clearcache
-      me2=ame**2
-      mp2=ampi**2
-
-      B0ppy=B0(mp2,mp2,y2)
-      B0pxp=B0(mp2,x2,mp2)
-      B0sxy=B0(s,x2,y2)
-
-      C0eptexp=C0i(cc0,me2,mp2,t,me2,x2,mp2)
-      C0epteyp=C0i(cc0,me2,mp2,t,me2,y2,mp2)
-      C0eesxey=C0i(cc0,me2,me2,s,x2,me2,y2)
-      C0ppsxpy=C0i(cc0,mp2,mp2,s,x2,mp2,y2)
-#endif
-
-#ifdef COLLIER
-      call InitEvent_cll(1)
-      me2=ame**2
-      mp2=ampi**2
-
-      call B0_cll(B0ppy,c1*mp2,c1*mp2,c1*y2)
-      call B0_cll(B0pxp,c1*mp2,c1*x2,c1*mp2)
-      call B0_cll(B0sxy,c1*s,c1*x2,c1*y2)
-
-      call C0_cll(C0eptexp,c1*me2,c1*mp2,c1*t,c1*me2,c1*x2,c1*mp2)
-      call C0_cll(C0epteyp,c1*me2,c1*mp2,c1*t,c1*me2,c1*y2,c1*mp2)
-      call C0_cll(C0eesxey,c1*me2,c1*me2,c1*s,c1*x2,c1*me2,c1*y2)
-      call C0_cll(C0ppsxpy,c1*mp2,c1*mp2,c1*s,c1*x2,c1*mp2,c1*y2)
-#endif
-
-      d0eeppstxeyp=(0d0,0d0)
-      BoxDM = -((s*2d0*(C0eptexp*(ame**2 - t*1d0)*
-     &         (ame**2 + ampi**2 - t*1d0)*2d0 +
-     &        C0epteyp*(ame**2 - t*1d0)*
-     &         (ame**2 + ampi**2 - t*1d0)*2d0 -
-     &        C0eesxey*2d0*
-     &         (t*(t - u*1d0) + ampi**4*2d0 - ampi**2*t*2d0 +
-     &           ame**2*(u - t*1d0 + ampi**2*2d0)) -
-     &        d0eeppstxeyp*(ame**2 + ampi**2 - t*1d0)*2d0*
-     &         (t*(t + x2 + y2 - u*1d0) + ampi**4*2d0 -
-     &           ampi**2*t*2d0 +
-     &           ame**2*(u - t*1d0 - x2*1d0 - y2*1d0 +
-     &              ampi**2*2d0)) +
-     &        ((ampi**4 + ame**2*(t + u) - ame**4*1d0 -
-     &             t*u*1d0)*(B0ppy + B0pxp - B0sxy*2d0))/
-     &         (-(s*1d0) + ampi**2*4d0) -
-     &        (C0ppsxpy*1d0*
-     &           (t*(u*(x2 + y2) - s**2*1d0 - s*t*3d0) +
-     &             ampi**2*t*2d0*(s*5d0 + t*8d0) +
-     &             ame**4*
-     &              (x2 + y2 - s*3d0 + ampi**2*1.6d1) +
-     &             ampi**4*
-     &              (s - x2*1d0 - y2*1d0 - t*1.6d1) +
-     &             ame**2*
-     &              (s**2 - (t + u)*(x2 + y2)*1d0 +
-     &                s*t*6d0 + ampi**4*1.6d1 -
-     &                ampi**2*2d0*(s*5d0 + t*1.6d1))))/
-     &         (-(s*1d0) + ampi**2*4d0)))/
-     &    (-(s**2*1d0) + (t - u*1d0)**2 + ampi**2*s*4d0))
-      BoxDM_nod0=aimag(boxdm)
-      return
-      end
 
       function BoxDIR(s,t,u,x2,y2)
 
@@ -13396,683 +12783,18 @@ c$$$     >     ,d0eeppstxeyp
 
 
 
-      function I1col(s,t,lambda2)      ! int ds'/s' Im(D0)
-      implicit none
-      real*8 s,t,lambda2,lambda
-      real*8 I1col
-      real*8 logs,logs2
 
-      real*8 ame,ammu,convfac,alpha,pi,ampi
-      common/parameters/ame,ammu,convfac,alpha,pi
-      common/hparam/ampi
-      real*8 mp2,me2
-      real*8 betap2
-      real*8 f,lognum,logden,logd0,k
-      mp2=ampi**2
-      me2=ame**2
-      betap2=1d0-4d0*mp2/s
 
-      lambda=sqrt(lambda2)
-      f = (mp2-me2-t)**2 - 4.d0*me2*t
-      logs=log(lambda/sqrt(s))+log(1d0+sqrt(-s*t/f))
-     .    -log(betap2*s/(4d0*mp2))
 
-      k = me2*me2 + (mp2-t)**2 - 2d0*me2*(mp2+t)
-      ! lognum= me2+mp2-t+sqrt(k)
-      ! logden= me2+mp2-t-sqrt(k)
-      logs=logs*log((mp2-t)/s)
 
-      logs2=log(lambda/sqrt(s))+log(2d0)
-     .    -log(betap2*s/(4d0*mp2))
 
-      logs2=logs2*log(s/(ame*ampi))
 
-      I1col=-2d0*pi/(sqrt(f)*s)*(logs+logs2)
 
 
-      return
-      end
 
-      function I2col(s,t,lambda2)      ! int ds'/s' Im(D0)
-      implicit none
-      real*8 s,t,lambda2,lambda
-      real*8 I2col
-      real*8 logs,logs2
 
-      real*8 ame,ammu,convfac,alpha,pi,ampi
-      common/parameters/ame,ammu,convfac,alpha,pi
-      common/hparam/ampi
-      real*8 mp2,me2
-      real*8 betap2
-      real*8 f,lognum,logden,logd0,k
-      mp2=ampi**2
-      me2=ame**2
-      betap2=1d0-4d0*mp2/s
 
-      lambda=sqrt(lambda2)
-      f = (mp2-me2-t)**2 - 4.d0*me2*t
-      logs=log(lambda/sqrt(s))+log(1d0+sqrt(-s*t/f))
-     .    -log(betap2)
 
-      ! k = me2*me2 + (mp2-t)**2 - 2d0*me2*(mp2+t)
-      lognum= me2+mp2-t+sqrt(k)
-      ! logden= me2+mp2-t-sqrt(k)
-      logs=logs*log(lognum/s)
-
-      logs2=log(lambda/sqrt(s))+log(2d0)
-     .    -log(betap2)
-
-      logs2=logs2*log(s/(ame*ampi))
-
-      I2col=-2d0*pi/(sqrt(f))*(logs+logs2)
-
-
-      return
-      end
-
-      function boxdm_col_integrand(s,t,u,lambda2)
-      implicit none
-      real*8 boxdm_col_integrand
-      real*8 s,t,u,lambda2
-      real*8 C1,C2
-
-      real*8 ame,ammu,convfac,alpha,pi,ampi
-      common/parameters/ame,ammu,convfac,alpha,pi
-      common/hparam/ampi
-      real*8 mp2,me2
-
-      real*8 I1col,I2col
-      external I1col
-      external I2col
-      real*8 I1,I2
-
-      mp2=ampi**2
-      me2=ame**2
-
-
-      C1=4d0*s*(me2+mp2-t)*(me2*(2d0*mp2-t+u-lambda2)
-     . +2d0*mp2**2-2d0*mp2*t+t*(t-u+lambda2))
-      C1=C1/(4d0*mp2*s-s**2+(t-u)**2)
-
-      C2=-4d0*s*(me2-t)*(me2+mp2-t)
-      C2=C2/(4d0*mp2*s-s**2+(t-u)**2)
-
-      I1=I1col(s,t,lambda2)
-      I2=I2col(s,t,lambda2)
-
-      boxdm_col_integrand=I1*C1+I2*C2
-      return
-      end
-
-
-      function boxdm_col_tot(s,t,u,lambda2)
-      implicit none
-      real*8 boxdm_col_tot
-      real*8 s,t,u,lambda2
-      real*8 C1,C2
-
-      real*8 ame,ammu,convfac,alpha,pi,ampi
-      common/parameters/ame,ammu,convfac,alpha,pi
-      common/hparam/ampi
-      real*8 mp2,me2
-
-      real*8 I1col,I2col
-      external I1col
-      external I2col
-      real*8 I1,I2
-
-      real*8 k,lognum,logden,logd0,betap
-      real*8 I1t,I1u,I2t,I2u,It,Iu,C1t,C1u,C2t,C2u
-      real*8 Ce,cC,cp
-
-      mp2=ampi**2
-      me2=ame**2
-
-      betap=sqrt(1d0-4d0*mp2/s)
-
-      Ce=s*(u-t)*pi/(s)*log(ame**2/s)
-      Cp=(2d0*mp2-s)*(t-u)*pi/(s*betap)*log((1d0-betap)/(1d0+betap))
-      CC=(Ce+Cp)*log(1d0-betap**2)*4d0*s/(4d0*mp2*s-s**2+(t-u)**2)
-
-      C1t=4d0*s*(me2+mp2-t)*(me2*(2d0*mp2-t+u-lambda2)
-     . +2d0*mp2**2-2d0*mp2*t+t*(t-u+lambda2))
-      C1t=C1t/(4d0*mp2*s-s**2+(t-u)**2)
-
-      C2t=-4d0*s*(me2-t)*(me2+mp2-t)
-      C2t=C2t/(4d0*mp2*s-s**2+(t-u)**2)
-
-      I1t=I1col(s,t,lambda2)
-      I2t=I2col(s,t,lambda2)
-
-      It=I1t*C1t+I2t*C2t
-
-      C1u=4d0*s*(me2+mp2-u)*(me2*(2d0*mp2-u+t-lambda2)
-     . +2d0*mp2**2-2d0*mp2*u+u*(u-t+lambda2))
-      C1u=C1u/(4d0*mp2*s-s**2+(t-u)**2)
-
-      C2u=-4d0*s*(me2-u)*(me2+mp2-u)
-      C2u=C2u/(4d0*mp2*s-s**2+(t-u)**2)
-
-      I1u=I1col(s,u,lambda2)
-      I2u=I2col(s,u,lambda2)
-
-      Iu=I1u*C1u+I2u*C2u
-      boxdm_col_tot=-Cc+It-Iu
-      return
-      end
-
-
-      function I1colv2(s,t,lambda2)      ! int ds'/s' Im(D0)
-      implicit none
-      real*8 s,t,lambda2,lambda
-      real*8 I1colv2
-      real*8 logs,logs2
-
-      real*8 ame,ammu,convfac,alpha,pi,ampi
-      common/parameters/ame,ammu,convfac,alpha,pi
-      common/hparam/ampi
-      real*8 mp2,me2
-      real*8 betap2
-      real*8 f,lognum,logden,logd0,k
-      mp2=ampi**2
-      me2=ame**2
-      betap2=1d0-4d0*mp2/s
-
-      lambda=sqrt(lambda2)
-      f = (mp2-me2-t)**2 - 4.d0*me2*t
-      logs=log(lambda/sqrt(s))+log(1d0+sqrt(-s*t/f))
-     .    -log(betap2*s/(4d0*mp2))
-
-      k = me2*me2 + (mp2-t)**2 - 2d0*me2*(mp2+t)
-      lognum= me2+mp2-t+sqrt(k)
-      logden= me2+mp2-t-sqrt(k)
-      logs=logs*0.5d0*log(lognum/logden)
-
-
-      I1colv2=-2d0*pi/(sqrt(f)*s)*(logs)
-
-
-      return
-      end
-
-      function I2colv2(s,t,lambda2)      ! int ds'/s' Im(D0)
-      implicit none
-      real*8 s,t,lambda2,lambda
-      real*8 I2colv2
-      real*8 logs,logs2
-
-      real*8 ame,ammu,convfac,alpha,pi,ampi
-      common/parameters/ame,ammu,convfac,alpha,pi
-      common/hparam/ampi
-      real*8 mp2,me2
-      real*8 betap2
-      real*8 f,lognum,logden,logd0,k
-      mp2=ampi**2
-      me2=ame**2
-      betap2=1d0-4d0*mp2/s
-
-      lambda=sqrt(lambda2)
-      f = (mp2-me2-t)**2 - 4.d0*me2*t
-      logs=log(lambda/sqrt(s))+log(1d0+sqrt(-s*t/f))
-     .    -log(betap2)
-
-      k = me2*me2 + (mp2-t)**2 - 2d0*me2*(mp2+t)
-      lognum= me2+mp2-t+sqrt(k)
-      logden= me2+mp2-t-sqrt(k)
-
-      I2colv2=-2d0*pi/(sqrt(f))*logs*0.5d0*log(lognum/logden)
-
-
-      return
-      end
-
-
-      function boxdm_col_totv2(s,t,u,lambda2)
-      implicit none
-      real*8 boxdm_col_totv2
-      real*8 s,t,u,lambda2
-      real*8 C1,C2
-
-      real*8 ame,ammu,convfac,alpha,pi,ampi
-      common/parameters/ame,ammu,convfac,alpha,pi
-      common/hparam/ampi
-      real*8 mp2,me2
-
-      real*8 I1colv2,I2colv2
-      external I1colv2
-      external I2colv2
-      real*8 I1,I2
-
-      real*8 k,lognum,logden,logd0,betap
-      real*8 I1t,I1u,I2t,I2u,It,Iu,C1t,C1u,C2t,C2u
-      real*8 Ce,cC,cp
-
-      mp2=ampi**2
-      me2=ame**2
-
-      betap=sqrt(1d0-4d0*mp2/s)
-
-      Ce=s*(u-t)*pi/(s)*log(ame**2/s)
-      Cp=(2d0*mp2-s)*(t-u)*pi/(s*betap)*log((1d0-betap)/(1d0+betap))
-      CC=(Ce+Cp)*log(1d0-betap**2)*4d0*s/(4d0*mp2*s-s**2+(t-u)**2)
-
-      C1t=4d0*s*(me2+mp2-t)*(me2*(2d0*mp2-t+u-lambda2)
-     . +2d0*mp2**2-2d0*mp2*t+t*(t-u+lambda2))
-      C1t=C1t/(4d0*mp2*s-s**2+(t-u)**2)
-
-      C2t=-4d0*s*(me2-t)*(me2+mp2-t)
-      C2t=C2t/(4d0*mp2*s-s**2+(t-u)**2)
-
-      I1t=I1colv2(s,t,lambda2)
-      I2t=I2colv2(s,t,lambda2)
-
-      It=I1t*C1t+I2t*C2t
-
-      C1u=4d0*s*(me2+mp2-u)*(me2*(2d0*mp2-u+t-lambda2)
-     . +2d0*mp2**2-2d0*mp2*u+u*(u-t+lambda2))
-      C1u=C1u/(4d0*mp2*s-s**2+(t-u)**2)
-
-      C2u=-4d0*s*(me2-u)*(me2+mp2-u)
-      C2u=C2u/(4d0*mp2*s-s**2+(t-u)**2)
-
-      I1u=I1colv2(s,u,lambda2)
-      I2u=I2colv2(s,u,lambda2)
-
-      Iu=I1u*C1u+I2u*C2u
-      boxdm_col_totv2=-Cc+It-Iu
-      return
-      end
-
-
-       function im_deltapd_bern(s,z,l2) !!!!! Second part of (3.8) Colangelo
-      implicit none
-      real*8 im_deltapd_bern
-      real*8 l2,s,beta,z
-      real*8 ame,ammu,convfac,alpha,pi,ampi
-      common/parameters/ame,ammu,convfac,alpha,pi
-      common/hparam/ampi
-      real*16 mp2,me2
-      real*8 f1,f2,f3,f4,f5,f6,f60,f61,f62,f63,f7,f70,f71,f72
-      real*8 ff2
-      complex*16 ff
-      external ffpi
-
-      mp2=ampi**2
-      beta=sqrt(1d0-4d0*mp2/s)
-
-      f1= 2d0*log(4d0*l2/s)*log((1d0-beta*z)/(1d0+beta*z))
-      f2=4d0*log((1d0-beta*z)/2d0)
-     .*log(1d0-beta*z+sqrt(1d0-2d0*beta*z+beta**2))
-     .-4d0*(log(1d0-beta*z))**2
-      f3=-4d0*log((1d0+beta*z)/2d0)
-     . *log(1d0+beta*z+sqrt(1d0+2d0*beta*z+beta**2))
-     . + 4d0*(log(1d0+beta*z))**2
-
-      f60=2d0*log(1-beta**2)/((1d0-z**2)*beta**2)
-      f61=z*(1d0+beta**2)*log((1d0-beta)/(1d0+beta))
-      f62=-log((1d0-beta*z)/(1d0+beta*z))
-      f63=2d0*beta*z*log((1d0-beta**2*z**2)/(1d0-beta**2))
-      f6=f60*(f61+f62+f63)
-
-      f70=-2d0*log((1d0-beta*z)/(1d0+beta*z))/(1d0-z**2)
-      f71=(2d0*z**2-1d0)*log((1d0-beta**2)/beta**2)
-      f72=2d0*log(beta)
-      f7=f70*(f71+f72)
-      im_deltapd_bern=f1+f2+f3+f6+f7
-
-      call ffpi(s,ff,ff2)
-      im_deltapd_bern=im_deltapd_bern*alpha/pi*(aimag(ff)**2)/ff2
-      return
-      end
-*
-*
-* Eq. 272 Francesco's notes
-*
-      function InonLogMoretti(a,b)
-      implicit none
-      real*8 a,b
-      real*8  InonLogMoretti
-
-      real*8 sqta,sqlog
-
-      sqta=sqrt(a)
-      sqlog= sqrt((a-a*b)/(a-b))
-      InonLogMoretti=1.d0/sqrt((b-1.d0)*(b-a))
-     +              * (log(1.d0+sqlog) -log(sqlog-1.d0))
-      return
-      end
-
-      function ILogMoretti(a,b)
-      implicit none
-      real*8 a,b
-      complex*16 ILogMoretti
-
-      real*8 sqta
-      complex*16 pref
-      real*8 z
-
-      complex*16 myli2
-      external myli2
-      complex*16 dilog1,dilog2,dilog3,dilog4,dilog5,dilog6
-      complex*16 logquadro1,logquadro2,logquadro3,logquadro4
-      complex*16 term3,term41,term4
-
-      real*8 ame,ammu,convfac,alpha,pi,ampi
-      common/parameters/ame,ammu,convfac,alpha,pi
-      common/hparam/ampi
-
-      sqta=sqrt(a)
-      ILogMoretti=1d0/(sqrt(b-a)*sqrt(b-1d0))
-
-      z=sqrt((b-a)/(b-1))
-      dilog1 = -1d0*myli2(dcmplx((1d0-1d0/sqta*z)/(1d0+z)))
-      dilog2 = +1d0*myli2(dcmplx((1d0+1d0/sqta*z)/(1d0+z)))
-      dilog3 = +1d0*myli2(dcmplx((1d0-z)/(1d0-1d0/sqta*z)))
-      dilog4 = -1d0*myli2(dcmplx((1d0-z)/(1d0+1d0/sqta*z)))
-
-      dilog5=-1d0*myli2(dcmplx(1d0-sqta/z))
-      logquadro1=-1d0/2d0*(log(sqta/z))**2
-
-      term3=2d0*(dilog5+logquadro1)
-
-      dilog6=-6d0*myli2(dcmplx(1d0/(1d0+(1d0/(sqta/z)))))
-      term41=(2d0*pi**2-3d0*log(1d0+1d0/(sqta/z))**2)
-      term4=-1d0/3d0*(dilog6+term41)
-
-      logquadro2=1d0/2d0*log((1d0-z/sqta)/(1d0-z))**2
-      logquadro3=-1d0/2d0*log((1d0+z/sqta)/(1d0-z))**2
-      logquadro4= log(b-1d0)*log((1d0+z/sqta)/(1d0-z/sqta))
-      ILogMoretti=ILogMoretti*(dilog1+dilog2+dilog3+dilog4
-     .      +term3+term4+logquadro2+logquadro3+logquadro4)
-
-      return
-      end
-*
-* Eq. 291 Francesco's notes (without changing the original terms with C0)
-*
-      real*8 function boxdm_moretti(p1,p3,p4,s,t,u)
-#ifdef COLLIER
-      use collier
-#endif
-      implicit none
-      real*8 p1(0:3),p3(0:3),p4(0:3)
-      real*8 s,t,u,lambda2
-      real*8 C1ovspt,Cspovspt,C1ovspu,Cspovspu
-
-      real*8 ame,ammu,convfac,alpha,pi,ampi
-      common/parameters/ame,ammu,convfac,alpha,pi
-      common/hparam/ampi
-      real*8 mp2,me2
-
-      real*8 Itot1ovspt,Itot1ovspu
-      real*8 Itot1ovsp_dimreg
-      external Itot1ovsp_dimreg
-      real*8 Itotspovspt,Itotspovspu
-      real*8 Itotspovsp_dimreg
-      external Itotspovsp_dimreg
-
-      real*8 k,lognum,logden,logd0,betap
-      real*8 I1t,I1u,I2t,I2u,It,Iu,C1t,C1u,C2t,C2u
-      real*8 Ce,cC,cp
-
-      real*8 I1lt, I2lt
-      external i2lt,i1lt
-      integer i
-      complex*16 D0ltd
-      double complex c1,D0eeppst0e0p
-      parameter (c1 = (1.d0,0.d0))
-      real*8 Itlt,iult
-
-      mp2=ampi**2
-      me2=ame**2
-
-      betap=sqrt(1d0-4d0*mp2/s)
-
-      Ce=s*(u-t)*pi/(s)*log(ame**2/s)
-      Cp=(2d0*mp2-s)*(t-u)*pi/(s*betap)*log((1d0-betap)/(1d0+betap))
-      CC=(Ce+Cp)*log(1d0-betap**2)*4d0*s/(4d0*mp2*s-s**2+(t-u)**2)
-
-      C1ovspt=4d0*s*(me2+mp2-t)*(me2*(2d0*mp2-t+u)
-     . +2d0*mp2**2-2d0*mp2*t+t*(t-u))
-      C1ovspt=C1ovspt/(4d0*mp2*s-s**2+(t-u)**2)
-
-      Cspovspt=-4d0*s*(me2-t)*(me2+mp2-t)
-      Cspovspt=Cspovspt/(4d0*mp2*s-s**2+(t-u)**2)
-
-      Itot1ovspt=Itot1ovsp_dimreg(p1,p3,s)
-      Itotspovspt=Itotspovsp_dimreg(p1,p3,s)
-
-
-      It=Itot1ovspt*C1ovspt+Itotspovspt*Cspovspt
-
-
-      C1ovspu=4d0*s*(me2+mp2-u)*(me2*(2d0*mp2-u+t)
-     . +2d0*mp2**2-2d0*mp2*u+u*(u-t))
-      C1ovspu=C1ovspu/(4d0*mp2*s-s**2+(t-u)**2)
-
-      Cspovspu=-4d0*s*(me2-u)*(me2+mp2-u)
-      Cspovspu=Cspovspu/(4d0*mp2*s-s**2+(t-u)**2)
-
-      Itot1ovspu=Itot1ovsp_dimreg(p1,p4,s)
-      Itotspovspu=Itotspovsp_dimreg(p1,p4,s)
-
-
-      Iu=Itot1ovspu*C1ovspu+Itotspovspu*Cspovspu
-
-      boxdm_moretti=-Cc+It-Iu
-      return
-      end
-*
-* Eq. 289 Francesco'1 notes (term proportional to 1/s')
-*
-      real*8 function Itot1ovsp_dimreg(p1,p3,s)
-      implicit none
-      real*8 p1(0:3),p3(0:3)
-      real*8 s
-      real*8 Itot_nonlog, Itot_log
-      external Itot_nonlog, Itot_log
-      real*8 A_1ovsp,gamma,B_1ovsp
-      real*8 betapi2
-      real*8 ame,ammu,convfac,alpha,pi,ampi
-      common/parameters/ame,ammu,convfac,alpha,pi
-      common/hparam/ampi
-      real*8 oneoeps,mudimreg2,eulergamma
-      common/IRdimreg/oneoeps,mudimreg2,eulergamma
-      real*8 tridot
-      external tridot
-      betapi2=1d0-4d0*ampi**2/s
-      A_1ovsp= 1.d0/8.d0/s
-      B_1ovsp= 1.d0/8.d0/s * (2d0*log(betapi2/(1.d0-betapi2))
-     +     +log(s/mudimreg2) -2.d0*log(4.d0*pi))
-      gamma= log(4.d0*pi) + eulergamma
-
-*
-      Itot1ovsp_dimreg= -oneoeps * A_1ovsp + A_1ovsp * gamma + B_1ovsp
-      Itot1ovsp_dimreg=Itot1ovsp_dimreg*Itot_nonlog(p1,p3,s)
-     .     + A_1ovsp * Itot_log(p1,p3,s)
-
-*
-      return
-      end
-*
-* Eq. 290 Francesco'1 notes (term proportional to s'/s')
-*
-      real*8 function Itotspovsp_dimreg(p1,p3,s)
-      implicit none
-      real*8 p1(0:3),p3(0:3)
-      real*8 s
-      real*8 Itot_nonlog, Itot_log
-      external Itot_nonlog, Itot_log
-      real*8 A_spovsp,gamma,B_spovsp
-      real*8 betapi2
-      real*8 ame,ammu,convfac,alpha,pi,ampi
-      common/parameters/ame,ammu,convfac,alpha,pi
-      common/hparam/ampi
-      real*8 oneoeps,mudimreg2,eulergamma
-      common/IRdimreg/oneoeps,mudimreg2,eulergamma
-      real*8 tridot
-      external tridot
-*
-*     Eq. 286 of Francesco's notes
-      betapi2=1d0-4d0*ampi**2/s
-*
-      A_spovsp= 1.d0/8.d0
-      B_spovsp= 1d0/8d0*(-2d0*log(4d0*pi )+ 2d0*log(betapi2)
-     .  +log(s/mudimreg2))
-      gamma= log(4.d0*pi) + eulergamma
-*m
-      Itotspovsp_dimreg=-oneoeps*A_spovsp + A_spovsp*gamma + B_spovsp
-      Itotspovsp_dimreg= Itotspovsp_dimreg * Itot_nonlog(p1,p3,s)
-     +                 + A_spovsp * Itot_log(p1,p3,s)
-
-      return
-      end
-*
-* Eq. 267 Francesc's notes
-*
-      real*8 function Itot_nonlog(p1,p3,s)
-      implicit none
-      real*8 p1(0:3),p3(0:3)
-      real*8 s,p10,p1z,p30,p3y,p3z
-      real*8 a1,b1,c1,a2,b2,c2
-      real*8 ame,ammu,convfac,alpha,pi,ampi
-      common/parameters/ame,ammu,convfac,alpha,pi
-      common/hparam/ampi
-      real*8 Inonlogmoretti
-      external Inonlogmoretti
-      real*8 dot,tridot
-      external dot,tridot
-      real*8 t,betae,betapi,cth
-*
-      t = dot(p1-p3,p1-p3)
-      betae=sqrt(1d0-4d0*ame**2/s)
-      betapi=sqrt(1d0-4d0*ampi**2/s)
-      cth=(t-ame**2-ampi**2+s/2d0)/(s/2d0*betae*betapi)
-      p10= sqrt(s)/2d0
-      p1z= p10*betae
-      p30= p10
-      p3y= betapi*p30*sqrt(1d0-cth**2)
-      p3z= betapi*p30*cth
-
-      a1= p10**2/(p3y**2+p3z**2)
-      b1= (p3y**2 * p10**2 + (p3z*p30 - p10*p1z)**2)
-      b1= b1/(p3y**2 * p1z**2)
-      c1= pi * p10 * (p3y**2 + p3z*(p3z-p1z))
-      c1= c1/p3y**2/p1z**2/sqrt(p3y**2+p3z**2)
-
-      a2= p10**2/p1z**2
-      b2= b1
-      c2= pi*p10*(p1z-p3z) / p3y**2 / p1z**2
-
-      !!!!!! checked that a_i are correct
-*
-      Itot_nonlog= 2.d0*c1*Inonlogmoretti(a1,b1)
-     +            +2.d0*c2*Inonlogmoretti(a2,b2)
-
-
-
-*
-      return
-      end
-*
-* Eq. 268 Francesc's notes
-*
-      real*8 function Itot_log(p1,p3,s)
-      implicit none
-      real*8 p1(0:3),p3(0:3)
-      real*8 s,p10,p1z,p30,p3y,p3z
-      real*8 a1,b1,c1,a2,b2,c2
-      real*8 ame,ammu,convfac,alpha,pi,ampi
-      common/parameters/ame,ammu,convfac,alpha,pi
-      common/hparam/ampi
-      complex*16 Ilogmoretti
-      external Ilogmoretti
-      real*8 T
-      real*8 dot
-      external dot
-      real*8 betae,betapi,cth
-*
-      t = dot(p1-p3,p1-p3)
-      betae=sqrt(1d0-4d0*ame**2/s)
-      betapi=sqrt(1d0-4d0*ampi**2/s)
-      cth=(t-ame**2-ampi**2+s/2d0)/(s/2d0*betae*betapi)
-      p10= sqrt(s)/2d0
-      p1z= p10*betae
-      p30= p10
-      p3y= betapi*p30*sqrt(1d0-cth**2)
-      p3z= betapi*p30*cth
-
-      a1= p30**2/(p3y**2+p3z**2)
-      b1= (p3y**2 * p10**2 + (p3z*p30 - p10*p1z)**2)
-      b1= b1/(p3y**2 * p1z**2)
-      c1= pi * p10 * (p3y**2 + p3z*(p3z-p1z))
-      c1= c1/p3y**2/p1z**2/sqrt(p3y**2+p3z**2)
-
-      a2= p10**2/p1z**2
-      b2= b1
-      c2= pi*p10*(p1z-p3z) / p3y**2 / p1z**2
-*
-      Itot_log= 2.d0*c1*dble(Ilogmoretti(a1,b1))
-     +         +2.d0*c2*dble(Ilogmoretti(a2,b2))
-*
-      return
-      end
-*
-      function boxdm_lt_tot(s,t,u,lambda2)
-      implicit none
-      real*8 boxdm_lt_tot
-      real*8 s,t,u,lambda2
-      real*8 C1,C2
-
-      real*8 ame,ammu,convfac,alpha,pi,ampi
-      common/parameters/ame,ammu,convfac,alpha,pi
-      common/hparam/ampi
-      real*8 mp2,me2
-
-      real*8 I1lt,I2lt
-      external I1lt
-      external I2lt
-      real*8 I1,I2
-
-      real*8 k,lognum,logden,logd0,betap
-      real*8 I1t,I1u,I2t,I2u,It,Iu,C1t,C1u,C2t,C2u
-      real*8 Ce,cC,cp
-
-      mp2=ampi**2
-      me2=ame**2
-
-      betap=sqrt(1d0-4d0*mp2/s)
-
-      Ce=s*(u-t)*pi/(s)*log(ame**2/s)
-      Cp=(2d0*mp2-s)*(t-u)*pi/(s*betap)*log((1d0-betap)/(1d0+betap))
-      CC=(Ce+Cp)*log(1d0-betap**2)*4d0*s/(4d0*mp2*s-s**2+(t-u)**2)
-
-      C1t=4d0*s*(me2+mp2-t)*(me2*(2d0*mp2-t+u-lambda2)
-     . +2d0*mp2**2-2d0*mp2*t+t*(t-u+lambda2))
-      C1t=C1t/(4d0*mp2*s-s**2+(t-u)**2)
-
-      C2t=-4d0*s*(me2-t)*(me2+mp2-t)
-      C2t=C2t/(4d0*mp2*s-s**2+(t-u)**2)
-
-      I1t=I1lt(s,t,lambda2)
-      I2t=I2lt(s,t,lambda2)
-
-      It=I1t*C1t+I2t*C2t
-
-      C1u=4d0*s*(me2+mp2-u)*(me2*(2d0*mp2-u+t-lambda2)
-     . +2d0*mp2**2-2d0*mp2*u+u*(u-t+lambda2))
-      C1u=C1u/(4d0*mp2*s-s**2+(t-u)**2)
-
-      C2u=-4d0*s*(me2-u)*(me2+mp2-u)
-      C2u=C2u/(4d0*mp2*s-s**2+(t-u)**2)
-
-      I1u=I1lt(s,u,lambda2)
-      I2u=I2lt(s,u,lambda2)
-
-      Iu=I1u*C1u+I2u*C2u
-      boxdm_lt_tot=-Cc+It-Iu
-      return
-      End
 
       !!===============================!!
       !!        DISPERSIVE FSR         !!   FPU 24.07.24
@@ -14541,19 +13263,19 @@ c$$$     >     ,d0eeppstxeyp
 
 
 
-*-----------ROUTINES TO REDUCE CI,CIJ-------------------*      
+*-----------ROUTINES TO REDUCE CI,CIJ-------------------*
       subroutine Ci_d(k1,k2,m1q,m2q,m3q,C0m,C1m,C2m)
-c     In this routine we evaluate the numerical decomposition of 
+c     In this routine we evaluate the numerical decomposition of
 C     C_i as a function of C0,B0,A0. The convention for the loop integral is
-c      
-c         1             1          {q^mu}      
-c     --------     ----------    -------------  
-c     (q^2-m1q)  ((q+k1)^2-m2q)  ((q+k2)^2-m3q) 
+c
+c         1             1          {q^mu}
+c     --------     ----------    -------------
+c     (q^2-m1q)  ((q+k1)^2-m2q)  ((q+k2)^2-m3q)
 c
 
 #ifdef COLLIER
       use collier
-#endif      
+#endif
 
       implicit none
       double precision k1(0:3),k2(0:3),k3(0:3)
@@ -14566,7 +13288,7 @@ c
       integer i
       complex*32 re,im
       complex*16 k1k1,k2k2,k1k2
-      
+
       external dotq
       real*16 dotq
 
@@ -14574,7 +13296,7 @@ c
       real*8 dot
       double complex c1
       parameter (c1 = (1.d0,0.d0))
-      
+
       external closetomassc
       complex*32 closetomassc
 
@@ -14586,18 +13308,18 @@ c
       k2k2=closetomasscd(dot(k2,k2))
       k1k2=closetomasscd(dot(k1,k2))
 
-      
+
       do i= 0,3
          p1LT(i)= k1(i)
          p2LT(i)= k2(i)-k1(i)
          p3LT(i)= k2(i)
       enddo
 
-*     
+*
       p1LT2= closetomasscd(dot(p1LT,p1LT))
       p2LT2= closetomasscd(dot(p2LT,p2LT))
       p3LT2= closetomasscd(dot(p3LT,p3LT))
-      
+
 !!!!!!!!!!!!!!!!!!!!LT non sa nulla di k1k2, lo riscrive partendo da P2LT2-m1^2-m2^2, lo faccio anche qui
 
       k1k2 = -(p2LT2-k1k1-k2k2)/2.d0
@@ -14606,9 +13328,9 @@ c
       p2C2 = p2LT2*1.D0
       p3C2 = p3LT2*1.D0
 !!!!!!!!!!!!!!!!!!!!
-      
-      
-#ifdef COLLIER      
+
+
+#ifdef COLLIER
       call C0_cll(C0m,p1C2*c1,p2C2*c1,p3C2*c1,m1q*c1,m2q*c1,m3q*c1)
 
       call B0_cll(B0AB,p1C2*c1,m1q*c1,m2q*c1)
@@ -14630,19 +13352,19 @@ c
       end
 
 
-*-----------ROUTINES TO REDUCE DI,DIJ-------------------*      
+*-----------ROUTINES TO REDUCE DI,DIJ-------------------*
       subroutine Di_d(k1,k2,k3,m1q,m2q,m3q,m4q,D0m,Dim)
-c     In this routine we evaluate the numerical decomposition of 
+c     In this routine we evaluate the numerical decomposition of
 C     D_i as a function of D0,C0,B0,A0. The convention for the loop integral is
-c      
+c
 c         1             1          {q^mu}       1
-c     --------     ----------    -------------   ------------- 
-c     (q^2-m1q)  ((q+k1)^2-m2q)  ((q+k2)^2-m3q)  ((q+k3)^2-m4q) 
+c     --------     ----------    -------------   -------------
+c     (q^2-m1q)  ((q+k1)^2-m2q)  ((q+k2)^2-m3q)  ((q+k3)^2-m4q)
 c
 
 #ifdef COLLIER
       use collier
-#endif 
+#endif
       implicit none
       double precision k1(0:3),k2(0:3),k3(0:3)
       double precision p1LT(0:3),p2LT(0:3),p3LT(0:3),p4LT(0:3)
@@ -14669,13 +13391,13 @@ c
 
       external dot
       real*8 dot
-      
+
       external closetomassc
       complex*32 closetomassc
 
       external closetomasscd
       complex*16 closetomasscd
-      
+
       re=(1.q0,0.q0)
 
       k1k1=closetomasscd(dot(k1,k1))
@@ -14689,15 +13411,15 @@ c
          p4LT(i)= -k3(i)
       enddo
 
-*     
+*
       p1LT2= closetomasscd(dot(p1LT,p1LT))
       p2LT2= closetomasscd(dot(p2LT,p2LT))
       p3LT2= closetomasscd(dot(p3LT,p3LT))
       p4LT2= closetomasscd(dot(p4LT,p4LT))
-      
+
       x12LT= closetomasscd(dot(k2,k2))
       x23LT= closetomasscd(dot(k3-k1,k3-k1))
-      
+
 !!!!!!!!!!!!!!!!!!!!LT non sa nulla di k1k2, lo riscrive partendo da P2LT2-m1^2-m2^2, lo faccio anche qui
 
       k1k2 = -(p2LT2-k1k1-k2k2)/2.d0
@@ -14713,7 +13435,7 @@ c
       x12C = x12LT*1.d0
       x23C = x23LT*1.d0
 #ifdef COLLIER
-      
+
       call D0_cll(D0m,p1C2*c1,p2C2*c1,p3C2*c1,p4C2*c1,x12C*c1,
      >     x23C*c1,m1q*c1,m2q*c1,m3q*c1,m4q*c1)
 
@@ -14729,19 +13451,19 @@ c
       include 'pipirad/decomposition5pt/Di.F'
       return
       end
-      
+
       subroutine Dij_d(k1,k2,k3,m1q,m2q,m3q,m4q,D0m,Dim,Dijm)
 
 c     In this routine we evaluate the numerical decomposition of D_ij
 C     D_i as a function of D0,C0,B0,A0. The convention for the loop integral is
-c      
+c
 c         1             1      {1,q^mu,q^muq^nu}       1
-c     --------     ----------    -------------   ------------- 
-c     (q^2-m1q)  ((q+k1)^2-m2q)  ((q+k2)^2-m3q)  ((q+k3)^2-m4q) 
+c     --------     ----------    -------------   -------------
+c     (q^2-m1q)  ((q+k1)^2-m2q)  ((q+k2)^2-m3q)  ((q+k3)^2-m4q)
 c
 #ifdef COLLIER
       use collier
-#endif 
+#endif
       implicit none
       double precision k1(0:3),k2(0:3),k3(0:3)
       double precision p1LT(0:3),p2LT(0:3),p3LT(0:3),p4LT(0:3)
@@ -14751,7 +13473,7 @@ c
       complex*16 C1ABD,C2ABD
       complex*16 C1ACD,C2ACD
       complex*16 C1BCD,C2BCD
-      
+
       complex*16 D0m
       complex*16 D1m,D2m,D3m
       complex*16 Dim(3),Dijm(7)
@@ -14763,19 +13485,19 @@ c
       complex*16 k1k1,k1k2,k1k3
       complex*16 k2k2,k2k3
       complex*16 k3k3
-      
+
       external dotq
       real*16 dotq
 
       external dot
       real*8 dot
-      
+
       external closetomassc
       complex*32 closetomassc
 
       external closetomasscd
       complex*16 closetomasscd
-      
+
       re=(1.q0,0.q0)
 
       k1k1=closetomasscd(dot(k1,k1))
@@ -14789,22 +13511,22 @@ c
          p4LT(i)= -k3(i)
       enddo
 
-*     
+*
       p1LT2= closetomasscd(dot(p1LT,p1LT))
       p2LT2= closetomasscd(dot(p2LT,p2LT))
       p3LT2= closetomasscd(dot(p3LT,p3LT))
       p4LT2= closetomasscd(dot(p4LT,p4LT))
-      
+
       x12LT= closetomasscd(dot(k2,k2))
       x23LT= closetomasscd(dot(k3-k1,k3-k1))
-      
+
 !!!!!!!!!!!!!!!!!!!!LT non sa nulla di k1k2, lo riscrive partendo da P2LT2-m1^2-m2^2, lo faccio anche qui
 
       k1k2 = -(p2LT2-k1k1-k2k2)/2.d0
       k1k3 = -(x23LT-k1k1-k3k3)/2.d0
       k2k3 = -(p3LT2-k3k3-k2k2)/2.d0
 !!!!!!!!!!!!!!!!!!!!
-!!!!!!!!!!!!!!!!!!!!Vettoriali e scalare  4 pt      
+!!!!!!!!!!!!!!!!!!!!Vettoriali e scalare  4 pt
       call Di_d(k1,k2,k3,m1q,m2q,m3q,m4q,D0m,Dim)
       D1m=Dim(1)
       D2m=Dim(2)
@@ -14818,18 +13540,18 @@ c
       include 'pipirad/decomposition5pt/Dij.F'
       return
       end
-      
-*-----------ROUTINES TO REDUCE EI,EIJ-------------------*      
+
+*-----------ROUTINES TO REDUCE EI,EIJ-------------------*
 
       subroutine Eij_d(k1,k2,k3,k4,m1q,m2q,m3q,m4q,m5q,E0m,Eim,Eijm)
 c     In this routine we evaluate the numerical decomposition of E_ij
 C     E_i and E_0 as a function of D0,C0,B0,A0. We use the package
 c     hexagon.m of https://arxiv.org/pdf/0812.2134 to get the symbolic
 c     decomposition. The convention for the loop integral is
-c      
+c
 c          1             1      {1,q^mu,q^muq^nu}       1              1
 c     --------     ----------    -------------   -------------  --------------
-c     (q^2-m1q)  ((q+k1)^2-m2q)  ((q+k2)^2-m3q)  ((q+k3)^2-m4q)  ((q+k4)^2-m5q) 
+c     (q^2-m1q)  ((q+k1)^2-m2q)  ((q+k2)^2-m3q)  ((q+k3)^2-m4q)  ((q+k4)^2-m5q)
 c
 #ifdef COLLIER
       use collier
@@ -14861,7 +13583,7 @@ c
       complex*16 C0ax34LTp3LT2p4LT2m5qm3qm4q
       complex*16 C0ax45LTp4LT2p5LT2m1qm4qm5q
       complex*16 C0ax51LTp2LT2x34LTm5qm2qm3q
-      complex*16 C0ax51LTx23LTp4LT2m5qm2qm4q      
+      complex*16 C0ax51LTx23LTp4LT2m5qm2qm4q
 
       complex*32 p1LT2,p2LT2,p3LT2,p4LT2,p5LT2
       complex*32 x12LT,x23LT,x34LT,x45LT,x51LT
@@ -14873,7 +13595,7 @@ c
       complex*32 k2k2,k2k3,k2k4
       complex*32 k3k3,k3k4
       complex*32 k4k4
-      
+
       external dotq
       real*16 dotq
 
@@ -14885,7 +13607,7 @@ c
 
       complex*16 enpi(0:0,0:0,0:0,0:0,0:0)
       complex*16 enpiuv(0:0,0:0,0:0,0:0,0:0)
-      
+
       re=(1.q0,0.q0)
 
       k1k1=closetomassc(dotq(k1,k1)*re)
@@ -14901,14 +13623,14 @@ c
          p5LT(i)= -k4(i)
       enddo
 
-*     
+*
 
       p1LT2= closetomassc(dotq(p1LT,p1LT)*re)
       p2LT2= closetomassc(dotq(p2LT,p2LT)*re)
       p3LT2= closetomassc(dotq(p3LT,p3LT)*re)
       p4LT2= closetomassc(dotq(p4LT,p4LT)*re)
       p5LT2= closetomassc(dotq(p5LT,p5LT)*re)
-      
+
       x12LT= closetomassc(dotq(k2,k2)*re)
       x23LT= closetomassc(dotq(k3-k1,k3-k1)*re)
       x34LT= closetomassc(dotq(k4-k2,k4-k2)*re)
@@ -14921,14 +13643,14 @@ c
       p4C2 = p4LT2*1.d0
       p5C2 = p5LT2*1.d0
 
-      
+
       x12C = x12LT*1.d0
       x23C = x23LT*1.d0
       x34C = x34LT*1.d0
       x45C = x45LT*1.d0
       x51C = x51LT*1.d0
 !!!!!!!!!!!!!!!!!!!!LT non sa nulla di kikj
-      
+
       k1k2 = -(p2LT2-k1k1-k2k2)/2.q0
       k1k3 = -(x23LT-k1k1-k3k3)/2.q0
       k1k4 = -(x51LT-k1k1-k4k4)/2.q0
@@ -14985,18 +13707,18 @@ c
 !!!!!!!Ei!!!!!!!!
 
       include 'pipirad/decomposition5pt/Ei.F'
-      
+
 !!!!!!Eij!!!!!!!!
-      
+
       include 'pipirad/decomposition5pt/Eij.F'
-      
+
       return
       end
 
 
 *-------------------------------------------------------*
 *     D_i IS GIVEN BY A PROPER COMBINATION OF D0,C0     *
-*               D_i = a D0+ b s'D0 +c C0                * 
+*               D_i = a D0+ b s'D0 +c C0                *
 *     THIS ROUTINES RETURNS:                            *
 *     -DISP=1                                           *
 *              Standard loop decomposition,as D_i rout. *
@@ -15005,7 +13727,7 @@ c
 *              where it is understood that the Im.      *
 *              is the one arising from the cut of the   *
 *              2->2 process (namely behaving as 1/s-s') *
-*                                                       *      
+*                                                       *
 *     -DISP=3                                           *
 *         D_i= a \tilde{ImD0} + bs'\tilde{ImD0} +cIm C0 *
 *         where \tilde{ImD0}=ImD0 -ImD0_(22) given      *
@@ -15013,11 +13735,11 @@ c
 *-------------------------------------------------------*
 
       subroutine Di_disp(k1,k2,k3,m1q,m2q,m3q,m4q,s,disp,D0m,Dim)
-c     pi, pf are the momenta that becomes input of the D0 disp. integral 
+c     pi, pf are the momenta that becomes input of the D0 disp. integral
 c     s=|p1+p2|^2 if FS real photon, s=|p3+p4|^2 if IS real photon
 #ifdef COLLIER
       use collier
-#endif 
+#endif
       implicit none
       double precision k1(0:3),k2(0:3),k3(0:3)
       double precision p1(0:3),p2(0:3),p3(0:3),p4(0:3)
@@ -15025,7 +13747,7 @@ c     s=|p1+p2|^2 if FS real photon, s=|p3+p4|^2 if IS real photon
       double precision p1LT(0:3),p2LT(0:3),p3LT(0:3),p4LT(0:3)
       complex*16 m1q,m2q,m3q,m4q
       common/hparam/ampi
-      double precision ampi,s,sp	
+      double precision ampi,s,sp
       double precision masses(4),massesbck(4)
       complex*16 C0ABC,C0ABD,C0ACD,C0BCD
       complex*16 D0m
@@ -15053,7 +13775,7 @@ c     s=|p1+p2|^2 if FS real photon, s=|p3+p4|^2 if IS real photon
       external closetomassc
       complex*32 closetomassc
 
-      
+
       external closetomasscd
       complex*16 closetomasscd
       complex*16 red
@@ -15064,7 +13786,7 @@ c     s=|p1+p2|^2 if FS real photon, s=|p3+p4|^2 if IS real photon
       external Itotspovsp_dimreg
       real*8 Itotspovsp_dimreg
 
-      
+
       external Itotspovsp_lambdarad
       real*8 Itotspovsp_lambdarad
 
@@ -15098,7 +13820,7 @@ c     s=|p1+p2|^2 if FS real photon, s=|p3+p4|^2 if IS real photon
       k1k1=closetomasscd(dot(k1,k1))
       k2k2=closetomasscd(dot(k2,k2))
       k3k3=closetomasscd(dot(k3,k3))
-      
+
       do i= 0,3
          p1LT(i)= k1(i)
          p2LT(i)= k2(i)-k1(i)
@@ -15106,13 +13828,13 @@ c     s=|p1+p2|^2 if FS real photon, s=|p3+p4|^2 if IS real photon
          p4LT(i)= -k3(i)
       enddo
 
-*     
-      
+*
+
       p1LT2= closetomasscd(dot(p1LT,p1LT))
       p2LT2= closetomasscd(dot(p2LT,p2LT))
       p3LT2= closetomasscd(dot(p3LT,p3LT))
       p4LT2= closetomasscd(dot(p4LT,p4LT))
-      
+
       x12LT= closetomasscd(dot(k2,k2))
       x23LT= closetomasscd(dot(k3-k1,k3-k1))
 !!!!!!!!!!!!!!!!!!!!LT non sa nulla di k1k2, lo riscrive partendo da P2LT2-m1^2-m2^2, lo faccio anche qui
@@ -15147,11 +13869,11 @@ c     s=|p1+p2|^2 if FS real photon, s=|p3+p4|^2 if IS real photon
             return
          endif
 *------------------------------------------
-         
+
          include 'pipirad/decomposition5pt/Di.F'
 *------------QUI L'UNICA M^2 CHE PUÒ ESSERE > 4M_PI^2 È QUELLA DISPERSIVA
          Dim1= Dim
-         
+
          do i=1,4
             if (massesbck(i).ge.4.d0*ampi**2) then
                ifound = i
@@ -15164,8 +13886,8 @@ c     s=|p1+p2|^2 if FS real photon, s=|p3+p4|^2 if IS real photon
          D0m   = (1.d0,0.d0)
          include 'pipirad/decomposition5pt/Di.F'
          Dim2= Dim
-         
-!--------QUI ORA RESTITUISCO L'INTEGRALE DISPERSIVO TENENDO CONTO CHE Dim2 \propto s'  
+
+!--------QUI ORA RESTITUISCO L'INTEGRALE DISPERSIVO TENENDO CONTO CHE Dim2 \propto s'
          Dim = ((Dim1-Dim2)*Itotspovsp_lambdarad(pi,pf,s,lambda2)
      >        /massesbck(ifound)   +
      >        Dim2*Itot1ovsp_lambdarad(pi,pf,s,lambda2))*im
@@ -15179,7 +13901,7 @@ c     s=|p1+p2|^2 if FS real photon, s=|p3+p4|^2 if IS real photon
       elseif((disp.eq.1).or.(disp.eq.3)
      >        .or.(disp.eq.4).or.(disp.eq.6)) then
 #ifdef COLLIER
-         
+
          call D0_cll(D0m,p1C2*c1,p2C2*c1,p3C2*c1,p4C2*c1,x12C*c1,
      >        x23C*c1,m1q*c1,m2q*c1,m3q*c1,m4q*c1)
 
@@ -15211,7 +13933,7 @@ c     s=|p1+p2|^2 if FS real photon, s=|p3+p4|^2 if IS real photon
             if(cond) then
                D0m = D0m - ImD0(pi,pf,s,sp,lambda2)
             endif
-            
+
             C0ABC = (C0ABC - CONJG(C0ABC))/2.d0
             C0ACD = (C0ACD - CONJG(C0ACD))/2.d0
             C0ABD = (C0ABD - CONJG(C0ABD))/2.d0
@@ -15244,25 +13966,13 @@ c     Se disp=4 voglio le Pave in s' ma voglio i coefficienti in \eta
 
          include 'pipirad/decomposition5pt/Di.F'
 
-c$$$         if(disp.eq.1) then
-c$$$            do i=1,4
-c$$$               if (massesbck(i).ge.4.d0*ampi**2) then
-c$$$                  if(abs(massesbck(i)/s-1.d0).le.1d-3) then
-c$$$                     call Di(k1,k2,k3,m1q*re,m2q*re,
-c$$$     >                    m3q*re,m4q*re,D0mq,Dimq)
-c$$$                     D0m=D0mq
-c$$$                     Dim=Dimq
-c$$$                  endif
-c$$$               endif
-c$$$            enddo
-c$$$         endif
 
 c     go back to original masses value
          m1q  =  massesbck(1)*(1.d0,0.d0)
          m2q  =  massesbck(2)*(1.d0,0.d0)
          m3q  =  massesbck(3)*(1.d0,0.d0)
          m4q  =  massesbck(4)*(1.d0,0.d0)
-         
+
          return
       elseif(disp.eq.5) then
          D0m   = (1.d0,0.d0)
@@ -15309,7 +14019,7 @@ c     go back to original masses value
      >     s,disp,E0m,Eim,Eijm)
 #ifdef COLLIER
       use collier
-#endif      
+#endif
 !     implicit none
       implicit complex*16 (u-w) !cambiato
       double precision k1(0:3),k2(0:3),k3(0:3),k4(0:3)
@@ -15319,7 +14029,7 @@ c     go back to original masses value
       complex*16 mbck
       double precision masses(5)
       common/hparam/ampi
-      double precision ampi,s,sp	
+      double precision ampi,s,sp
       complex*16 E0m,E1m,E2m,E3m,E4m
       complex*16 E11,E12,E13,E14
       complex*16 E22,E23,E24
@@ -15343,11 +14053,11 @@ c     go back to original masses value
       complex*16 C0ax34LTp3LT2p4LT2m5qm3qm4q
       complex*16 C0ax45LTp4LT2p5LT2m1qm4qm5q
       complex*16 C0ax51LTp2LT2x34LTm5qm2qm3q
-      complex*16 C0ax51LTx23LTp4LT2m5qm2qm4q      
+      complex*16 C0ax51LTx23LTp4LT2m5qm2qm4q
 
       complex*16 p1LT2,p2LT2,p3LT2,p4LT2,p5LT2 !!
       complex*16 x12LT,x23LT,x34LT,x45LT,x51LT !!
-      complex*16 p1C2,p2C2,p3C2,p4C2,p5C2 
+      complex*16 p1C2,p2C2,p3C2,p4C2,p5C2
       complex*16 x12C,x23C,x34C,x45C,x51C
       integer i,ifound
       complex*32 re,im
@@ -15355,7 +14065,7 @@ c     go back to original masses value
       complex*16 k2k2,k2k3,k2k4 !!
       complex*16 k3k3,k3k4 !!
       complex*16 k4k4 !!
-      
+
       external dotq
       real*16 dotq
 
@@ -15372,19 +14082,19 @@ c     go back to original masses value
       complex*16 enpi(0:0,0:0,0:0,0:0,0:0)
       complex*16 enpiuv(0:0,0:0,0:0,0:0,0:0)
 
-      
+
 *------------FsQED
-      
+
       common/gvmdchecks/iscoll,fscoll
       integer iscoll,fscoll
-      
+
       external Itot1ovsp_dimreg
       real*8 Itot1ovsp_dimreg
 
       external Itotspovsp_dimreg
       real*8 Itotspovsp_dimreg
 
-      
+
       external Itotspovsp_lambdarad
       real*8 Itotspovsp_lambdarad
 
@@ -15410,7 +14120,7 @@ c     go back to original masses value
       masses(3)  = real(m3q)
       masses(4)  = real(m4q)
       masses(5)  = real(m5q)
-      
+
       D0ax51LTp2LT2p3LT2p4LT2x34LTx23LTm5qm2qm3qm4q = (0.d0, 0.d0)
       D0ax12LTp3LT2p4LT2p5LT2x45LTx34LTm1qm3qm4qm5q = (0.d0, 0.d0)
       D0ap1LT2x23LTp4LT2p5LT2x45LTx51LTm1qm2qm4qm5q = (0.d0, 0.d0)
@@ -15428,7 +14138,7 @@ c     go back to original masses value
       C0ax51LTp2LT2x34LTm5qm2qm3q = (0.d0, 0.d0)
       C0ax51LTx23LTp4LT2m5qm2qm4q = (0.d0, 0.d0)
 
-      
+
       re=(1.q0,0.q0)
       im=(0.q0,1.q0)
       red = (1.d0,0.d0)
@@ -15446,14 +14156,14 @@ c     go back to original masses value
          p5LT(i)= -k4(i)
       enddo
 
-*     
+*
 
       p1LT2= closetomasscd(dot(p1LT,p1LT))
       p2LT2= closetomasscd(dot(p2LT,p2LT))
       p3LT2= closetomasscd(dot(p3LT,p3LT))
       p4LT2= closetomasscd(dot(p4LT,p4LT))
       p5LT2= closetomasscd(dot(p5LT,p5LT))
-      
+
       x12LT= closetomasscd(dot(k2,k2))
       x23LT= closetomasscd(dot(k3-k1,k3-k1))
       x34LT= closetomasscd(dot(k4-k2,k4-k2))
@@ -15466,14 +14176,14 @@ c     go back to original masses value
       p4C2 = p4LT2*1.d0
       p5C2 = p5LT2*1.d0
 
-      
+
       x12C = x12LT*1.d0
       x23C = x23LT*1.d0
       x34C = x34LT*1.d0
       x45C = x45LT*1.d0
       x51C = x51LT*1.d0
 !!!!!!!!!!!!!!!!!!!!LT non sa nulla di kikj
-      
+
       k1k2 = -(p2LT2-k1k1-k2k2)/2.d0
       k1k3 = -(x23LT-k1k1-k3k3)/2.d0
       k1k4 = -(x51LT-k1k1-k4k4)/2.d0
@@ -15539,7 +14249,7 @@ c     go back to original masses value
          call C0_cll(C0ax51LTx23LTp4LT2m5qm2qm4q,
      >        c1*x51C,c1*x23C,c1*p4C2,c1*m5q,c1*m2q,c1*m4q)
 #endif
-         
+
       elseif(disp.eq.2) then
 !     Check quali D0 sono IR e sostituisci D0 con \int ds'/s' Im D0
 !     e portano polo 1/(\eta-s')
@@ -15560,7 +14270,7 @@ c     go back to original masses value
             D0ap1LT2x23LTp4LT2p5LT2x45LTx51LTm1qm2qm4qm5q=
      >           Itot1ovsp_lambdarad(pi,pf,s,lambda2)*im
          endif
-         
+
          call D0IRyon(k1,k2,k4,m1q,m2q,m3q,m5q,cond,pi,pf)
          if(cond) then
             D0ap1LT2p2LT2x34LTp5LT2x12LTx51LTm1qm2qm3qm5q=
@@ -15636,52 +14346,52 @@ c     go back to original masses value
 
 #endif
 !     Just the imaginary part
-         
-         D0ax51LTp2LT2p3LT2p4LT2x34LTx23LTm5qm2qm3qm4q = 
+
+         D0ax51LTp2LT2p3LT2p4LT2x34LTx23LTm5qm2qm3qm4q =
      >        setrez(D0ax51LTp2LT2p3LT2p4LT2x34LTx23LTm5qm2qm3qm4q)
 
-         D0ax12LTp3LT2p4LT2p5LT2x45LTx34LTm1qm3qm4qm5q = 
+         D0ax12LTp3LT2p4LT2p5LT2x45LTx34LTm1qm3qm4qm5q =
      >        setrez(D0ax12LTp3LT2p4LT2p5LT2x45LTx34LTm1qm3qm4qm5q)
 
-         D0ap1LT2x23LTp4LT2p5LT2x45LTx51LTm1qm2qm4qm5q = 
+         D0ap1LT2x23LTp4LT2p5LT2x45LTx51LTm1qm2qm4qm5q =
      >        setrez(D0ap1LT2x23LTp4LT2p5LT2x45LTx51LTm1qm2qm4qm5q)
 
-         D0ap1LT2p2LT2x34LTp5LT2x12LTx51LTm1qm2qm3qm5q = 
+         D0ap1LT2p2LT2x34LTp5LT2x12LTx51LTm1qm2qm3qm5q =
      >        setrez(D0ap1LT2p2LT2x34LTp5LT2x12LTx51LTm1qm2qm3qm5q)
 
-         D0ap1LT2p2LT2p3LT2x45LTx12LTx23LTm1qm2qm3qm4q = 
+         D0ap1LT2p2LT2p3LT2x45LTx12LTx23LTm1qm2qm3qm4q =
      >        setrez(D0ap1LT2p2LT2p3LT2x45LTx12LTx23LTm1qm2qm3qm4q)
 
-         C0ap1LT2p2LT2x12LTm1qm2qm3q = 
+         C0ap1LT2p2LT2x12LTm1qm2qm3q =
      >        setrez(C0ap1LT2p2LT2x12LTm1qm2qm3q)
 
-         C0ap1LT2x23LTx45LTm1qm2qm4q = 
+         C0ap1LT2x23LTx45LTm1qm2qm4q =
      >        setrez(C0ap1LT2x23LTx45LTm1qm2qm4q)
 
-         C0ap1LT2x51LTp5LT2m1qm2qm5q = 
+         C0ap1LT2x51LTp5LT2m1qm2qm5q =
      >        setrez(C0ap1LT2x51LTp5LT2m1qm2qm5q)
 
-         C0ax12LTp3LT2x45LTm1qm3qm4q = 
+         C0ax12LTp3LT2x45LTm1qm3qm4q =
      >        setrez(C0ax12LTp3LT2x45LTm1qm3qm4q)
 
-         C0ax12LTx34LTp5LT2m1qm3qm5q = 
+         C0ax12LTx34LTp5LT2m1qm3qm5q =
      >        setrez(C0ax12LTx34LTp5LT2m1qm3qm5q)
 
-         C0ax23LTp2LT2p3LT2m4qm2qm3q = 
+         C0ax23LTp2LT2p3LT2m4qm2qm3q =
      >        setrez(C0ax23LTp2LT2p3LT2m4qm2qm3q)
 
-         C0ax34LTp3LT2p4LT2m5qm3qm4q = 
+         C0ax34LTp3LT2p4LT2m5qm3qm4q =
      >        setrez(C0ax34LTp3LT2p4LT2m5qm3qm4q)
 
-         C0ax45LTp4LT2p5LT2m1qm4qm5q = 
+         C0ax45LTp4LT2p5LT2m1qm4qm5q =
      >        setrez(C0ax45LTp4LT2p5LT2m1qm4qm5q)
 
-         C0ax51LTp2LT2x34LTm5qm2qm3q = 
+         C0ax51LTp2LT2x34LTm5qm2qm3q =
      >        setrez(C0ax51LTp2LT2x34LTm5qm2qm3q)
 
-         C0ax51LTx23LTp4LT2m5qm2qm4q = 
+         C0ax51LTx23LTp4LT2m5qm2qm4q =
      >        setrez(C0ax51LTx23LTp4LT2m5qm2qm4q)
-        
+
          call D0IRyon(k1-k4,k2-k4,k3-k4,m5q,m2q,m3q,m4q,cond,pi,pf)
          if(cond) then
             D0ax51LTp2LT2p3LT2p4LT2x34LTx23LTm5qm2qm3qm4q=
@@ -15702,7 +14412,7 @@ c     go back to original masses value
      >           D0ap1LT2x23LTp4LT2p5LT2x45LTx51LTm1qm2qm4qm5q
      >           -ImD0(pi,pf,s,sp,lambda2)
          endif
-         
+
          call D0IRyon(k1,k2,k4,m1q,m2q,m3q,m5q,cond,pi,pf)
          if(cond) then
             D0ap1LT2p2LT2x34LTp5LT2x12LTx51LTm1qm2qm3qm5q=
@@ -15770,7 +14480,7 @@ c     go back to original masses value
      >        c1*x51C,c1*x23C,c1*p4C2,c1*m5q,c1*m2q,c1*m4q)
 
 #endif
-         
+
          do i=1,5
             if (masses(i).ge.4.d0*ampi**2) then
                ifound = i
@@ -15782,7 +14492,7 @@ c     go back to original masses value
             endif
          enddo
 
-         
+
       endif
 
 
@@ -15795,23 +14505,23 @@ c     go back to original masses value
 !!!!!!!Ei!!!!!!!!
 
       include 'pipirad/decomposition5pt/Ei.F'
-      
+
 !!!!!!Eij!!!!!!!!
-      
+
       include 'pipirad/decomposition5pt/Eij.F'
-      
+
 !!!!!!!Ritorno ai valori nominali delle masse perchè per qualche valore
 !!!!!!!di disp, modifico i valori
-      
+
       m1q  =  masses(1)*(1.d0,0.d0)
       m2q  =  masses(2)*(1.d0,0.d0)
       m3q  =  masses(3)*(1.d0,0.d0)
       m4q  =  masses(4)*(1.d0,0.d0)
       m5q  =  masses(5)*(1.d0,0.d0)
-      
+
       return
       end
-      
+
 
 
 *-----------------------------------------
@@ -15823,7 +14533,7 @@ c     go back to original masses value
       lambdad=(s-sp+ph2)**2-4.d0*s*ph2
       return
       end
-*-----------------------------------------      
+*-----------------------------------------
       function ImD0(p1,p3,s,sp,ph2)
       implicit none
       real*8 p1,p3
@@ -15832,12 +14542,12 @@ c     go back to original masses value
       real*8 ame,ammu,convfac,alpha,pi,ampi
       common/parameters/ame,ammu,convfac,alpha,pi
       common/hparam/ampi
-      
+
       real*8 mp2,me2,f,ph2,t,s,sp
       real*8 argsqrt,num,den
 
       double complex im
-      
+
       real*8 dot
       external dot
 
@@ -15848,7 +14558,7 @@ c     go back to original masses value
          ImD0= (0.d0,0.d0)
          return
       endif
-      
+
       im = (0.d0,1.d0)
       mp2=ampi**2
       me2=ame**2
@@ -15870,7 +14580,7 @@ c     go back to original masses value
       return
       end
 
-      
+
       real*8 function Itot1ovsp_lambdarad(p1,p3,s,lambda2)
       implicit none
       real*8 p1,p3
@@ -15901,7 +14611,7 @@ c     go back to original masses value
       I2moretti=pi/s*log(s/(4d0*mp2))*1d0/f*log(num/den)
 
       p1p3=dot(p1,p3)
-      
+
       e1 = p1(0)
       e3 = p3(0)
 
@@ -15940,7 +14650,7 @@ c     go back to original masses value
       t = dot(p1-p3,p1-p3)
 
       p1p3=dot(p1,p3)
-      
+
       e1 = p1(0)
       e3 = p3(0)
 
@@ -15955,425 +14665,6 @@ c     go back to original masses value
       end
 
 
-*** the following were in routines.F in Marco's version
-*********
-      subroutine routing_mumu_old(amme,mmu,pt1,pt2,pt3,pt4,qt,
-     >				 momvec,mominv,masses,i,elmat,ifc)
-
-#ifdef COLLIER
-        use collier
-#endif
-        implicit none
-
-	double precision pt1(0:3),pt2(0:3),pt3(0:3),pt4(0:3),qt(0:3)
-	double precision pt(0:3)
-	real*8 p1p2,p1p3,p1p4,kp1,p2p3,p2p4,kp2,p3p4,kp3,kp4
-	double precision amme,mmu,s,s1,me2,me4,mm2,mm4
-
-        external vpolc
-        double complex vpolc,alphar
-
-        common/ialpharunning/iarun
-        integer iarun
-
-
-	double complex tens(1:35)
-	double complex tensuv(1:35)
-
-	character*3 ifc
-
-	double complex masses(0:4)
-	double complex mominv(1:10)
-	double complex momvec(0:3,4)
-
-	double precision E0L
-	double precision Evec(0:3)
-	double precision Er2(0:9),Er2m(0:3,0:3)
-	double precision Er3(0:19),Er3m(0:3,0:3,0:3)
-
-	real*8 elmat,elmat1
-
-	integer i,k,l,m,n,o,p
-
-	double precision p1a
-	double precision p2a
-	double precision p3a
-	double precision p4a
-	double precision ka
-
-	double precision gab
-
-	double precision p1ap1b
-	double precision p1ap2b
-	double precision p1ap3b
-	double precision p1ap4b
-	double precision kap1b
-	double precision p2ap2b
-	double precision p2ap3b
-	double precision p2ap4b
-	double precision kap2b
-	double precision p3ap3b
-	double precision p3ap4b
-	double precision kap3b
-	double precision p4ap4b
-	double precision kap4b
-	double precision kakb
-
-	double precision p1ap1bp2c
-	double precision p1ap1bp3c
-	double precision p1ap1bp4c
-	double precision kap1bp1c
-	double precision p1ap2bp2c
-	double precision p1ap2bp3c
-	double precision p1ap2bp4c
-	double precision kap1bp2c
-	double precision p1ap3bp3c
-	double precision p1ap3bp4c
-	double precision kap1bp3c
-	double precision p1ap4bp4c
-	double precision kap1bp4c
-	double precision p2ap2bp3c
-	double precision p2ap2bp4c
-	double precision kap2bp2c
-	double precision p2ap3bp3c
-	double precision p2ap3bp4c
-	double precision kap2bp3c
-	double precision p2ap4bp4c
-	double precision kap2bp4c
-	double precision p3ap3bp4c
-	double precision kap3bp3c
-	double precision p3ap4bp4c
-	double precision kap3bp4c
-	double precision kap4bp4c
-
-	double precision gabkc
-	double precision gabp1c
-	double precision gabp2c
-	double precision gabp3c
-	double precision gabp4c
-
-	external dot
-	double precision dot
-
-
-
-	p1p2 = dot(pt1,pt2)
-	p1p3 = dot(pt1,pt3)
-	p1p4 = dot(pt1,pt4)
-	kp1  = dot(pt1,qt)
-	p2p3 = dot(pt2,pt3)
-	p2p4 = dot(pt2,pt4)
-	kp2  = dot(pt2,qt)
-	kp3 = dot(pt3,qt)
-	p3p4 = dot(pt3,pt4)
-	kp4  = dot(pt4,qt)
-	s=dot(pt1+pt2,pt1+pt2)
-	s1=dot(pt3+pt4,pt3+pt4)
-
-
-
-#ifdef COLLIER
-
-	call Eten_cll(tens,tensuv,momvec,mominv,masses,3)
-
-#endif
-
-
-
-************QUI PRENDIAMO I VARI ELEMENTI DI TENS E ISOLIAMO QUELLO SCALARE, VETTORIALE, TENSORIALE DI RANK2 E 3
-
-	E0L=real(tens(1))
-
-	Evec(0)=real(tens(2))
-	Evec(1)=real(tens(3))
-	Evec(2)=real(tens(4))
-	Evec(3)=real(tens(5))
-
-	Er2(0)=real(tens(6))
-
-	Er2(1)=real(tens(7))
-
-	Er2(2)=real(tens(8))
-
-	Er2(3)=real(tens(9))
-	Er2(4)=real(tens(10))
-	Er2(5)=real(tens(11))
-	Er2(6)=real(tens(12))
-	Er2(7)=real(tens(13))
-	Er2(8)=real(tens(14))
-	Er2(9)=real(tens(15))
-        if(ifc.eq.'is1') print*,'vettoriali',E0L,Evec
-      Er2m(0,0)=Er2(0)
-      Er2m(0,1)=Er2(1)
-      Er2m(1,0)=Er2(1)
-      Er2m(2,0)=Er2(2)
-      Er2m(0,2)=Er2(2)
-      Er2m(3,0)=Er2(3)
-      Er2m(0,3)=Er2(3)
-      Er2m(1,1)=Er2(4)
-      Er2m(1,2)=Er2(5)
-      Er2m(2,1)=Er2(5)
-      Er2m(1,3)=Er2(6)
-      Er2m(3,1)=Er2(6)
-      Er2m(2,2)=Er2(7)
-      Er2m(2,3)=Er2(8)
-      Er2m(3,2)=Er2(8)
-      Er2m(3,3)=Er2(9)
-
-	Er3(0)=real(tens(16))
-	Er3(1)=real(tens(17))
-	Er3(2)=real(tens(18))
-	Er3(3)=real(tens(19))
-	Er3(4)=real(tens(20))
-	Er3(5)=real(tens(21))
-	Er3(6)=real(tens(22))
-	Er3(7)=real(tens(23))
-	Er3(8)=real(tens(24))
-	Er3(9)=real(tens(25))
-	Er3(10)=real(tens(26))
-	Er3(11)=real(tens(27))
-	Er3(12)=real(tens(28))
-	Er3(13)=real(tens(29))
-	Er3(14)=real(tens(30))
-	Er3(15)=real(tens(31))
-	Er3(16)=real(tens(32))
-	Er3(17)=real(tens(33))
-	Er3(18)=real(tens(34))
-	Er3(19)=real(tens(35))
-
-	Er3m(0, 0, 0) = Er3(0)
-	Er3m(0, 0, 1) = Er3(1)
-	Er3m(0, 1, 0) = Er3(1)
-	Er3m(1, 0, 0) = Er3(1)
-	Er3m(0, 0, 2) = Er3(2)
-	Er3m(0, 2, 0) = Er3(2)
-	Er3m(2, 0, 0) = Er3(2)
-	Er3m(0, 0, 3) = Er3(3)
-	Er3m(0, 3, 0) = Er3(3)
-	Er3m(3, 0, 0) = Er3(3)
-	Er3m(0, 1, 1) = Er3(4)
-	Er3m(1, 0, 1) = Er3(4)
-	Er3m(1, 1, 0) = Er3(4)
-	Er3m(0, 1, 2) = Er3(5)
-	Er3m(0, 2, 1) = Er3(5)
-	Er3m(1, 0, 2) = Er3(5)
-	Er3m(1, 2, 0) = Er3(5)
-	Er3m(2, 0, 1) = Er3(5)
-	Er3m(2, 1, 0) = Er3(5)
-	Er3m(0, 1, 3) = Er3(6)
-	Er3m(0, 3, 1) = Er3(6)
-	Er3m(1, 0, 3) = Er3(6)
-	Er3m(1, 3, 0) = Er3(6)
-	Er3m(3, 0, 1) = Er3(6)
-	Er3m(3, 1, 0) = Er3(6)
-	Er3m(0, 2, 2) = Er3(7)
-	Er3m(2, 0, 2) = Er3(7)
-	Er3m(2, 2, 0) = Er3(7)
-	Er3m(0, 2, 3) = Er3(8)
-	Er3m(0, 3, 2) = Er3(8)
-	Er3m(2, 0, 3) = Er3(8)
-	Er3m(2, 3, 0) = Er3(8)
-	Er3m(3, 0, 2) = Er3(8)
-	Er3m(3, 2, 0) = Er3(8)
-	Er3m(0, 3, 3) = Er3(9)
-	Er3m(3, 0, 3) = Er3(9)
-	Er3m(3, 3, 0) = Er3(9)
-	Er3m(1, 1, 1) = Er3(10)
-	Er3m(1, 1, 2) = Er3(11)
-	Er3m(1, 2, 1) = Er3(11)
-	Er3m(2, 1, 1) = Er3(11)
-	Er3m(1, 1, 3) = Er3(12)
-	Er3m(1, 3, 1) = Er3(12)
-	Er3m(3, 1, 1) = Er3(12)
-	Er3m(1, 2, 2) = Er3(13)
-	Er3m(2, 1, 2) = Er3(13)
-	Er3m(2, 2, 1) = Er3(13)
-	Er3m(1, 2, 3) = Er3(14)
-	Er3m(1, 3, 2) = Er3(14)
-	Er3m(2, 1, 3) = Er3(14)
-	Er3m(2, 3, 1) = Er3(14)
-	Er3m(3, 1, 2) = Er3(14)
-	Er3m(3, 2, 1) = Er3(14)
-	Er3m(1, 3, 3) = Er3(15)
-	Er3m(3, 1, 3) = Er3(15)
-	Er3m(3, 3, 1) = Er3(15)
-	Er3m(2, 2, 2) = Er3(16)
-	Er3m(2, 2, 3) = Er3(17)
-	Er3m(2, 3, 2) = Er3(17)
-	Er3m(3, 2, 2) = Er3(17)
-	Er3m(2, 3, 3) = Er3(18)
-	Er3m(3, 2, 3) = Er3(18)
-	Er3m(3, 3, 2) = Er3(18)
-	Er3m(3, 3, 3) = Er3(19)
-
-***************vettoriali
-
-	p1a=dot(pt1,Evec)
-	p2a=dot(pt2,Evec)
-	p3a=dot(pt3,Evec)
-	p4a=dot(pt4,Evec)
-	ka=dot(qt,Evec)
-
-*********rango 2
-
-	call rank2(Er2,pt3,qt,2,gab)
-
-	call rank2(Er2,pt1,pt1,1,p1ap1b)
-
-	call rank2(Er2,pt1,pt2,1,p1ap2b)
-
-	call rank2(Er2,pt1,pt3,1,p1ap3b)
-
-	call rank2(Er2,pt1,pt4,1,p1ap4b)
-
-	call rank2(Er2,pt1,qt,1,kap1b)
-
-	call rank2(Er2,pt2,pt2,1,p2ap2b)
-
-	call rank2(Er2,pt2,pt3,1,p2ap3b)
-
-	call rank2(Er2,pt2,pt4,1,p2ap4b)
-
-	call rank2(Er2,pt2,qt,1,kap2b)
-
-	call rank2(Er2,pt3,pt3,1,p3ap3b)
-
-	call rank2(Er2,pt3,pt4,1,p3ap4b)
-
-	call rank2(Er2,pt3,qt,1,kap3b)
-
-	call rank2(Er2,pt4,pt4,1,p4ap4b)
-
-	call rank2(Er2,pt4,qt,1,kap4b)
-
-	call rank2(Er2,qt,qt,1,kakb)
-
-**********************rango 3
-
-	call rank3(Er3,pt1,pt1,pt2,1,p1ap1bp2c)
-
-	call rank3(Er3,pt1,pt1,pt3,1,p1ap1bp3c)
-
-	call rank3(Er3,pt1,pt1,pt4,1,p1ap1bp4c)
-
-	call rank3(Er3,pt1,pt1,qt,1,kap1bp1c)
-
-	call rank3(Er3,pt1,pt2,pt2,1,p1ap2bp2c)
-
-	call rank3(Er3,pt1,pt2,pt3,1,p1ap2bp3c)
-
-	call rank3(Er3,pt1,pt2,pt4,1,p1ap2bp4c)
-
-	call rank3(Er3,pt1,pt2,qt,1,kap1bp2c)
-
-	call rank3(Er3,pt1,pt3,pt3,1, p1ap3bp3c)
-
-	call rank3(Er3,pt1,pt3,pt4,1, p1ap3bp4c)
-
-	call rank3(Er3,pt1,pt3,qt,1, kap1bp3c)
-
-	call rank3(Er3,pt1,pt4,pt4,1, p1ap4bp4c)
-
-	call rank3(Er3,pt1,pt4,qt,1, kap1bp4c)
-
-	call rank3(Er3,pt2,pt2,pt3,1, p2ap2bp3c)
-
-	call rank3(Er3,pt2,pt2,pt4,1, p2ap2bp4c)
-
-	call rank3(Er3,pt2,pt2,qt,1, kap2bp2c)
-
-	call rank3(Er3,pt2,pt3,pt3,1, p2ap3bp3c)
-
-	call rank3(Er3,pt2,pt3,pt4,1, p2ap3bp4c)
-
-	call rank3(Er3,pt2,pt3,qt,1, kap2bp3c)
-
-	call rank3(Er3,pt2,pt4,pt4,1, p2ap4bp4c)
-
-	call rank3(Er3,pt2,pt4,qt,1,  kap2bp4c)
-
-	call rank3(Er3,pt3,pt3,pt4,1, p3ap3bp4c)
-
-	call rank3(Er3,pt3,pt3,qt,1, kap3bp3c)
-
-	call rank3(Er3,pt3,pt4,pt4,1, p3ap4bp4c)
-
-	call rank3(Er3,pt3,pt4,qt,1, kap3bp4c)
-
-
-	call rank3(Er3,pt4,pt4,qt,1, kap4bp4c)
-
-	call rank3(Er3,pt1,pt4,qt,2, gabkc)
-
-	call rank3(Er3,pt1,pt4,pt1,2, gabp1c)
-
-	call rank3(Er3,pt1,pt4,pt2,2, gabp2c)
-
-	call rank3(Er3,pt1,pt4,pt3,2, gabp3c)
-
-	call rank3(Er3,pt1,pt4,pt4,2, gabp4c)
-
-
-	elmat=0d0
-*****SOLO IL ROUTING 5 È USATO, PERÒ LASCIO COMUNQUE IL CODICE COMMENTATO SE MAI SERVISSERO DEI TEST
-
-	if(i.eq.1) then
-	    include 'mumurad/Virtual/pent_isr_isr_tensor/Routing1.F'
-            if(ifc.eq.'is1'.or.ifc.eq.'fs1') then
-
-        	elmat=elmat-elmat1*vpolc(s1)*CONJG(vpolc(s1))
-	    else
-		elmat=elmat+elmat1*vpolc(s1)*CONJG(vpolc(s1))
-	    endif
-
-
-    	    include 'mumurad/Virtual/pent_isr_fsr_tensor/Routing1.F'
-	    elmat=elmat+elmat1*vpolc(s1)*CONJG(vpolc(s))
-
-	elseif(i.eq.2) then
-	    include 'mumurad/Virtual/pent_isr_isr_tensor/Routing2.F'
-            if(ifc.eq.'is1'.or.ifc.eq.'fs1') then
-        	elmat=elmat-elmat1*vpolc(s1)*CONJG(vpolc(s1))
-	    else
-		elmat=elmat+elmat1*vpolc(s1)*CONJG(vpolc(s1))
-	    endif
-
-    	    include 'mumurad/Virtual/pent_isr_fsr_tensor/Routing2.F'
-	    elmat=elmat+elmat1*vpolc(s1)*CONJG(vpolc(s))
-	elseif(i.eq.3) then
-  	    include 'mumurad/Virtual/pent_isr_isr_tensor/Routing3.F'
-            if(ifc.eq.'is1'.or.ifc.eq.'fs1') then
-        	elmat=elmat-elmat1*vpolc(s1)*CONJG(vpolc(s1))
-	    else
-		elmat=elmat+elmat1*vpolc(s1)*CONJG(vpolc(s1))
-	    endif
-
-    	    include 'mumurad/Virtual/pent_isr_fsr_tensor/Routing3.F'
-	    elmat=elmat+elmat1*vpolc(s1)*CONJG(vpolc(s))
-	elseif(i.eq.4) then
-    	    include 'mumurad/Virtual/pent_isr_isr_tensor/Routing4.F'
-            if(ifc.eq.'is1'.or.ifc.eq.'fs1') then
-        	elmat=elmat-elmat1*vpolc(s1)*CONJG(vpolc(s1))
-	    else
-		elmat=elmat+elmat1*vpolc(s1)*CONJG(vpolc(s1))
-	    endif
-    	    include 'mumurad/Virtual/pent_isr_fsr_tensor/Routing4.F'
-	    elmat=elmat+elmat1*vpolc(s1)*CONJG(vpolc(s))
-!
-	elseif(i.eq.5) then
-	    include 'mumurad/Virtual/pent_isr_isr_tensor/Routing5.F'
-
-            if(ifc.eq.'is1'.or.ifc.eq.'fs1') then
-
-        	elmat=elmat-elmat1*vpolc(s1)*CONJG(vpolc(s1))
-	    else
-		elmat=elmat+elmat1*vpolc(s1)*CONJG(vpolc(s1))
-	    endif
-    	    include 'mumurad/Virtual/pent_isr_fsr_tensor/Routing5.F'
-	    elmat=elmat+elmat1*vpolc(s1)*CONJG(vpolc(s))
-	endif
-
-      end
 ************************
       subroutine routing_mumu(amme,mmu,pt1,pt2,pt3,pt4,qt,
      >				 momvec,mominv,masses,i,elmat,ifc)
@@ -16891,7 +15182,7 @@ c     go back to original masses value
 		call ffpi(2.d0*(ame**2+p1p2),ffpifs,ffpifs2)
 		call ffpi(2.d0*(ampi**2+p3p4),ffpiis,ffpiis2)
 
-	endif	
+	endif
 
         Cffpiis=CONJG(ffpiis)
         Cffpifs=CONJG(ffpifs)
@@ -16907,7 +15198,7 @@ c     go back to original masses value
 
 	ffpifs=ffpifs*vpolc(2.d0*(ame**2+p1p2))
         Cffpifs=Cffpifs*CONJG(vpolc(2.d0*(ame**2+p1p2)))
-        
+
         ffpiis2=ffpiis*Cffpiis
         ffpifs2=ffpifs*Cffpifs
 ****************
@@ -17068,3 +15359,332 @@ c     go back to original masses value
 	  endif
        endif
       end
+
+
+      subroutine radiative_bhabha(p1,p2,p3,p4,q,virtuals,virtualt,qph,i)
+c ======================================================================
+c  e-(p1) e+(p2) -> e-(p3) e+(p4) gamma(q)
+c  Correzioni virtuali FOTONICHE dei diagrammi di canale s, interferite con
+c    - il Born di canale s  -> virtuals  (mes)
+c    - il Born di canale t  -> virtualt  (met)
+c
+c  File generati (in eerad/virtual):
+c    decl_collier.F, pv_collier.F   (collierCalls.m: funzioni di loop)
+c    decl.F, def_ciso.F, def_me.F   (fortranDefs.m: ciso(n), mes(i), met(i))
+c    bhkin.h                        (common /bhkin/: prodotti scalari e den)
+c  Tracce ts(a), tt(a): subroutine compilate a parte (FORM + splitTS.py +
+c    splitSub.py): bh_tstt_all(ts,tt) -> bh_tstt_001, bh_tstt_002, ...
+c ======================================================================
+#ifdef COLLIER
+      use collier
+#endif
+      implicit none
+      double precision p1(0:3),p2(0:3),p3(0:3),p4(0:3),q(0:3)
+      double precision qph(40,0:3)
+      double precision virtuals,virtualt
+      double precision deltauv,lambda2,mu2dim,m2min
+      common/loop/deltauv,lambda2,mu2dim,m2min
+      external dot
+      double precision dot,tmin
+
+c --- prodotti scalari, denominatori, /parameters/ (ame, alpha, pi):
+c     nel common, condiviso con le subroutine delle tracce
+      include 'eerad/virtual/bhkin.h'
+
+      double precision e2,e6,me2
+c --- invarianti x_ij (argomenti delle funzioni di loop)
+      double precision x12,x13,x14,x15,x23,x24,x25,x34,x35,x45
+c --- risultati
+      double complex summes,summet
+
+c --- LT if needed
+      common/lt/ltint,quadevents,ilt
+      integer ltint,quadevents,ilt,i
+      double complex elt(348)
+
+c     -----Routing
+      integer irout
+      common/bhrout/irout
+
+c --- generati da Mathematica (decl.F dichiara ciso, ts, tt, mes, met)
+      include 'eerad/virtual/decl_collier.F'
+      include 'eerad/virtual/decl.F'
+      include 'eerad/virtual/decl_ct.F'
+      include 'eerad/virtual/decl_wct.F'
+
+c ----------------------------------------------------------------------
+c     costanti e cinematica
+c ----------------------------------------------------------------------
+      e2  = 4.d0*pi*alpha
+      e6  = e2*e2*e2
+      me2 = ame*ame
+
+      p1p2 = dot(p1,p2)
+      p1p3 = dot(p1,p3)
+      p1p4 = dot(p1,p4)
+      p2p3 = dot(p2,p3)
+      p2p4 = dot(p2,p4)
+      p3p4 = dot(p3,p4)
+      kp1  = dot(p1,q)
+      kp2  = dot(p2,q)
+      kp3  = dot(p3,q)
+      kp4  = dot(p4,q)
+
+c     tutte le masse = ame (Bhabha)
+      x12 = 2d0*me2 + 2d0*p1p2
+      x13 = 2d0*me2 - 2d0*p1p3
+      x14 = 2d0*me2 - 2d0*p1p4
+      x15 =     me2 - 2d0*kp1
+      x23 = 2d0*me2 - 2d0*p2p3
+      x24 = 2d0*me2 - 2d0*p2p4
+      x25 =     me2 - 2d0*kp2
+      x34 = 2d0*me2 + 2d0*p3p4
+      x35 =     me2 + 2d0*kp3
+      x45 =     me2 + 2d0*kp4
+
+c     propagatori fotonici: 1/x_ij
+      denp1p2 = 1d0/x12
+      denp1p3 = 1d0/x13
+      denp1p4 = 1d0/x14
+      denp2p3 = 1d0/x23
+      denp2p4 = 1d0/x24
+      denp3p4 = 1d0/x34
+c     propagatori dell'elettrone: 1/(x_ij - me2), scritti senza cancellazioni
+      denp1k  = -1d0/(2d0*kp1)
+      denp2k  = -1d0/(2d0*kp2)
+      denp3k  =  1d0/(2d0*kp3)
+      denp4k  =  1d0/(2d0*kp4)
+
+c ----------------------------------------------------------------------
+c     funzioni di loop: una chiamata Collier per struttura
+c ----------------------------------------------------------------------
+c      tmin = 10d0
+#ifdef COLLIER
+      if (irout.eq.3) then
+         include 'eerad/virtual/pv_collier_r3.F'
+      elseif(irout.eq.2) then
+         call SetMode_cll(2)
+         include 'eerad/virtual/pv_collier.F'
+         call SetMode_cll(1)
+      else
+         include 'eerad/virtual/pv_collier.F'
+      endif
+#endif
+
+
+c     ----------------------------------------------------------------------
+c     coefficienti ciso(n); tracce ts(a), tt(a) (subroutine a parte,
+c     legge prodotti scalari e den dal common /bhkin/); diagrammi
+c ----------------------------------------------------------------------
+      include 'eerad/virtual/def_ciso.F'
+      call bh_tstt_all(ts,tt)
+      include 'eerad/virtual/def_me.F'
+
+      summes = sum(mes)
+      summet = sum(met)
+
+c ----------------------------------------------------------------------
+c     controtermini:
+c ----------------------------------------------------------------------
+
+#ifdef COLLIER
+      call A0_cll(za0ct,dcmplx(me2))
+      call B0_cll(zb0ct,dcmplx(me2),dcmplx(0d0),dcmplx(me2))
+      call DB0_cll(zdb0ct,dcmplx(me2),dcmplx(0d0),dcmplx(me2))
+#endif
+
+      dpsi = (4d0*me2**2*zdb0ct - za0ct + me2)/me2
+      dme  = -(me2*(2d0*zb0ct - 1d0) + za0ct)/me2
+      do ict = 1,nct
+         mects(ict) = 0d0
+         mectt(ict) = 0d0
+      enddo
+      include 'eerad/virtual/mect_opt.F'
+      summes = summes + sum(mects)
+      summet = summet + sum(mectt)
+
+c ----------------------------------------------------------------------
+c     risultato (stessa normalizzazione di virtualISR_mur, senza VP)
+c ----------------------------------------------------------------------
+      virtuals = 4d0*real(summes)*e6*alpha/(2d0*pi)
+      virtualt = 4d0*real(summet)*e6*alpha/(2d0*pi)
+      return
+      end
+
+
+      subroutine radiative_bhabha_full(egmax,p1,p2,p3,p4,q,softvirtual,
+     >     born,qph,i)
+c ======================================================================
+c  e-(p1) e+(p2) -> e-(p3) e+(p4) gamma(q)
+c  Virtuale fotonico COMPLETO:
+c     virtual = 2 Re[ (V_s + V_t) (B_s + B_t)^* ]
+c
+c  radiative_bhabha calcola solo i diagrammi di loop di canale s:
+c     virtuals = 2 Re[V_s B_s^*] ,  virtualt = 2 Re[V_s B_t^*]
+c  I diagrammi di canale t sono quelli di canale s con
+c     p2 -> -p3 ,  p3 -> -p2        (crossing e+(in) <-> e-(out))
+c  che scambia B_s <-> B_t e V_s <-> V_t  Quindi,
+c  chiamando radiative_bhabha nel punto incrociato:
+c     virtuals(cross) = 2 Re[V_t B_t^*] ,  virtualt(cross) = 2 Re[V_t B_s^*]
+c  Gli invarianti si scambiano: x12<->x13, x34<->x24, x25<->x35, ...
+c  (radiative_bhabha usa solo prodotti scalari: momenti con energia
+c  negativa vanno bene).
+c ======================================================================
+      implicit none
+      double precision p1(0:3),p2(0:3),p3(0:3),p4(0:3),q(0:3)
+      double precision p1r(0:3),p2r(0:3),p3r(0:3),p4r(0:3)
+      double precision qph(40,0:3)
+      double precision virtual,softvirtual
+      double precision vss,vst,vtt,vts
+      double precision tp,te
+      double precision p2c(0:3),p3c(0:3)
+      common/parameters/ame,ammu,convfac,alpha,pi
+      double precision ame,ammu,convfac,alpha,pi
+      integer mu,i
+      double precision born,soft_integral_ee,egmax,dot
+      external soft_integral_ee,dot
+      integer nquadev,ncoll
+      common/bhquadcount/nquadev,ncoll
+      integer irout
+      common/bhrout/irout
+c --- soglia periferica (DD + quadrupla), in unita' di me^2
+      double precision tquad,tdd
+      parameter (tdd = 10d0)
+      parameter (tquad = 0.05d0)
+c     --- soglia fotone collineare/soffice (COLI, routing r3), su min_i |2 p_i.q|
+      double precision xcoll,xk
+      parameter (xcoll = 3d4)
+      double precision softq
+      integer iqbs
+      data iqbs /0/
+      double precision epsr,argr,eikonalintegral
+      double precision chgr(4),amsr(4)
+      external eikonalintegral
+      logical bhsvbad
+      external bhsvbad
+      real*16 dkq(3),gb1(0:3),gb2(0:3),gf3(0:3),gf4(0:3),gfk(0:3)
+      real*16 gramq,bhqgram,gramdq
+      external bhqgram
+      parameter (gramdq = 1q-10)
+      integer ncollq
+      common/bhcollq/ncollq
+      double precision svrcl,brcl
+
+c --- evento (quasi) degenere: Gram normalizzato dei 4 impulsi
+c     indipendenti piccolo (fotone collineare a un leptone finale,
+c     Gram ~ theta^2, o evento quasi planare). Collier in doppia e'
+c     instabile sotto ~1d-10 -> tutto in quadrupla con LoopTools.
+c     Sotto gramfl (bhquad.F) bhquad0 applica la spinta minima.
+      dkq = 0
+      call bhqrec(p1,p2,p3,p4,q,dkq,0,gb1,gb2,gf3,gf4,gfk)
+      gramq = bhqgram(gb1,gb2,gf3,gfk)
+      if (gramq.lt.gramdq) then
+         ncollq = ncollq + 1
+         te = abs(dot(p1-p3,p1-p3))
+         tp = abs(dot(p2-p4,p2-p4))
+         if (tp.lt.te) then
+            call radiative_bhabha_quadlt(p2,p1,p4,p3,q,egmax,virtual,
+     >           born,softq)
+         else
+            call radiative_bhabha_quadlt(p1,p2,p3,p4,q,egmax,virtual,
+     >           born,softq)
+         endif
+         softvirtual = virtual + born*(1.d0+softq)
+         return
+      endif
+
+      te = abs(dot(p1-p3,p1-p3))
+      tp = abs(dot(p2-p4,p2-p4))
+
+      if (tp.lt.te) then
+         p1r = p2
+         p2r = p1
+         p3r = p4
+         p4r = p3
+      else
+         p1r = p1
+         p2r = p2
+         p3r = p3
+         p4r = p4
+      endif
+
+      xk = 2d0*min(abs(dot(p1,q)),abs(dot(p2,q)),abs(dot(p3,q)),
+     >     abs(dot(p4,q)))
+
+      if (min(te,tp).lt.tdd*ame**2) then
+         if(min(tp,te).le.tquad*ame**2) then
+            call radiative_bhabha_quad(p1r,p2r,p3r,p4r,q,egmax,virtual,
+     >           born,softq)
+            iqbs = 1
+         else
+c     --- regione periferica: Collier DD
+            irout = 2
+            call radiative_bhabha(p1r,p2r,p3r,p4r,q,vss,vst,qph,i)
+
+            do mu = 0,3
+               p2c(mu) = -p3r(mu)
+               p3c(mu) = -p2r(mu)
+            enddo
+            call radiative_bhabha(p1r,p2c,p3c,p4r,q,vtt,vts,qph,i)
+            virtual = vss + vst + vtt + vts
+            irout = 0
+         endif
+c         call radiative_bhabha_quad(p1r,p2r,p3r,p4r,q,virtual)
+c         nquadev = nquadev + 1
+      else
+c     --- COLI in doppia; fotone collineare/soffice -> routing r3
+         irout = 0
+         if (xk.lt.xcoll*ame**2) then
+            irout = 3
+            ncoll = ncoll + 1
+         endif
+c     --- diagrammi di canale s: V_s B_s^*, V_s B_t^*
+         call radiative_bhabha(p1r,p2r,p3r,p4r,q,vss,vst,qph,i)
+c     --- diagrammi di canale t, per crossing: V_t B_t^*, V_t B_s^*
+         do mu = 0,3
+            p2c(mu) = -p3r(mu)
+            p3c(mu) = -p2r(mu)
+         enddo
+         call radiative_bhabha(p1r,p2c,p3c,p4r,q,vtt,vts,qph,i)
+         virtual = vss + vst + vtt + vts
+         irout = 0
+      endif
+
+
+      if (iqbs.eq.1) then
+         softvirtual = virtual + born*(1.d0+softq)
+         iqbs = 0
+      else
+         call formme(p1r,p2r,p3r,p4r,q,born)
+         softvirtual = virtual + born*(1.d0+
+     >        1.d0*soft_integral_ee(egmax,p1r,p2r,p3r,p4r))
+      endif
+!      print*,'vss,vst,vtt,vts',vss,vst,vtt,vts
+c-----soft part
+!      call bhalltest(p1r,p2r,p3r,p4r,q,egmax,qph,softvirtual,born)
+!      call recola_ampl(1,p1r,p2r,p3r,p4r,q,brcl,
+!     >                       svrcl, qph)
+
+!      print*,'recola',svrcl/brcl
+!      stop
+
+c --- CONTROLLO: sv vicino all'approssimazione PS 1-arg (come in svfactor);
+c     se |sv-(1-arg)| >= 0.5d0 o sv non finito -> tutto in quadrupla (LT)
+      chgr = -1.d0
+      amsr = ame
+
+      epsr = 2.d0*egmax/sqrt(dot(p1r+p2r,p1r+p2r))
+      argr = 2.d0*alpha/pi*eikonalintegral(p1r,p2r,p3r,p4r,chgr,amsr)
+     >     *(-2.d0*dlog(epsr)-1.5d0+2.d0*epsr-0.5d0*epsr**2)
+      if (bhsvbad(softvirtual/born-(1.d0-argr),0.5d0)) then
+         call radiative_bhabha_quadlt(p1r,p2r,p3r,p4r,q,egmax,virtual,
+     >        born,softq)
+         softvirtual = virtual + born*(1.d0+softq)
+      endif
+
+      return
+      end
+
+
+
+

@@ -1,0 +1,6 @@
+c ---- gen_events.F, righe 516-519
+c$$$                  if (icalc.eq.1.and.ie.eq.0) then
+c$$$                     call distributions(weightunw*fmax,k-nsearch,p1cut
+c$$$     >                    ,p2cut,qphcut)
+c$$$                  endif
+

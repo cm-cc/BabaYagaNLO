@@ -1,7 +1,7 @@
 # BabaYaga@NLO
 
 `BabaYaga@NLO` is an event generator for Bhabha scattering, $\mu^+\mu^-$, $\pi^+\pi^-$, photon pair production and
-radiative channels $\mu^+\mu^-\gamma$, $\pi^+\pi^-\gamma$ at flavour factories currently developed by
+radiative channels $\mu^+\mu^-\gamma$, $\pi^+\pi^-\gamma$ and $e^+e^-\gamma$ at flavour factories currently developed by
 C.M. Carloni Calame, M. Ghilardi, A. Gurgone, G. Montagna, M. Moretti, O. Nicrosini, F. Piccinini and F.P. Ucci. [(*)](#footnote)
 
 ## Compiling and running the code
@@ -69,6 +69,10 @@ the following convention:
 - `11` &rarr; FULL
 
 Please notice that to change the subset to be considered, you have to run `make` again.
+In the case of radiative Bhabha scattering $e^+e^-\to e^+e^-\gamma$ (`fs er`) the full set of
+diagrams (all $s$- and $t$-channel contributions) is always included. The event selection on the
+charged leptons is controlled by the parameter `chtag` (double, single or no tagging), which
+allows the description of configurations where one or both leptons are lost in the beam pipe.
 
 ## Hadronic channels
 
@@ -109,6 +113,7 @@ run.
 	- `pi` &rarr; $e^+e^-\to \pi^+\pi^-$ (only ISR corrections).
 	- `mr` &rarr; $e^+e^-\to \mu^+\mu^-\gamma$.
 	- `pr` &rarr; $e^+e^-\to \pi^+\pi^-\gamma$.
+	- `er` &rarr; $e^+e^-\to e^+e^-\gamma$ (radiative Bhabha scattering).	
 - `ecms` &rarr; center of mass energy, in GeV
 - `thmin` &rarr; minimum scattering angle for negative charged leptons (pions) in the final state, in degrees
 - `thmax` &rarr; maximum scattering angle for negative charged leptons
@@ -122,6 +127,15 @@ run.
 - `egmin` &rarr; minimum energy for the signal photon, in GeV
 - `massmin` &rarr; minimum invariant mass of the $\ell^+\ell^-$ system, in GeV
 - `massmax` &rarr; maximum invariant mass of the $\ell^+\ell^-$ system, in GeV
+- `chtag` &rarr; charged-particle tagging for radiative Bhabha scattering (`fs er`).
+  It selects how many of the final-state $e^\pm$ must be detected, i.e. lie within
+  the angular and energy acceptance for charged particles (as defined in `cuts.F`);
+  the signal photon is always required to pass the photon selection (`egmin`, `thgmin`, `thgmax`):
+        - `1` &rarr; both $e^+$ and $e^-$ detected (double tagging)
+        - `2` &rarr; at least one of $e^+$, $e^-$ detected (single tagging)
+        - `3` &rarr; neither $e^+$ nor $e^-$ detected (no tagging): the leptons
+                     escape along the beam pipe and only the photon is observed
+		     
 - `nev` &rarr; number of events to be generated
 - `path` &rarr; directory where to store output files. In *nix systems, the directory is automatically created.
 - `saveevents` &rarr; if saving an ascii file where weighted or unweighted (according to `mode`) events are save. The file is `path/events.dat`.

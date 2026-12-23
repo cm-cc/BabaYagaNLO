@@ -1,0 +1,1564 @@
+c ---- phasespace.F, righe 61-148
+c$$$      
+c$$$      subroutine boost_z(gamma, gbeta, P, Pout)
+c$$$      implicit double precision (a-h, o-z)
+c$$$      dimension P(0:3), Pout(0:3)
+c$$$
+c$$$      e_in  = P(0)
+c$$$      pz_in = P(3)
+c$$$
+c$$$      Pout(0) = gamma * e_in - gbeta * pz_in
+c$$$      Pout(1) = P(1)
+c$$$      Pout(2) = P(2)
+c$$$      Pout(3) = gamma * pz_in - gbeta * e_in
+c$$$
+c$$$      return
+c$$$      end
+c$$$      
+c$$$      subroutine getboostpar(qqp,p1,phqq,thqq,gamma,gbeta,gammax,gbetax)
+c$$$      implicit double precision (a-h, o-z)
+c$$$      double precision qqpbck(0:3),qqp(0:3),p1(0:3),phqq,thqq,p1bck(0:3)
+c$$$      double precision gamma,gbeta,gammax,gbetax,et
+c$$$      
+c$$$      qqpbck=qqp
+c$$$
+c$$$      phqq = -atan2(qqp(2),qqp(1))
+c$$$      call rot_z(qqp,dcos(phqq),dsin(phqq))
+c$$$      thqq = -atan2(qqp(1),qqp(3))
+c$$$      call rot_y(qqp,dcos(thqq),dsin(thqq))
+c$$$      eq   = qqp(0)
+c$$$      qz   = qqp(3)
+c$$$
+c$$$      q2sp = (dabs(qz) - eq) * (dabs(qz) + eq)
+c$$$      qsp   = dsqrt(q2sp)
+c$$$      gamma = dabs(qz) / qsp
+c$$$      gbeta = eq * dsign(1.d0, qz) / qsp
+c$$$      
+c$$$      qqp = qqpbck
+c$$$
+c$$$
+c$$$      p1bck = p1
+c$$$      call rot_z(p1,dcos(phqq),dsin(phqq))
+c$$$      call rot_y(p1,dcos(thqq),dsin(thqq))
+c$$$      call boost_z(gamma,gbeta,p1,p1)
+c$$$      et = dsqrt(p1(0)**2 - p1(1)**2)
+c$$$      betax = -p1(1) / p1(0)
+c$$$
+c$$$      gammax = p1(0)/et
+c$$$      gbetax = -p1(1) / et
+c$$$      call boost_x(gammax,gbetax,p1,p1)
+c$$$      p1= p1bck
+c$$$      return
+c$$$      end
+c$$$
+c$$$            
+c$$$      subroutine fromqptoq(p,phi,th,gamma,beta,gammax,gbetax)
+c$$$c     Applica in sequenza, rotazione di un angolo phi attorno a z
+c$$$c     rotazione di th attorno a y
+c$$$c     Boost lungo z
+c$$$      double precision p(0:3),th,phi,beta,gamma,gammax,gbetax
+c$$$      
+c$$$      call rot_z(p,dcos(phi),dsin(phi))
+c$$$      call rot_y(p,dcos(th),dsin(th))
+c$$$      call boost_z(gamma,beta,p,p)
+c$$$      call boost_x(gammax,gbetax,p,p)
+c$$$      return
+c$$$      end
+c$$$
+c$$$
+c$$$      subroutine rot_y(p, cost, sint)
+c$$$      implicit none
+c$$$      double precision p(0:3), cost, sint, tmp_x
+c$$$
+c$$$      tmp_x = p(1)
+c$$$      p(1)  =  tmp_x * cost + p(3) * sint
+c$$$      p(3)  = -tmp_x * sint + p(3) * cost
+c$$$
+c$$$      return
+c$$$      end
+c$$$      
+c$$$      subroutine rot_z(p, cosf, sinf)
+c$$$      implicit none
+c$$$      double precision p(0:3), cosf, sinf, tmp_x
+c$$$
+c$$$      tmp_x = p(1)
+c$$$      p(1)  = tmp_x * cosf - p(2) * sinf
+c$$$      p(2)  = tmp_x * sinf + p(2) * cosf
+c$$$
+c$$$      return
+c$$$      end      
+
+c ---- phasespace.F, righe 1251-1266
+c$$$         al     = vx*vers(1) + vy*vers(2) + vz*vers(3)
+c$$$         alford = al
+c$$$
+c$$$         al2 = al*al
+c$$$         x1  = (1.d0+al2) + sqrt(4.d0*al2 + s/m1/m1*(1.d0-al2))
+c$$$         x1  = m1*m1*x1/(1.d0 - m1*m1/s*(1.d0-al2))
+c$$$
+c$$$         q2min_1 = x1
+c$$$c         if (nphot.eq.1) q2min = max(q2min,q2min_1)
+c$$$
+c$$$!   if (-al.lt.0.d0) then ! "-" because al here refers to \vec(Q) anti-parallel to vec(vers)
+c$$$         if (al.gt.0d0) then
+c$$$!     --- this should ensure at least one positive solution for |p_3|
+c$$$            q2min_1 = s*m1 / (sqrt(s) - m1)
+c$$$c            if (nphot.eq.1) q2min = max(q2min,q2min_1)
+c$$$         endif
+
+c ---- phasespace.F, righe 1488-1508
+c$$$      if (n3.gt.0.and.n4.gt.0) then
+c$$$         prodp3 = 1.d0
+c$$$         prodp4 = 1.d0
+c$$$         do k = 1,nphot
+c$$$            iempk = emissionpattern(k)
+c$$$            if (iempk.gt.2) then
+c$$$               ptmp = qph(k,:)
+c$$$               p3q  = dot(p3,ptmp)/p3(0)/ptmp(0)
+c$$$               p4q  = dot(p4,ptmp)/p4(0)/ptmp(0)
+c$$$               if (iempk.eq.3) then
+c$$$                  prodp3 = prodp3/p3q
+c$$$               else ! if (iempk.eq.4) then
+c$$$                  prodp4 = prodp4/p4q
+c$$$               endif
+c$$$            endif
+c$$$         enddo
+c$$$         if (iref.eq.3) anum = prodp3
+c$$$         if (iref.eq.4) anum = prodp4
+c$$$         regulator1 = anum/(prodp3+prodp4) * 2.d0
+c$$$         w = w * regulator1
+c$$$      endif
+
+c ---- phasespace.F, righe 2308-2311
+c$$$      print*,'coseno',tridot(p1br,p3)/dsqrt(tridot(p1br,p1br)
+c$$$     >     *tridot(p3,p3))
+c$$$      print*,'cos',cth
+c$$$      if(nfs.eq.0) stop
+
+c ---- phasespace.F, righe 2377-2383
+c$$$      if (regulator2.gt.1.2d5) then
+c$$$         print*,'REG BIG nphot,ierrmis,ncharged,iswitch,klast',
+c$$$     >        nphot,ierrmis,ncharged,iswitch,klast
+c$$$         print*,'reg,factorial',regulator2,factorial(nphot)
+c$$$         print*,'emissionpattern',(emissionpattern(k),k=1,nphot)
+c$$$         print*,'imaxph',imaxph
+c$$$      endif
+
+c ---- phasespace.F, righe 2565-2593
+c$$$      subroutine sample_m2(m2min, m2max, me2, umin, m2, wm2)
+c$$$      implicit none
+c$$$      real*8 m2min, m2max, me2, umin, m2, wm2, r, u, umax, csi(1)
+c$$$      call getrnd(csi,1)
+c$$$      r    = csi(1)
+c$$$      umax = m2max - me2
+c$$$      if (umax.le.umin) then
+c$$$         m2 = m2min
+c$$$         wm2 = 0.d0
+c$$$         return
+c$$$      endif
+c$$$      u   = umin*(umax/umin)**r
+c$$$      m2  = me2 + u
+c$$$      wm2 = u*log(umax/umin)
+c$$$      end
+c$$$      
+c$$$      subroutine sample_m2(m2min, m2max, m2, wm2)
+c$$$      implicit none
+c$$$      real*8 m2min, m2max, r, m2, wm2,csi(1)
+c$$$      call getrnd(csi,1)
+c$$$      r = csi(1)
+c$$$      if (m2max.le.m2min) then
+c$$$         m2  = m2min
+c$$$         wm2 = 0.d0
+c$$$         return
+c$$$      endif
+c$$$      m2  = m2min + r*(m2max-m2min)
+c$$$      wm2 = m2max - m2min
+c$$$      end      
+
+c ---- phasespace.F, righe 2629-3536
+c$$$      
+c$$$**********************************************************************
+c$$$********************TRIAL MARCO STARTING FROM CRF s channel***************
+c$$$**********************************************************************
+c$$$******************************************************************************
+c$$$      subroutine phasespaceCRF(p1,p2,p3,p4,qph,nphot,m1,m2,
+c$$$     .     esoft,cth,w,phsp,ie)
+c$$$! derived from phasespaceStrong2020v2
+c$$$      implicit double precision (a-h,m,o-z)
+c$$$      dimension p1(0:3),p2(0:3),p3(0:3),p4(0:3),Q(0:3),X(0:3),p2b(0:3)
+c$$$      dimension dir3(0:3),dir4(0:3),ptmp(0:3),vers(0:3),p1b(0:3)
+c$$$      dimension p1br(0:3),p2br(0:3),p3b(0:3),p4b(0:3),p3bp(0:3)
+c$$$      dimension p_prop(0:3)
+c$$$      double precision kone(0:3),pcoll(0:3),ptld(0:3),Kfs(0:3),xi(0:3)
+c$$$      double precision vector(0:3),pt13(0:3),t13_val
+c$$$      logical lcond,sol1,sol2,li
+c$$$      double precision regf(4,nphot)
+c$$$      character*2 fs
+c$$$      common/finalstate/fs
+c$$$      parameter (imaxph = 40)
+c$$$      integer emissionpattern(nphot),epreg(nphot)
+c$$$      integer empat(imaxph)
+c$$$      integer*8 pow4(0:imaxph),j8
+c$$$      integer pow2(0:imaxph),icut
+c$$$      common/emissionpattern/empat
+c$$$      parameter (pi = 3.1415926535897932384626433832795029d0)
+c$$$      double precision qph(imaxph,0:3),oph(imaxph),wten(nphot)
+c$$$      double precision csi(1),csi2(2),rnddummy,qbck(nphot,0:3)
+c$$$      common/for_debug/pcoll,denphsp,dir3,dir4,br,bq,onm
+c$$$      common/channelref/iref
+c$$$      common/iwide/iwider,ntot
+c$$$      common/regulators/ich,idummy,regulator1,regulator2,wcoll3,wcoll4
+c$$$      common/radpattern/nph(4)
+c$$$      common/idebugging/idebug
+c$$$      common/idarkon/idarkon
+c$$$      common/phspifirstpows/pow4,pow2,ifirst
+c$$$      data ifirst /0/
+c$$$      integer ice(10)
+c$$$      common/counterv2/ic,ice
+c$$$      data ic,ice/0,10*0/
+c$$$      double precision lambda,norm0
+c$$$      external lambda
+c$$$      real strtm,endtm
+c$$$      common/expcuts/thmin,thmax,emin,zmax,egmin,thgmin,thgmax
+c$$$      common/massainv/amassainvmin,amassainvmax
+c$$$      double precision prob_q2(20)
+c$$$      common/q2samplingprobabilities/prob_q2
+c$$$      common/todistribute/alford
+c$$$      common/denreg/den3
+c$$$      dimension versarr(nphot,0:3),VV(0:3)
+c$$$      dimension xap(nphot),yap(nphot)
+c$$$      common/testq2/tq2
+c$$$      data tq2/-20d0/
+c$$$      common/checkt/tgen,wtgen,cthq,jacphsp,p1br,p3b,p3bb,denom,cthor
+c$$$     >     ,phi,phiq,p3bbb,reg,wdir,wene,tmin,tmax
+c$$$      double precision wdir(2),wene(2)
+c$$$      double precision jacphsp,p3bb(0:3),p3bbb(0:3)
+c$$$      common/counterevent/counterpx,badev
+c$$$      integer counterpx,badev
+c$$$      common/jacobtr/sqrt_jac
+c$$$      double precision sqrt_jac
+c$$$      logical schan,tchan
+c$$$#include "strong2020common.F"
+c$$$
+c$$$      if (ifirst.eq.0) then
+c$$$         ifirst = 1
+c$$$         pow2(0) = 1
+c$$$         pow4(0) = 1
+c$$$         do k = 1,imaxph
+c$$$            pow2(k) = pow2(k-1)*2
+c$$$            pow4(k) = pow4(k-1)*4
+c$$$         enddo
+c$$$      endif
+c$$$
+c$$$      w     = 1.d0
+c$$$
+c$$$      iwider = 0
+c$$$      ntot   = nphot
+c$$$
+c$$$      qph = 0.d0
+c$$$      nph = 0
+c$$$
+c$$$      if (p1(0)+p2(0).lt.(m1+m2+nphot*esoft)) then
+c$$$         phsp = 0.d0
+c$$$         w    = 0.d0
+c$$$         ie = 1
+c$$$         return
+c$$$      endif
+c$$$
+c$$$      phsp  = 1.d0
+c$$$      npart = nphot + 2
+c$$$      nvar  = 3*nphot + 2
+c$$$
+c$$$      ie    = 0
+c$$$      duepigrechi = (2.d0*pi)**(-nvar)
+c$$$
+c$$$      alford = -10d0
+c$$$
+c$$$*****************
+c$$$!! I put this outside in order to raise efficiency
+c$$$!      call get_cos_fer(rnd(1),c,wcos)
+c$$$!      cth = c
+c$$$!      w   = w * wcos
+c$$$c      c = cth
+c$$$! mh, no, reputting it here!!
+c$$$c$$$      call get_cos(fs,nphot,c,wcos)
+c$$$c$$$      cth = c
+c$$$c$$$      w   = w * wcos
+c$$$
+c$$$
+c$$$      cth = 1.d0
+c$$$      
+c$$$*
+c$$$      if (nphot.eq.0) then
+c$$$         mass = p1(0)+p2(0)
+c$$$         sqla = dsqrt(lambda(mass**2,m1**2,m2**2))
+c$$$         phsp = phsp * sqla/8.d0/mass**2
+c$$$         s = dsqrt(1.d0 - c**2)
+c$$$         call getrnd(csi,1)
+c$$$         call getphi(csi(1),phi,wph)
+c$$$         w = w*wph
+c$$$         sphi = sin(phi)
+c$$$         cphi = cos(phi)
+c$$$         p1mod = sqla/2.d0/mass
+c$$$         p3(0) = dsqrt(p1mod**2 + m1**2)
+c$$$         p3(1) = p1mod * sphi * s
+c$$$         p3(2) = p1mod * cphi * s
+c$$$         p3(3) = p1mod * c
+c$$$         p4(0) = mass - p3(0)
+c$$$         p4(1) = - p3(1)
+c$$$         p4(2) = - p3(2)
+c$$$         p4(3) = - p3(3)
+c$$$         phsp = phsp * duepigrechi
+c$$$         return
+c$$$      endif
+c$$$*******************
+c$$$******************
+c$$$
+c$$$      if (fs.eq.'gg') then
+c$$$         print*,'this phase space should not be used for ''gg'''
+c$$$         print*,'Stopping...'
+c$$$         stop
+c$$$      endif
+c$$$
+c$$$* the following for ng >= 1
+c$$$      ncharged = 4
+c$$$!      ncharged = 2
+c$$$      if (fs.eq.'pi') ncharged = 2
+c$$$
+c$$$! cos(th) of electron SET TO 1, in the CRFs it is on the z axis
+c$$$      sth  = sqrt(1.d0 - cth*cth)
+c$$$c$$$      call getrnd(csi,1)
+c$$$c$$$      call getphi(csi(1),phi,wph)
+c$$$c$$$      w    = w*wph
+c$$$      phi  = 0.d0               !Also phi=0 in the CRF, we recover rotation after going back to CRF
+c$$$      sphi = sin(phi)
+c$$$      cphi = cos(phi)
+c$$$
+c$$$      call get_pattern(ncharged,nphot,emissionpattern)
+c$$$      do k = 1,nphot
+c$$$         nph(emissionpattern(k)) = nph(emissionpattern(k)) + 1
+c$$$      enddo
+c$$$
+c$$$      n1 = nph(1)
+c$$$      n2 = nph(2)
+c$$$      n3 = nph(3)
+c$$$      n4 = nph(4)
+c$$$      nis = n1 + n2
+c$$$      nfs = n3 + n4
+c$$$
+c$$$      ei = p1(0)+p2(0)
+c$$$      s  = dot(p1+p2,p1+p2)
+c$$$
+c$$$      vers    =  0.d0
+c$$$      vers(0) =  1.d0
+c$$$      pcoll   =  p1+p2
+c$$$c      call getrnd(csi,1)
+c$$$c      iref = 3
+c$$$c      if (csi(1).gt.0.5d0) iref = 4
+c$$$!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+c$$$      iref = 3  ! no need anymore for iref 3 or 4...??
+c$$$!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+c$$$c      w = w*wref
+c$$$c      if (fs.eq.'pi') iref = 3
+c$$$
+c$$$      if (iref.eq.3) then
+c$$$         vx = sth*cphi
+c$$$         vy = sth*sphi
+c$$$         vz = cth
+c$$$      else
+c$$$         vx = -sth*cphi
+c$$$         vy = -sth*sphi
+c$$$         vz = -cth
+c$$$      endif
+c$$$
+c$$$      dir3(0) =  ei*0.5d0
+c$$$      bb      =  sqrt(1.d0-m1*m1/dir3(0)/dir3(0))
+c$$$      dir3(1) =  dir3(0)*bb*vx
+c$$$      dir3(2) =  dir3(0)*bb*vy
+c$$$      dir3(3) =  dir3(0)*bb*vz
+c$$$      dir4    = -dir3
+c$$$      dir4(0) =  dir3(0)
+c$$$
+c$$$** PHOTONS GENERATION...
+c$$$      pflatc  = 0.d0
+c$$$      pflatc3 = 0.d0
+c$$$      pflatc4 = 0.d0
+c$$$      pflate  = 0.d0
+c$$$      expgg = 0.92d0
+c$$$      ibich = 1
+c$$$      emaxgamma = (p1(0)+p2(0))*0.5d0
+c$$$
+c$$$      xxx = lambda(s,0.d0,(m1+m2)**2)/s
+c$$$      xxx = 0.5d0*sqrt(xxx)
+c$$$      emaxgamma = xxx
+c$$$
+c$$$c      eps  = 2.d0*esoft/sqs
+c$$$      eps  = esoft/Emaxgamma
+c$$$
+c$$$      do k = 1,nphot
+c$$$         wen = 1.d0
+c$$$         en  = esoft
+c$$$         wten(k) = wen
+c$$$         oph(k) = en
+c$$$      enddo
+c$$$
+c$$$      kgiag = -10*nphot ! this recovers the default
+c$$$      klast = -10
+c$$$
+c$$$      if (nis.gt.0) then
+c$$$         call getrnd(csi,1)
+c$$$         ndiff = nis*csi(1)+1
+c$$$         i = 0
+c$$$         do k = 1,nphot
+c$$$            iepk = emissionpattern(k)
+c$$$            if (iepk.le.2) then
+c$$$               i = i + 1
+c$$$               empat(i) = k
+c$$$            endif
+c$$$         enddo
+c$$$         klast = empat(ndiff)
+c$$$      endif
+c$$$! if here i put klast = -10 I recover the original phase space
+c$$$c      klast = -10
+c$$$
+c$$$*** thi is in a common
+c$$$      empat = 0
+c$$$      empat(1:nphot) = emissionpattern
+c$$$*****
+c$$$
+c$$$**** phsp = dQ^2*d\Phi(P- > Q + K_initialstate)*d\Phi(Q-> p3 + p4 + K_finalstate)
+c$$$
+c$$$**** initialization
+c$$$      Q    = p1 + p2
+c$$$      kone = 0.d0
+c$$$      Kfs  = 0.d0
+c$$$      prodomis = 1.d0
+c$$$      prodomfs = 1.d0
+c$$$      p1b     = p1
+c$$$      p2b     = p2
+c$$$****  
+c$$$*     * initial state photons
+c$$$      schan = .false.
+c$$$      tchan = .false.
+c$$$      
+c$$$      call getrnd(csi,1)
+c$$$      probs = 0.d0
+c$$$      probt = 1.d0-probs
+c$$$      if(csi(1).le.probs) schan =.true.
+c$$$      if(csi(1).ge.probs) tchan =.true.
+c$$$      
+c$$$      if(schan) then            !Sample the invariant mass of the FS system
+c$$$         do k = 1,nphot
+c$$$            iepk = emissionpattern(k)
+c$$$            if (iepk.le.2) then
+c$$$               IF (k.ne.klast) THEN
+c$$$                  call getrnd(csi2,2)
+c$$$                  pfl = 0.d0
+c$$$                  if (iepk.eq.1) then
+c$$$                     call collinear(pfl,csi2(1),csi2(2),p1,vers,wverg)
+c$$$                  else
+c$$$                     call collinear(pfl,csi2(1),csi2(2),p2,vers,wverg)
+c$$$                  endif
+c$$$                  w = w * wverg
+c$$$                  call photon_energyv2(pflate,
+c$$$     .                 emaxgamma,esoft,en,wen)
+c$$$                  w = w * wen
+c$$$                  oph(k) = en
+c$$$                  prodomis  = prodomis*en
+c$$$
+c$$$                  qph(k,:) = oph(k)*vers
+c$$$                  pcoll = pcoll - qph(k,:)
+c$$$                  kone = kone + qph(k,:)
+c$$$                  if (iepk.eq.1) then
+c$$$                     p1b = p1b  - qph(k,:)
+c$$$                  else
+c$$$                     p2b = p2b - qph(k,:) 
+c$$$                  endif
+c$$$               ELSE
+c$$$                  continue
+c$$$               ENDIF
+c$$$            endif
+c$$$         enddo
+c$$$         if (
+c$$$     .        (dot(pcoll,pcoll).lt.(m1+m2)**2.or.pcoll(0).lt.0.d0)) then
+c$$$            ie = 1
+c$$$            phsp = 0.d0
+c$$$            w  = 0.d0
+c$$$            ice(1) = ice(1) + 1
+c$$$            return
+c$$$         endif
+c$$$         if (klast.gt.0.and.klast.le.nphot) then
+c$$$!     the first part of the phase space dQ^2*d\Phi(P- > Q + K_initialstate)
+c$$$            iepk = emissionpattern(klast)
+c$$$            call getrnd(csi2,2)
+c$$$            pfl = 0.d0
+c$$$            if (iepk.eq.1) then
+c$$$               call collinear(pfl,csi2(1),csi2(2),p1,vers,wverg)
+c$$$            else
+c$$$               call collinear(pfl,csi2(1),csi2(2),p2,vers,wverg)
+c$$$            endif
+c$$$
+c$$$            w = w * wverg
+c$$$
+c$$$            sqs  = sqrt(s)
+c$$$            si   = tridot(kone,vers)
+c$$$            alam = sqs - kone(0) + si
+c$$$            ro   = dot(p1 + p2 - kone, p1 + p2 - kone)
+c$$$
+c$$$            q2min = max((m1+m2)**2,ro - sqs*alam)
+c$$$            q2min = max((m1+m2)**2,ro - 2.d0*Emaxgamma*alam)
+c$$$
+c$$$            pmodmin  = sqrt(emin*emin - m1*m1)
+c$$$            bmin     = pmodmin/emin
+c$$$            q2mincut = 0.d0
+c$$$
+c$$$            q2min    = max(q2min,amassainvmin,q2mincut)
+c$$$
+c$$$            q2max = ro - eps*2.d0*Emaxgamma*alam
+c$$$!     i.e.         q2max = ro - esoft*2.d0*alam !
+c$$$
+c$$$
+c$$$*****************
+c$$$            if (q2max.le.q2min) then
+c$$$!     print*,q2max,q2min,ro,alam
+c$$$               ie   = 1
+c$$$               phsp = 0.d0
+c$$$               w    = 0.d0
+c$$$               ice(2) = ice(2) + 1
+c$$$               return
+c$$$            endif
+c$$$
+c$$$**************Q2 sampling *********************
+c$$$            prob_q2    = 1.d0
+c$$$            sommatutto = sum(prob_q2)
+c$$$            prob_q2    = prob_q2/sommatutto
+c$$$!     print*,'QMIN',q2min
+c$$$
+c$$$            call sampleq2wR(q2max,q2min,ro,sqs,alam,m1,
+c$$$     .           q2,wq2)
+c$$$
+c$$$            w = w * wq2
+c$$$
+c$$$*****************************************************************
+c$$$            om = (ro-q2)/alam*0.5d0
+c$$$
+c$$$            oph(klast)   = om
+c$$$            qph(klast,:) = oph(klast)*vers
+c$$$
+c$$$            kone  = kone  + qph(klast,:)
+c$$$            pcoll = pcoll - qph(klast,:)
+c$$$            Q     = p1 + p2 - kone
+c$$$
+c$$$            prodomis = prodomis*om
+c$$$
+c$$$            phsp = phsp *0.5d0/abs(Q(0) + om + si) * prodomis
+c$$$
+c$$$            if (iepk.eq.1) then
+c$$$               p1b = p1b  - qph(klast,:)
+c$$$            else
+c$$$               p2b = p2b - qph(klast,:)
+c$$$            endif
+c$$$
+c$$$         endif
+c$$$         
+c$$$      elseif(tchan) then
+c$$$         do k = 1,nphot
+c$$$            iepk = emissionpattern(k)
+c$$$            if (iepk.le.2) then
+c$$$               call getrnd(csi2,2)
+c$$$               pfl = 0.d0
+c$$$               if (iepk.eq.1) then
+c$$$                  call collinear(pfl,csi2(1),csi2(2),p1,vers,wverg)
+c$$$               else
+c$$$                  call collinear(pfl,csi2(1),csi2(2),p2,vers,wverg)
+c$$$               endif
+c$$$               w = w * wverg
+c$$$               call photon_energyv2(pflate,
+c$$$     .              emaxgamma,esoft,en,wen)
+c$$$               w = w * wen
+c$$$               oph(k) = en
+c$$$               prodomis  = prodomis*en
+c$$$
+c$$$               qph(k,:) = oph(k)*vers
+c$$$               pcoll = pcoll - qph(k,:)
+c$$$               kone = kone + qph(k,:)
+c$$$               if (iepk.eq.1) then
+c$$$                  p1b = p1b  - qph(k,:)
+c$$$               else
+c$$$                  p2b = p2b - qph(k,:) 
+c$$$               endif
+c$$$            ELSE
+c$$$               continue
+c$$$            ENDIF
+c$$$            
+c$$$         enddo
+c$$$         phsp = phsp * prodomis
+c$$$         Q     = p1 + p2 - kone
+c$$$      endif
+c$$$
+c$$$      zm2    = dot(Q,Q)
+c$$$      bboost = sqrt(1d0-zm2/Q(0)/Q(0))
+c$$$
+c$$$      if ((zm2.lt.(m1+m2)**2.or.Q(0).lt.0.d0)) then
+c$$$         ie = 1
+c$$$         phsp = 0.d0
+c$$$         w  = 0.d0
+c$$$         ice(3) = ice(3) + 1
+c$$$         return
+c$$$      endif
+c$$$**************** final state photons and Comoving Reference Frame
+c$$$****  see appendix A of JHEP 06 (2015) 023 and Hto4l for the version here
+c$$$c      s34k = dot(Q,Q)
+c$$$c      if (nfs.gt.0) then
+c$$$c         do k = 1,nphot
+c$$$c            iepk = emissionpattern(k)
+c$$$c            if (iepk.gt.2) then
+c$$$c               call getrnd(csi2,2)
+c$$$c               pfl = 0.d0
+c$$$c               if (iepk.eq.3) then
+c$$$c                  call collinear(pfl,csi2(1),csi2(2),p1,vers,wverg)
+c$$$c               else
+c$$$c                  call collinear(pfl,csi2(1),csi2(2),p2,vers,wverg)
+c$$$c               endif
+c$$$c               w = w * wvergc
+c$$$c               emax = s34k-dot(Kfs,Kfs) - 4d0*m1*m1 -4d0*m1*Kfs(0)
+c$$$c               emax = emax /(4.d0*m1+2.d0*dot(vers,Kfs))
+c$$$c               call get_egammasoft(esoft,emax,eg,weg)
+c$$$c               qph(k,:) = eg*vers
+c$$$c               Kfs = Kfs + eg*vers
+c$$$c               prodomfs = prodomfs*eg
+c$$$c               w = w*weg
+c$$$c            endif
+c$$$c         enddo
+c$$$c      endif
+c$$$********************************************************
+c$$$c      E3 = (sqrt(s34k+tridot(Kfs,Kfs)) - Kfs(0))*0.5d0
+c$$$c      if (E3.lt.m1) then
+c$$$c         ie = 1
+c$$$c         w  = 0.d0
+c$$$c         phsp = 0.d0
+c$$$c         return
+c$$$c      endif
+c$$$c      b3 = sqrt(1.d0-m1*m1/E3/E3)
+c$$$c      p3(0)   =  E3
+c$$$c      p3(1:2) =  0d0
+c$$$c      p3(3)   =  b3*E3
+c$$$c      p4(0)   =  p3(0)
+c$$$c      p4(1:3) = -p3(1:3)
+c$$$c      s34 = dot(p3+p4,p3+p4)
+c$$$c      phsp = phsp * b3 * prodomfs * s34/s34k *0.5d0
+c$$$c      phsp = phsp/ (1.d0 + Kfs(0)/sqrt(s34))
+c$$$
+c$$$
+c$$$!! I'M IN THE REFERENCE WHERE p1 and p2 ARE ALWAYS BACK TO BACK
+c$$$!! check the notes for conventions and ideas
+c$$$      qm2     = 4.d0*m1*m1
+c$$$      VV      = 0.d0
+c$$$      versarr = 0.d0
+c$$$      yjac    = 1.d0
+c$$$      if (nfs.gt.0) then
+c$$$         ymin = eps !* sqrt((1.d0-bboost)/(1.d0+bboost)) ! without sqrt seems slightly better
+c$$$         call get_yx(zm2,qm2,nfs,nphot,ymin,yap,xap,yjac,wxy,iexy)
+c$$$         if (iexy.gt.0) then
+c$$$            ie   = 1
+c$$$            phsp = 0.d0
+c$$$            w    = 0.d0
+c$$$            return
+c$$$         endif
+c$$$         w  = w * wxy
+c$$$
+c$$$
+c$$$******
+c$$$         ood3mod =  1.d0/sqrt(tridot(dir3,dir3))
+c$$$         dir3(0) =  sqrt(zm2)*0.5d0
+c$$$         bb      =  sqrt(1.d0 - m1*m1/dir3(0)/dir3(0))
+c$$$         dir3(1) =  dir3(0)*bb*dir3(1)*ood3mod
+c$$$         dir3(2) =  dir3(0)*bb*dir3(2)*ood3mod
+c$$$         dir3(3) =  dir3(0)*bb*dir3(3)*ood3mod
+c$$$         dir4    = -dir3
+c$$$         dir4(0) = -dir4(0)
+c$$$******
+c$$$         
+c$$$
+c$$$         ksf = 0
+c$$$         do k = 1,nphot
+c$$$            iepk = emissionpattern(k)
+c$$$            if (iepk.ge.3) then
+c$$$               ksf = ksf + 1
+c$$$               call getrnd(csi2,2)
+c$$$               pfl = 0.d0
+c$$$               if (iepk.eq.3) then
+c$$$                  call collinear(pfl,csi2(1),csi2(2),dir3,vers,wverg)
+c$$$               else
+c$$$                  call collinear(pfl,csi2(1),csi2(2),dir4,vers,wverg)
+c$$$               endif
+c$$$               w  = w * wverg
+c$$$               versarr(ksf,:) = xap(ksf)*vers
+c$$$               VV             = VV + versarr(ksf,:) ! this is now V in the notes
+c$$$            endif
+c$$$         enddo
+c$$$      endif
+c$$$
+c$$$      oodensp = 1.d0 /(1.d0 + 0.25d0 * dot(VV,VV) + VV(0))
+c$$$      sp      = zm2 * oodensp
+c$$$      if (sp.lt.qm2) then
+c$$$         ie   = 1
+c$$$         phsp = 0.d0
+c$$$         w    = 0.d0
+c$$$         return
+c$$$      endif
+c$$$      sqspm   = sqrt(sp)*0.5d0
+c$$$      versarr = versarr * sqspm
+c$$$
+c$$$      Kfs      = 0.d0
+c$$$      ksf      = 0
+c$$$      if (nfs.gt.0) then
+c$$$         do k = 1,nphot
+c$$$            iepk = emissionpattern(k)
+c$$$            if (iepk.ge.3) then
+c$$$               ksf      =  ksf + 1
+c$$$               qph(k,:) = versarr(ksf,:)
+c$$$               Kfs      = Kfs + qph(k,:)
+c$$$               prodomfs = prodomfs * qph(k,0)
+c$$$            endif
+c$$$         enddo
+c$$$      endif
+c$$$
+c$$$      E1    = sqspm
+c$$$      b1    = sqrt( (1.d0-m1/E1)*(1.d0+m1/E1) )
+c$$$      p1mod = E1 * b1
+c$$$      p3(0) = E1
+c$$$      p3(1) = p1mod*vx
+c$$$      p3(2) = p1mod*vy
+c$$$      p3(3) = p1mod*vz
+c$$$
+c$$$      p4(0) =  p3(0)
+c$$$      p4(1) = -p3(1)
+c$$$      p4(2) = -p3(2)
+c$$$      p4(3) = -p3(3)
+c$$$
+c$$$      yjac  = yjac * (1.d0 + VV(0)) !
+c$$$
+c$$$      phsp = phsp*b1*0.5d0*prodomfs*oodensp*oodensp
+c$$$      phsp = phsp * sqspm**nfs * yjac
+c$$$
+c$$$! this is Q in this frame - I boost back where Q is at rest and then in the lab!
+c$$$      ptld = p3+p4+Kfs
+c$$$
+c$$$!     I get p1-k1 in the RF where Q is at rest
+c$$$      call new_boost(Q,p1b,p1br,1)
+c$$$      
+c$$$!     Boost where Q is at rest and then rotate (Jadach slides). I want to generate cos as the
+c$$$!     relative angle between p1br and p3b in order to sample the t propagator
+c$$$!     Since t = P1br^2+p3b^2-2p1br(0)*p2b(0) +2|vec p1br| |vec p2b| cos
+c$$$!     I wanna sample cos as 1/t(cos) + flat (probably 50-50 in order to sample also s channel and not just t)
+c$$$      
+c$$$c     BOOST
+c$$$      call new_boost(ptld,p3,p3,1)
+c$$$      call new_boost(ptld,p4,p4,1)
+c$$$      p3b = p3
+c$$$      p4b = p4
+c$$$      if (nfs.gt.0) then
+c$$$         do k = 1,nphot
+c$$$            iepk = emissionpattern(k)
+c$$$            if (iepk.ge.3) then
+c$$$               call new_boost(ptld,qph(k,:),qph(k,:),1)
+c$$$               if(iepk.eq.3) p3b = p3b + qph(k,:)
+c$$$               if(iepk.eq.4) p4b = p4b + qph(k,:)
+c$$$            endif
+c$$$         enddo
+c$$$      endif
+c$$$
+c$$$C     Sample cos theta rotation
+c$$$      
+c$$$c$$$      pfl = 0.5d0
+c$$$      if(schan) then
+c$$$         call getrnd(csi,1)
+c$$$         cthq = -1.d0+2.d0*csi(1)
+c$$$         wcos = 2.d0
+c$$$         sthq = dsqrt(1.d0-cthq**2)
+c$$$         w   = w * wcos
+c$$$
+c$$$         call getrnd(csi,1)
+c$$$         call getphi(csi(1),phiq,wph)
+c$$$         cphiq = dcos(phiq)
+c$$$         sphiq = dsin(phiq)
+c$$$         w    = w*wph
+c$$$
+c$$$      elseif(tchan) then
+c$$$*-----------------------------------------------SAMPLE C_13 AND GO BACK TO C AND PHI IN LAB (BAD JACOBIAN)
+c$$$         
+c$$$         pfl = 0.1d0            !The flat sample in cos_t generation
+c$$$!     I generated cth and phi and i want them to be the angle of p3b w.r.t. p1br
+c$$$!     So i get the parameters thq and phiq, that are the parameters to get into the desired position
+c$$$!     with a rotation of thq and phiq IN THIS FRAME
+c$$$         call get_cos_t(pfl,p1br,p3b,c,wcos,1,icut)
+c$$$
+c$$$         if(icut.eq.1) then
+c$$$            phsp = 0.d0
+c$$$            ie = 1
+c$$$            w = 0.d0
+c$$$            return
+c$$$         endif
+c$$$         
+c$$$         tgen = dot(p1br,p1br)+dot(p3b,p3b)-2.d0*p1br(0)*p3b(0)+
+c$$$     >        2.d0*dsqrt(tridot(p1br,p1br)*tridot(p3b,p3b))*c
+c$$$         wtgen = wcos
+c$$$
+c$$$         cthor = c
+c$$$         cth = c
+c$$$         wcrft   =  wcos
+c$$$         sth = dsqrt(1.d0-cth**2)
+c$$$         call getrnd(csi,1)
+c$$$         call getphi(csi(1),phi,wph)
+c$$$         wcrft    = wcrft*wph
+c$$$         
+c$$$         call rotang(p1br,p3b,cth,phi,thq,phiq,icut)
+c$$$
+c$$$         
+c$$$         cthq  = dcos(thq)
+c$$$         sthq  = dsin(thq)
+c$$$         cphiq = dcos(phiq)
+c$$$         sphiq = dsin(phiq)
+c$$$         
+c$$$         if(icut.eq.1) then
+c$$$            phsp = 0.d0
+c$$$            w    = 0.d0
+c$$$            ie   = 1
+c$$$            return
+c$$$         endif
+c$$$
+c$$$         call rot_yv2(p3b,cthq,sthq,p3bp)
+c$$$         p3bb = p3bp
+c$$$         call rot_zv2(p3bp,cphiq,-sphiq,p3bp)
+c$$$         p3bbb = p3bp
+c$$$         
+c$$$         norm0 = dsqrt(p3b(1)**2 + p3b(2)**2 + p3b(3)**2)
+c$$$         x0 = p3b(1) / norm0
+c$$$         z0 = p3b(3) / norm0
+c$$$         denom = dabs(x0 * cthq + z0 * sthq) !Jacobian
+c$$$
+c$$$         if(p1br(1).eq.0d0.and.p1br(2).eq.0.d0) then
+c$$$            denom =sqrt_jac     !This to protect from the numerics
+c$$$         endif
+c$$$
+c$$$         wcrft = wcrft * abs(sthq/denom)
+c$$$         jacphsp = abs(sthq/denom)
+c$$$         w = w*wcrft
+c$$$
+c$$$*----------------------------------------------------------
+c$$$      endif
+c$$$      
+c$$$c     Now cth and phi are the rot angles of p3b in the starting RF
+c$$$      
+c$$$      call rot_yv2(p3,cthq,sthq,p3)
+c$$$      call rot_zv2(p3,cphiq,-sphiq,p3)
+c$$$      call rot_yv2(p4,cthq,sthq,p4)
+c$$$      call rot_zv2(p4,cphiq,-sphiq,p4)
+c$$$!      p3bp = p3+p4
+c$$$      if (nfs.gt.0) then
+c$$$         do k = 1,nphot
+c$$$            iepk = emissionpattern(k)
+c$$$            if (iepk.ge.3) then
+c$$$               call rot_yv2(qph(k,:),cthq,sthq,qph(k,:))
+c$$$               call rot_zv2(qph(k,:),cphiq,-sphiq,qph(k,:))
+c$$$!               p3bp= p3bp+qph(k,:)
+c$$$            endif
+c$$$         enddo
+c$$$      endif
+c$$$
+c$$$
+c$$$
+c$$$      call new_boost(Q,p3,p3,-1)
+c$$$      call new_boost(Q,p4,p4,-1)                                                                                                                                                                             
+c$$$      if (nfs.gt.0) then
+c$$$         do k = 1,nphot
+c$$$            iepk = emissionpattern(k)
+c$$$            if (iepk.ge.3) then
+c$$$               call new_boost(Q,qph(k,:),qph(k,:),-1)                                                                                                                                                        
+c$$$            endif
+c$$$            if (qph(k,0).lt.esoft) then
+c$$$               ie   = 1
+c$$$               phsp = 0.d0
+c$$$               w    = 0.d0
+c$$$               return
+c$$$            endif
+c$$$         enddo
+c$$$      endif
+c$$$
+c$$$      
+c$$$!     The check below checks that when c=-1 or c=+1 we reproduce the value tmin,tmax as from sampling
+c$$$c$$$      call get_cos_t(p1br,p3b,c,wcos)
+c$$$c$$$      p3bp = p3b
+c$$$c$$$      cth = 1.d0
+c$$$c$$$      call reorient_event(p1br, cth, phi, p3b, p3bp)
+c$$$c$$$      print*,'tmin',dot(p1br-p3bp,p1br-p3bp)
+c$$$c$$$      p3bp = p3b
+c$$$c$$$      cth = -1.d0
+c$$$c$$$      call reorient_event(p1br, cth, phi, p3b, p3bp)
+c$$$c$$$      print*,'tmin',dot(p1br-p3bp,p1br-p3bp)
+c$$$c$$$
+c$$$c$$$      print*,' '
+c$$$
+c$$$*************************************************************
+c$$$** recalculating kone
+c$$$! not needed...
+c$$$c     kone = 0.d0
+c$$$c      do k = 1,nphot
+c$$$c         kone = kone + qph(k,:)
+c$$$c      enddo
+c$$$**************************
+c$$$c      print*,p3+p4+kone
+c$$$c      stop
+c$$$
+c$$$      if (iref.eq.4) call exchange_mom(p3,p4)
+c$$$
+c$$$      phsp = phsp * duepigrechi*(0.5d0)**npart
+c$$$
+c$$$***********************
+c$$$!     "regulator"... I try only on FINAL STATE (active only for ee and mm...)
+c$$$! this is not needed anymore with CRF techique!!
+c$$$c$$$      if (n3.gt.0.and.n4.gt.0) then
+c$$$c$$$         prodp3 = 1.d0
+c$$$c$$$         prodp4 = 1.d0
+c$$$c$$$         do k = 1,nphot
+c$$$c$$$            iempk = emissionpattern(k)
+c$$$c$$$            if (iempk.gt.2) then
+c$$$c$$$               ptmp = qph(k,:)
+c$$$c$$$               p3q  = dot(p3,ptmp)/p3(0)/ptmp(0)
+c$$$c$$$               p4q  = dot(p4,ptmp)/p4(0)/ptmp(0)
+c$$$c$$$               if (iempk.eq.3) then
+c$$$c$$$                  prodp3 = prodp3/p3q
+c$$$c$$$               else ! if (iempk.eq.4) then
+c$$$c$$$                  prodp4 = prodp4/p4q
+c$$$c$$$               endif
+c$$$c$$$            endif
+c$$$c$$$         enddo
+c$$$c$$$         if (iref.eq.3) anum = prodp3
+c$$$c$$$         if (iref.eq.4) anum = prodp4
+c$$$c$$$         regulator1 = anum/(prodp3+prodp4) * 2.d0
+c$$$c$$$         w = w * regulator1
+c$$$c$$$      endif
+c$$$*******************
+c$$$
+c$$$*******breaking down the product in the denominator
+c$$$      iswitch    = 1
+c$$$      if (ncharged.eq.2) iswitch = 0
+c$$$      regulator2 = 1.d0
+c$$$      if (fs.eq.'pi') iswitch = 0
+c$$$      do k = 1,nphot
+c$$$         regf(1,k) = 1 / dot(p1,qph(k,:))
+c$$$         regf(2,k) = 1 / dot(p2,qph(k,:))
+c$$$         regf(3,k) = iswitch / dot(p3,qph(k,:))
+c$$$         regf(4,k) = iswitch / dot(p4,qph(k,:))
+c$$$      enddo
+c$$$      anum2 = 1.d0
+c$$$      if(schan) then
+c$$$         Q = p3+p4
+c$$$         do k = 1,nphot
+c$$$            if (k.ne.klast) then
+c$$$               if (emissionpattern(k).le.2) then
+c$$$                  anum2 = anum2*regf(emissionpattern(k),k)
+c$$$               else
+c$$$                  Q = Q + qph(k,:)
+c$$$                  anum2 = anum2*regf(emissionpattern(k),k)
+c$$$               endif
+c$$$            endif
+c$$$         enddo
+c$$$         if (klast.gt.0.and.klast.le.nphot) then
+c$$$            ro    = dot(Q+qph(klast,:),Q+qph(klast,:))
+c$$$            anum2 = anum2*regf(emissionpattern(klast),klast)
+c$$$            anum2 = anum2*fregen(qph(klast,0),dot(Q,Q),s,ro,m1)
+c$$$         endif
+c$$$      elseif(tchan) then
+c$$$         P_prop = p3 - p1       
+c$$$
+c$$$         do k = 1, nphot
+c$$$            anum2 = anum2 * regf(emissionpattern(k), k)
+c$$$!     t channel (true one of the generated event) transfer
+c$$$            if (emissionpattern(k).eq.1.or.emissionpattern(k).eq.3)
+c$$$     >           then
+c$$$               P_prop = P_prop + qph(k, :)
+c$$$            endif
+c$$$         enddo
+c$$$
+c$$$!     Propagator F = 1 / t
+c$$$         t_val = dot(P_prop, P_prop)
+c$$$         F_num = -1.d0 / t_val
+c$$$         anum2 = anum2 * F_num
+c$$$
+c$$$      endif
+c$$$      
+c$$$      
+c$$$      
+c$$$*** gemini optimized
+c$$$!     Initialize the total sum
+c$$$c         call cpu_time(strtm)
+c$$$      
+c$$$      den3s = 0.d0
+c$$$!     Loop over all 2**nphot combinations using 'i' as a bitmask
+c$$$      do i = 0, 2**nphot - 1
+c$$$         cis = 1.d0             ! Default value for cis12 (used if na=0)
+c$$$         cfs = 1.d0             ! Product term for "Group 1"
+c$$$         na = 0                 ! Counter for "Group 0" (bit = 0)
+c$$$         nb = 0                 ! Counter for "Group 1" (bit = 1)
+c$$$         Q  = p3 + p4           ! Initialize vector sum
+c$$$         X  = p1 + p2
+c$$$! Inner loop to partition items based on the bits of 'i'
+c$$$         do k = 1, nphot
+c$$$! Efficiently get the (k-1)-th bit of i
+c$$$            ii = ibits(i, k-1, 1)
+c$$$            select case (ii)
+c$$$            case (0)            ! Item k is in "Group 0"
+c$$$               na = na + 1
+c$$$c     cis = cis * (regf(1,k) + regf(2,k))
+c$$$            case (1)            ! Item k is in "Group 1"
+c$$$               nb = nb + 1
+c$$$               Q = Q + qph(k,:)
+c$$$               cfs = cfs * (regf(3,k) + regf(4,k))
+c$$$            end select
+c$$$! Store the bit value (0 or 1) for this item
+c$$$            epreg(k) = ii
+c$$$         enddo
+c$$$! Calculate the dot product of the summed vector Q
+c$$$         q2 = dot(q, q)
+c$$$! Calculate cis12 term
+c$$$         if (na.gt.0) then
+c$$$! "Group 0" is not empty. Use the optimized O(N) calculation.
+c$$$            cis12_prod  = 1.d0
+c$$$            cis12_sum_b = 0.d0
+c$$$! Loop once over all photons to find those in "Group 0"
+c$$$            do k = 1, nphot
+c$$$               if (epreg(k).eq.0) then
+c$$$!     Add to the product P = product(A_k)
+c$$$                  cis12_prod = cis12_prod * (regf(1,k) + regf(2,k))
+c$$$!     Add to the sum S_B = sum(B_k)
+c$$$                  ro = dot(Q+qph(k,:),Q+qph(k,:))
+c$$$                  cis12_sum_b=cis12_sum_b+fregen(qph(k,0),q2,s,ro,m1)
+c$$$               endif
+c$$$            enddo
+c$$$! cis12 = (P * S_B) / na
+c$$$            cis12 = (cis12_prod * cis12_sum_b) / dble(na)
+c$$$         else
+c$$$! "Group 0" is empty, use the default value
+c$$$            cis12 = 1.d0
+c$$$         endif
+c$$$! Add the contribution from this combination to the total sum
+c$$$         den3s = den3s + cis12 * cfs
+c$$$      enddo
+c$$$
+c$$$*********************************
+c$$$!     t channel
+c$$$
+c$$$!     Denominator
+c$$$      den3t = 0.d0
+c$$$      do i = 0, 2**nphot - 1
+c$$$         c13    = 1.d0          ! electron line (1-3)
+c$$$         c24    = 1.d0          ! positron line (2-4)
+c$$$         P_prop = p3 - p1
+c$$$         
+c$$$!     All possible photon partitioning
+c$$$         do k = 1, nphot
+c$$$            ii = ibits(i, k-1, 1)
+c$$$            select case (ii)
+c$$$            case (0)            ! Photon associated to electron line (1-3)
+c$$$               c13    = c13 * (regf(1,k) + regf(3,k))
+c$$$               P_prop = P_prop + qph(k, :)
+c$$$            case (1)            ! Photon associated to positron line (3-4)
+c$$$               c24    = c24 * (regf(2,k) + regf(4,k))
+c$$$            end select
+c$$$         enddo
+c$$$
+c$$$         t_val = dot(P_prop, P_prop)
+c$$$         F_den = -1.d0 / t_val
+c$$$         den3t = den3t + F_den * c13 * c24
+c$$$      enddo
+c$$$
+c$$$      regulator2 = (ncharged**nphot) * anum2 / (probs*den3s+probt*den3t)
+c$$$
+c$$$
+c$$$
+c$$$      
+c$$$!      print*,'reg',regulator2
+c$$$      w = w * regulator2
+c$$$!-------------------------------------------------
+c$$$      return
+c$$$      end
+
+c ---- phasespace.F, righe 4547-4603
+c$$$            sum=0.d0
+c$$$            sum2=0.d0
+c$$$            l = 20000000
+c$$$            A_phys = (tmin+tmax)*0.5d0
+c$$$            B_phys = (tmax-tmin)*0.5d0
+c$$$            xlo = -c_bound
+c$$$            xhi = c_bound
+c$$$            do i=1,l
+c$$$               call getrnd(csi,2)
+c$$$               phi0 = datan(-dsqrt(sum_A_B / diff_A_B))
+c$$$               arg_tan = phi0 + 0.5d0 * PI * csi(2)
+c$$$               abs_A = 0.5d0 * (abs_tmin + abs_tmax)
+c$$$               T_tan = (Omega * dtan(arg_tan) + B_prime) / abs_A
+c$$$
+c$$$               x       = c_bound * (2.d0 * T_tan)
+c$$$     >              / (1.d0 + T_tan**2)
+c$$$               sqrt_jacob = c_bound * (1.d0 - T_tan**2) /
+c$$$     >              (1.d0 + T_tan**2)
+c$$$         denom_prop = (0.5d0 / c_bound) * ( sum_A_B * (c_bound - x) +
+c$$$     >              diff_A_B * (c_bound + x) )
+c$$$         g2 = Omega / (PI * (denom_prop) * sqrt_jacob)
+c$$$
+c$$$         func = 1.d0/(A_phys+B_phys*x)/sqrt_jacob
+c$$$         func = func/g2
+c$$$         if(abs(func).ge.1d6) then
+c$$$            print*,'AIUTO'
+c$$$            print*,func,x,sqrt_jacob,denom_prop,A_phys+B_phys*x
+c$$$         endif
+c$$$            sum = sum + func
+c$$$               sum2 = sum2 +func**2
+c$$$            enddo
+c$$$            var = sum2/l-(sum/l)**2
+c$$$            print*,'val',sum/l,dsqrt(var/l)
+c$$$
+c$$$            
+c$$$            qA  = A_phys
+c$$$            qB  = B_phys
+c$$$            tm  = A_phys+B_phys*(-c_bound)
+c$$$            tp  = A_phys+B_phys*(c_bound)
+c$$$            qc  = c_bound
+c$$$            qom = sqrt(tm*tp)
+c$$$
+c$$$c     x = xhi
+c$$$            qx   = xhi
+c$$$            qsq  = sqrt((qc-qx)*(qc+qx))
+c$$$            qt   = qx/(qc+qsq)
+c$$$            qGhi = (2.q0/qom)*atan((qA*qt + qB*qc)/qom)
+c$$$
+c$$$c     x = xlo
+c$$$            qx   = xlo
+c$$$            qsq  = sqrt((qc-qx)*(qc+qx))
+c$$$            qt   = qx/(qc+qsq)
+c$$$            qGlo = (2.q0/qom)*atan((qA*qt + qB*qc)/qom)
+c$$$
+c$$$            qexact = qGhi - qGlo
+c$$$            print*,'exact',qexact
+c$$$            stop
+
+c ---- phasespace.F, righe 4607-4669
+c$$$         A_phys    = -0.5d0 * (sum_A_B + diff_A_B)
+c$$$         B_phys    =  0.5d0 * (sum_A_B - diff_A_B) / c_bound
+c$$$         abs_A     =  dabs(A_phys)
+c$$$
+c$$$         log_ratio = dlog(diff_A_B / sum_A_B) ! < 0 (poiche diff < sum)
+c$$$
+c$$$
+c$$$!     Pesi dei 3 canali
+c$$$
+c$$$         beta1 = 1.d0/3.d0 * 2.d0
+c$$$         beta2 = 1.d0/3.d0*c_bound * dabs(x0) /omega*pi
+c$$$         beta3 = -1.d0/3.d0*dabs(z0) /B_phys*log_ratio
+c$$$!     As 1/sigma^2
+c$$$c$$$         beta1 = 0.1d0 * 2.d0
+c$$$c$$$         beta2 = 0.675d0*c_bound * dabs(x0) /omega*pi
+c$$$c$$$         beta3 = -0.225d0*dabs(z0) /B_phys*log_ratio
+c$$$         
+c$$$         betasum = beta1+beta2+beta3
+c$$$
+c$$$         beta1   = beta1/betasum
+c$$$         beta2   = beta2/betasum
+c$$$         beta3   = beta3/betasum
+c$$$         
+c$$$         p_chan1   = beta1
+c$$$         p_chan2   = beta1 + beta2
+c$$$
+c$$$!======================================================================
+c$$$!     2. BRANCHING MONTE CARLO ED ESTRAZIONE DI cost
+c$$$!======================================================================
+c$$$         if (csi(1) .le. p_chan1) then
+c$$$!     --- CANALE 0: Uniforme ---
+c$$$            cost       = c_bound * (-1.d0 + 2.d0 * csi(2))
+c$$$            arg_sin    = c_bound**2 - cost**2
+c$$$            sqrt_jacob = dsqrt(arg_sin)
+c$$$            chi = 1
+c$$$         else if (csi(1) .le. p_chan2) then
+c$$$!     --- CANALE 2: 1/sqrt(D^2 - x^2)/(A_phys + B_phys*x)
+c$$$            phi0       = datan(-dsqrt(sum_A_B / diff_A_B))
+c$$$            arg_tan    = phi0 + 0.5d0 * PI * csi(2)
+c$$$            T_tan      = (Omega * dtan(arg_tan) + B_prime) / abs_A
+c$$$
+c$$$            denom_tan  = 1.d0 + T_tan**2
+c$$$            cost       = c_bound * (2.d0 * T_tan) / denom_tan
+c$$$            sqrt_jacob = c_bound * (1.d0 - T_tan**2) / denom_tan
+c$$$            chi = 2
+c$$$         else
+c$$$!     --- CANALE 3: 1 / (A_phys + B_phys*x) ---
+c$$$            denom_prop = -sum_A_B * ((diff_A_B / sum_A_B)**csi(2))
+c$$$            cost       = (denom_prop - A_phys) / B_phys
+c$$$            sqrt_jacob = dsqrt(c_bound**2 - cost**2)
+c$$$            chi = 3
+c$$$         endif
+c$$$
+c$$$         
+c$$$         denom_prop = A_phys + B_phys * cost
+c$$$
+c$$$         g1     = 1.d0 / (2.d0 * c_bound)
+c$$$         g2         = Omega / (PI * (-denom_prop) * sqrt_jacob)
+c$$$         g3         = B_phys / (log_ratio * denom_prop)
+c$$$
+c$$$         g_tot      = beta1* g1 + beta2 * g2+ beta3*g3
+c$$$
+c$$$         w          = 1.d0 / g_tot      
+
+c ---- phasespace.F, righe 4672-4714
+c$$$      if(abs(sin_th3).ge.1d-6) then
+c$$$         log_ratio = dlog(diff_A_B / sum_A_B)
+c$$$
+c$$$         lim_val = z0*dsign(1.d0,x0)
+c$$$         c_boundq = c_bound
+c$$$         lim_valq = lim_val!*(1.q0-1q-8)
+c$$$         x0q = x0
+c$$$         z0q = z0
+c$$$         sum_a_bq = sum_a_b
+c$$$         diff_a_bq = diff_a_b
+c$$$         tminq = tmin
+c$$$         tmaxq = tmax
+c$$$!         print*,'generazione'
+c$$$         if (csi(1) .le. pflat) then
+c$$$          
+c$$$            cost = c_bound * (-1.d0 + 2.d0 * csi(2))
+c$$$            arg_sin = c_bound**2 - cost**2
+c$$$            sqrt_jacob = dsqrt(arg_sin)
+c$$$            costq= cost
+c$$$         else
+c$$$            print*,'passo dal nwrh'
+c$$$            call getrnd(csi1,2)
+c$$$            csiq = csi1
+c$$$            call nwrh(costq,c_boundq,lim_valq,x0q,z0q,tmaxq,
+c$$$     >          tminq,csiq,wq,1)
+c$$$!     print*,'wq',wq
+c$$$            arg_sin = c_boundq**2 - costq**2
+c$$$            sqrt_jacob = dsqrt(arg_sin)
+c$$$            print*,'pesp nr',wq
+c$$$         endif
+c$$$         g1 = 1.d0 / (2.d0 * c_bound)
+c$$$         call nwrh(costq,c_boundq,lim_valq,x0q,z0q,tmaxq,
+c$$$     >        tminq,csiq,g2q,0)
+c$$$
+c$$$         print*,'tmin,tmax',tmin,tmax
+c$$$         print*,'peso nr',g2q
+c$$$!         print*,'wq',g2q
+c$$$         
+c$$$         g_tot = pflat * g1 + (1.d0 - pflat) * (g2q)
+c$$$         
+c$$$         w     = 1.d0 / g_tot
+c$$$!         print*,' '
+c$$$         cost = costq
+
+c ---- phasespace.F, righe 4717-4753
+c$$$         if(p3(1).eq.0.d0) then
+c$$$            !print*,'evento'
+c$$$            !print*,'x0,z0',x0q,z0q
+c$$$            !print*,'bound',c_boundq,lim_valq
+c$$$            print*,'peso',w
+c$$$            
+c$$$            print*,costq
+c$$$            if (csi(1) .le. pflat) then
+c$$$               cost = c_bound * (-1.d0 + 2.d0 * csi(2))
+c$$$               arg_sin = c_bound**2 - cost**2
+c$$$               if (arg_sin .le. 0.d0) then
+c$$$                  sqrt_jacob = 0.d0
+c$$$               else
+c$$$                  sqrt_jacob = dsqrt(arg_sin)
+c$$$               endif
+c$$$            else
+c$$$               D_val = sum_A_B * dexp(csi1(2) * log_ratio)
+c$$$               cost = -c_bound + 2.d0 * c_bound * (D_val - sum_A_B) /
+c$$$     >              (diff_A_B - sum_A_B)
+c$$$
+c$$$               arg_sin = c_bound**2 - cost**2
+c$$$               sqrt_jacob = dsqrt(arg_sin)
+c$$$
+c$$$            endif
+c$$$            g1 = 1.d0 / (2.d0 * c_bound)
+c$$$            denom_prop = (0.5d0 / c_bound) * (sum_A_B *(c_bound -cost) +
+c$$$     >           diff_A_B * (c_bound + cost) )
+c$$$            g2 = (diff_A_B - sum_A_B) / (2.d0 * c_bound * log_ratio
+c$$$     >           *denom_prop)      
+c$$$!     Densita' totale e peso Monte Carlo
+c$$$            g_tot = pflat * g1 + (1.d0 - pflat) * g2
+c$$$            w     = 1.d0 / g_tot
+c$$$            print*,'peso',w
+c$$$            print*,cost
+c$$$            print*,' '
+c$$$            !stop
+c$$$         endif
+
+c ---- phasespace.F, righe 4756-4787
+c$$$
+c$$$      else
+c$$$         log_ratio = dlog(diff_A_B / sum_A_B)
+c$$$         
+c$$$         if (csi(1) .le. pflat) then
+c$$$            cost = c_bound * (-1.d0 + 2.d0 * csi(2))
+c$$$            arg_sin = c_bound**2 - cost**2
+c$$$            if (arg_sin .le. 0.d0) then
+c$$$               sqrt_jacob = 0.d0
+c$$$            else
+c$$$               sqrt_jacob = dsqrt(arg_sin)
+c$$$            endif
+c$$$         else
+c$$$            D_val = sum_A_B * dexp(csi(2) * log_ratio)
+c$$$            cost = -c_bound + 2.d0 * c_bound * (D_val - sum_A_B) /
+c$$$     >           (diff_A_B - sum_A_B)
+c$$$
+c$$$            arg_sin = c_bound**2 - cost**2
+c$$$            sqrt_jacob = dsqrt(arg_sin)
+c$$$
+c$$$         endif
+c$$$         g1 = 1.d0 / (2.d0 * c_bound)
+c$$$         denom_prop = (0.5d0 / c_bound) * ( sum_A_B * (c_bound - cost) +
+c$$$     >        diff_A_B * (c_bound + cost) )
+c$$$         g2 = (diff_A_B - sum_A_B) / (2.d0 * c_bound * log_ratio
+c$$$     >        *denom_prop)      
+c$$$!     Densita' totale e peso Monte Carlo
+c$$$         g_tot = pflat * g1 + (1.d0 - pflat) * g2
+c$$$         w     = 1.d0 / g_tot
+c$$$         
+c$$$      endif
+c$$$      
+
+c ---- phasespace.F, righe 4796-4999
+c$$$  subroutine nwrh(x_root,c_bound,lim_val,x0,z0,sum_a_b,
+c$$$     >     diff_a_b,csi,w,igen)
+c$$$      implicit none
+c$$$      double precision lim_val,c_bound,csi(2),w,x0,z0,sum_a_b,diff_a_b
+c$$$      double precision p_a1,p_a2,p_a3,p1,p2,p3,n_1,n_2,n_3,sum,x_root
+c$$$      double precision a_phys,b_phys,omega,sqrt_d2_x2,df_val,denom_prop
+c$$$      integer igen,info
+c$$$
+c$$$      call init_normalization(-c_bound, lim_val, x0, z0, sum_a_b,
+c$$$     &           diff_a_b, c_bound, p_a1, n_1)
+c$$$      call init_normalization(lim_val, c_bound, x0, z0, sum_a_b,
+c$$$     &           diff_a_b, c_bound, p_a2, n_2)
+c$$$
+c$$$      if(igen.eq.1) then
+c$$$         if(n_1/n_2.gt.0.d0) then
+c$$$            a_phys = -0.5d0 * (sum_a_b + diff_a_b)
+c$$$            b_phys =  0.5d0 * (sum_a_b - diff_a_b) / c_bound
+c$$$            print*,a_phys,b_phys
+c$$$            print*,n_1,n_2,c_bound
+c$$$            print*,x0,z0
+c$$$            print*,sum_a_b,diff_a_b
+c$$$            print*,lim_val
+c$$$            stop
+c$$$         endif
+c$$$         sum = abs(n_1)+abs(n_2)
+c$$$         p1= abs(n_1)/sum
+c$$$         p2= abs(n_2)/sum
+c$$$
+c$$$         print*,'norm',n_1,n_2
+c$$$         if(csi(1).le.p1) then
+c$$$            print*,'1'
+c$$$            call solve_newton(csi(2),-c_bound,lim_val,x0,z0,
+c$$$     >           sum_a_b,diff_a_b, c_bound, p_a1, n_1, x_root,w,info)
+c$$$         else!if(csi(1).le.p1+p2) then
+c$$$            print*,'2'
+c$$$            call solve_newton(csi(2),lim_val,c_bound,x0,z0,
+c$$$     >           sum_a_b,diff_a_b, c_bound, p_a2, n_2, x_root,w,info)
+c$$$         endif
+c$$$      else
+c$$$         a_phys = -0.5d0 * (sum_a_b + diff_a_b)
+c$$$         b_phys =  0.5d0 * (sum_a_b - diff_a_b) / c_bound
+c$$$         omega  = dsqrt(dabs(sum_a_b * diff_a_b))
+c$$$
+c$$$         sqrt_d2_x2 = dsqrt(c_bound**2 - x_root**2)
+c$$$         
+c$$$         denom_prop = -0.5d0 * (sum_a_b * (c_bound - x_root) 
+c$$$     &                    + diff_a_b * (c_bound + x_root)) / c_bound
+c$$$
+c$$$         df_val = (-x0 * x_root + z0 * sqrt_d2_x2) /
+c$$$     &        (denom_prop * sqrt_d2_x2)
+c$$$
+c$$$         if(x_root.le.lim_val) then
+c$$$            w = df_val/n_1
+c$$$         else
+c$$$            w = df_val/n_2
+c$$$
+c$$$         endif
+c$$$      endif
+c$$$      print*,'peso',w,igen
+c$$$      return
+c$$$      end
+c$$$
+c$$$      subroutine eval_f_and_df(x, a_bound, b_bound, x0, z0, sum_a_b,
+c$$$     &                         diff_a_b, d_bound, u_rand, n_ab, p_a,
+c$$$     &                         f_val, df_val)
+c$$$      implicit none
+c$$$      double precision x, a_bound, b_bound, x0, z0, sum_a_b, diff_a_b
+c$$$      double precision d_bound, u_rand, n_ab, p_a, f_val, df_val
+c$$$      double precision a_phys, b_phys, omega, sqrt_d2_x2, denom_prop
+c$$$      double precision term1, term2, term3, arg_log2, ax_plus_bd2, p_x
+c$$$
+c$$$      a_phys = -0.5d0 * (sum_a_b + diff_a_b)
+c$$$      b_phys =  0.5d0 * (sum_a_b - diff_a_b) / d_bound
+c$$$      omega  = dsqrt(dabs(sum_a_b * diff_a_b))
+c$$$
+c$$$      sqrt_d2_x2 = dsqrt(d_bound**2 - x**2)
+c$$$      
+c$$$      denom_prop = -0.5d0 * (sum_a_b * (d_bound - x) 
+c$$$     &                    + diff_a_b * (d_bound + x)) / d_bound
+c$$$c --- 1. derivata f'(x) = g(x)
+c$$$      df_val = (-x0 * x + z0 * sqrt_d2_x2) / 
+c$$$     &         (denom_prop * sqrt_d2_x2)
+c$$$
+c$$$c --- 2. primitiva P(x)
+c$$$      ax_plus_bd2 = 0.5d0 * (sum_a_b * (d_bound - x) 
+c$$$     &            - diff_a_b * (d_bound + x))
+c$$$      arg_log2    = sqrt_d2_x2 * omega + ax_plus_bd2
+c$$$
+c$$$      term1 = dlog(dabs(denom_prop)) * (z0 * omega + a_phys * x0)
+c$$$      term2 = a_phys * x0 * dlog(dabs(arg_log2))
+c$$$      term3 = x0 * datan(x / sqrt_d2_x2)
+c$$$
+c$$$      p_x   = ((term1 - term2) / omega - term3) / b_phys
+c$$$
+c$$$c --- 3. residuo f(x) = P(x) - P(a) - u * N_ab
+c$$$      f_val = (p_x - p_a) - u_rand * n_ab
+c$$$
+c$$$      return
+c$$$      end
+c$$$
+c$$$
+c$$$      subroutine init_normalization(a_bound, b_bound, x0, z0, sum_a_b,
+c$$$     &                              diff_a_b, d_bound, p_a, n_ab)
+c$$$      implicit none
+c$$$      double precision a_bound, b_bound, x0, z0, sum_a_b, diff_a_b
+c$$$      double precision d_bound, p_a, p_b, n_ab
+c$$$      double precision a_phys, b_phys, rad_term
+c$$$      double precision sqrt_a, sqrt_b, denom_a, denom_b
+c$$$      double precision arg_log2_a, arg_log2_b
+c$$$      double precision num_a, num_b
+c$$$
+c$$$c --- Calcolo dei parametri A (a_phys) e B (b_phys)
+c$$$      a_phys   = -0.5d0 * (sum_a_b + diff_a_b)
+c$$$      b_phys   =  0.5d0 * (sum_a_b - diff_a_b) / d_bound
+c$$$      rad_term = dsqrt(abs((b_phys * d_bound)**2 - a_phys**2))
+c$$$
+c$$$c --- Primitiva in x = a_bound
+c$$$      sqrt_a     = dsqrt(d_bound**2 - a_bound**2)
+c$$$      denom_a    = a_phys + b_phys * a_bound
+c$$$      arg_log2_a = sqrt_a * rad_term + a_phys * a_bound
+c$$$     &           + b_phys * d_bound**2
+c$$$
+c$$$      num_a      = (dlog(dabs(denom_a)) * (z0 * rad_term + a_phys * x0)
+c$$$     &             - a_phys * x0 * dlog(dabs(arg_log2_a))) / rad_term
+c$$$     &             - x0 * datan(a_bound / sqrt_a)
+c$$$
+c$$$      p_a        = num_a / b_phys
+c$$$!      print*,sqrt_a,denom_a,arg_log2_a,num_a
+c$$$      
+c$$$c --- Primitiva in x = b_bound
+c$$$      sqrt_b     = dsqrt(d_bound**2 - b_bound**2)
+c$$$      denom_b    = a_phys + b_phys * b_bound
+c$$$      arg_log2_b = sqrt_b * rad_term + a_phys * b_bound
+c$$$     &           + b_phys * d_bound**2
+c$$$
+c$$$      num_b      = (dlog(dabs(denom_b)) * (z0 * rad_term + a_phys * x0)
+c$$$     &             - a_phys * x0 * dlog(dabs(arg_log2_b))) / rad_term
+c$$$     &             - x0 * datan(b_bound / sqrt_b)
+c$$$      print*,'questo?',a_bound / sqrt_a,b_bound / sqrt_b,
+c$$$     >     datan(a_bound / sqrt_a),datan(b_bound / sqrt_b)
+c$$$      p_b        = num_b / b_phys
+c$$$
+c$$$c --- Integrale definito del canale [a_bound, b_bound]
+c$$$      n_ab = p_b - p_a
+c$$$
+c$$$      return
+c$$$      end
+c$$$      
+c$$$c=======================================================================
+c$$$c solutore newton-raphson
+c$$$c=======================================================================
+c$$$      subroutine solve_newton(u_rand, a_bound, b_bound, x0, z0, sum_a_b,
+c$$$     &     diff_a_b, d_bound, p_a, n_ab, x_root,weight,
+c$$$     &     info)
+c$$$      implicit none
+c$$$      double precision u_rand,a_bound,b_bound,x0, z0, sum_a_b, diff_a_b
+c$$$      double precision d_bound, p_a, n_ab, x_root,weight
+c$$$      integer info
+c$$$
+c$$$      integer iter, max_iter
+c$$$      parameter (max_iter = 100)
+c$$$      double precision tol, x_curr, x_next, f_val, df_val, dx
+c$$$      parameter (tol = 1.d-15)
+c$$$
+c$$$c --- punto di partenza
+c$$$      x_curr = b_bound *(1.d0-1d-5)
+c$$$      info   = 1
+c$$$
+c$$$      do iter = 1, max_iter
+c$$$         call eval_f_and_df(x_curr, a_bound, b_bound, x0, z0, sum_a_b,
+c$$$     &                      diff_a_b, d_bound, u_rand, n_ab, p_a,
+c$$$     &                      f_val, df_val)
+c$$$
+c$$$c$$$c --- protezione da derivata nulla
+c$$$c$$$         if (dabs(df_val) .lt. 1.d-15) then
+c$$$c$$$            info = 2
+c$$$c$$$            return
+c$$$c$$$         endif
+c$$$c$$$
+c$$$         dx     = f_val / df_val
+c$$$         x_next = x_curr - dx
+c$$$
+c$$$c --- protezione not to go beyond limits (passo del punto medio)
+c$$$         if (x_next .le. a_bound) then
+c$$$            x_curr = 0.5d0 * (x_curr + a_bound)
+c$$$         else if (x_next .ge. b_bound) then
+c$$$            x_curr = 0.5d0 * (x_curr + b_bound)
+c$$$         else
+c$$$            x_curr = x_next
+c$$$         endif
+c$$$
+c$$$c --- criterio di convergenza sul passo originale
+c$$$         if (dabs(dx) .lt. tol) then
+c$$$            x_root = x_curr
+c$$$            info   = 0
+c$$$            weight = df_val / n_ab
+c$$$            return
+c$$$         endif
+c$$$      enddo
+c$$$
+c$$$      x_root = x_curr
+c$$$      weight = df_val / n_ab
+c$$$      return
+c$$$      end
+
+c ---- phasespace.F, righe 6989-7015
+c$$$      if (iinit.ne.0) return
+c$$$      iinit = 1
+c$$$      sp = 0.d0
+c$$$      sp(4) = 0.01d0
+c$$$      sp(7) = 0.1d0
+c$$$      sp(9) = 0.d0
+c$$$      sp(10) = 0.1d0
+c$$$      sp(14) = 2.d-3
+c$$$c---- riaccendi UNA riga per volta (le altre restano ai valori originali) ---
+c$$$      sp(7)  = 0.3d0                 ! passo 1: PC  (originale 0.1)
+c$$$      sp(6)  = 0.3d0                 ! passo 3: PQ
+c$$$      sp(8)  = 0.1d0                 ! passo 4: PC2
+c$$$      sp(15) = 0.2d0                 ! passo 5: PN (solo n=2)
+c$$$c     ----------------------------------------------------------------
+c$$$c     DEFAULT = original sampling (all mixture weights off).
+c$$$c     To switch the tuned sampling on, set the values below.
+c$$$c     ----------------------------------------------------------------
+c$$$      c1 = ' '
+c$$$      call getenv('SAMP_PRESET',c1)
+c$$$      if (len_trim(c1).gt.0.and.c1(1:1).eq.'1') then
+c$$$         sp(3)  = 0.25d0
+c$$$         sp(4)  = 0.036d0
+c$$$         sp(6)  = 0.3d0
+c$$$         sp(7)  = 0.3d0
+c$$$         sp(8)  = 0.1d0
+c$$$         sp(15) = 0.2d0
+c$$$      endif
+

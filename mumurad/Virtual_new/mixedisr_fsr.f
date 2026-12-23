@@ -1,4 +1,4 @@
-      Z1_=1/(kp1*kp2*kp3*kp4*me2*mm2 + p3p4*kp1*kp2*kp3*kp4*me2 + 
+      Z1_=1/(kp1*kp2*kp3*kp4*me2*mm2 + p3p4*kp1*kp2*kp3*kp4*me2 +
      & 	  p1p2*kp1*kp2*kp3*kp4*mm2 + p1p2*p3p4*kp1*kp2*kp3*kp4)
       Z2_=p2p3 - p1p3
       Z3_=p1p4 - p2p4
@@ -224,13 +224,13 @@
       Z5_= - p1p2*Z3_
       Z6_= - Z2_*Z6_
       Z2_= - Z1_*Z2_
-      elmat1=C2aeex12e0e*Z4_ + C22aeex12e0e*Z4_ + C12aex12e0ee*Z4_ + 
+      elmat1=C2aeex12e0e*Z4_ + C22aeex12e0e*Z4_ + C12aex12e0ee*Z4_ +
      & C0aeex12e0e*Z5_ - C00aeex12e0e*Z3_ + B0ax12ee*Z6_ + B0ae0e*Z3_
      &  + Z2_
-     
-     
-*******I ENTIRELY EVALUATE THE TWO CONTRIBUTIONS HERE IN THE SAME FILE     
-     
+
+
+*******I ENTIRELY EVALUATE THE TWO CONTRIBUTIONS HERE IN THE SAME FILE
+
       Z1_=1/(kp3**2*kp4**2*me4 + 2*p1p2*kp3**2*kp4**2*me2 + p1p2**2*
      & kp3**2*kp4**2)
       Z2_=mm2*Z1_
@@ -333,7 +333,7 @@
       Z5_= - p1p2*Z3_
       Z6_= - 4*Z2_
       Z2_= - 2*Z2_
-      elmat2= - C2aeex12e0e*Z4_ - C22aeex12e0e*Z4_ - C12aex12e0ee*Z4_ + 
+      elmat2= - C2aeex12e0e*Z4_ - C22aeex12e0e*Z4_ - C12aex12e0ee*Z4_ +
      & C0aeex12e0e*Z5_ - C00aeex12e0e*Z3_ + B0ax12ee*Z6_ + B0ae0e*Z3_
      &  + Z2_
 

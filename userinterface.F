@@ -73,16 +73,17 @@ c      character*12 c1,c2,c3
       integer ioffhvp ,inlovp
       common/offhadrVP_nlovp/ioffhvp,inlovp
 
+
       common/indexfsrdisp/iFSRdisp
       integer iFSRdisp
 !     Related to phi corrections for pipigamma when sqrt(s)\simeq mphi
       common/indexphires/indexphires,indexbr,indexdres
       integer indexphires,indexbr,indexdres
-      
+
       common/doubleresparams/g_rpig,g_phirp,g_phiee,beta_wphi,
      >     PirhoVMD,Cmod_rpi,Cpha_rpi,delta_rho
       double precision g_rpig,g_phirp,g_phiee,beta_wphi,
-     >     PirhoVMD,Cmod_rpi,Cpha_rpi,delta_rho	
+     >     PirhoVMD,Cmod_rpi,Cpha_rpi,delta_rho
       common/kloematparams/mpp,mp0,mkp,mk0,meta,metap,gsigpp,gsigkk,
      >     gf0pp,gf0kk,mf0,msig,b0p,b1p,b2p,lambdap,m2kk,m0kk,lambdakk
      >     ,cf0sigma,gphikk
@@ -93,14 +94,12 @@ c      character*12 c1,c2,c3
       common/brehmstralparams/fv,gv,fa,fp,ma,gphig
       double precision mr,gr,mphi,gphi
       common/resparams/mr,gr,mphi,gphi
-      
+
+      integer ichtag
+      common/chargedtag/ichtag
 
       integer iteubn
       common/teubner/iteubn
-c$$$
-c$$$
-c$$$ for Novosibirsk VP routine, 2015/01/22
-c$$$
       integer inskvp
       common/nskvp/inskvp
 c$$$
@@ -200,13 +199,14 @@ c ;-)  .     1>/dev/null 2>/dev/null &")
 
       ammu = 105.658375d-3
 c$$$      ammu = ammu/4.d0
-
+!      ammu  = 0.510998950d-3
+!      ame = ammu
       ampi = 139.57039d-3      ! for strong2020
 
 !      ame = ampi
       alpha = 1.d0/137.03599908d0
 
-      phmass = 1d-15      
+      phmass = 1d-15
 
       compttens=0
       indexphires=0
@@ -232,7 +232,7 @@ c$$$      ammu = ammu/4.d0
 ** Parameters for e+ + e− → π+ + π− + γ Bremsstrahlung process (17)
 *                 e+ + e− → φ → (f0; f0 + σ)γ → π + π + γ φ direct decay (18)
 *                 e+ + e− → (φ; ω′) → ρπ → π + π + γ Double resonance process
-!   From PDG	
+!   From PDG
       mr=0.77526d0              !Rho mass (GeV)
       gr=0.1478d0               !Rho width (GeV)
       mphi=1.019455d0           ! Omega mass (GeV)
@@ -240,24 +240,24 @@ c$$$      ammu = ammu/4.d0
       g_phiee = 1.258404d-6     ! Partial width for phi->e+e- PDG (GeV)
       fp=92.4d-3                !Pion constant
       gphig = sqrt(0.75d0*mphi*mphi*mphi*g_phiee/(alpha**2*Pi)) ! effective coupling of phi to gamma
-      
+
       g_rpig  = 0.295d0         !Effective coupling of rho->pi gamma
       g_phirp = 0.811d0         !Effective coupling of phi->rho pi
-      
-!!!   https://arxiv.org/pdf/hep-ph/0411113 Bremsstrahlung process 	    
+
+!!!   https://arxiv.org/pdf/hep-ph/0411113 Bremsstrahlung process
       fv=0.14d0
       gv=0.066d0
       fa=0.122d0
       ma=1.23d0
-      
+
 !     ""Mixing angles and modules"" https://arxiv.org/pdf/0901.4440
       beta_wphi     =   163.d0/180.d0*pi
-      PirhoVMD      =   0.645d0 
+      PirhoVMD      =   0.645d0
       Cmod_rpi   = 0.062d0
       Cpha_rpi   = 3.140d0
       delta_rho = 31.28d0/180.d0*pi
 
-      
+
 *     KLOE PARAMETERISATION
       mpp      = ampi           !pi+ mass
       mp0      = 134.9768d-3    !pi0 mass
@@ -280,7 +280,7 @@ c$$$      ammu = ammu/4.d0
       m0kk     = 0.363d0
       lambdakk = 1.24d0
       cf0sigma = 0.015d0
-      
+
 *     END RADIATIVE CORRECTIONS
 ***** default input values
       fs   = 'mr' ! 'ee' or 'gg' or 'mm' or 'eg' or 'mg' !!! eg = e+e- -> e+e-g
@@ -300,15 +300,19 @@ c$$$      ammu = ammu/4.d0
 ! NEW DEFAULT (it has to be much smaller than \Gamma/M for the M resonance...)
       eps    = 5.d-7
 
+!     tagging 2, at least 1, or 0 electrons
+
+      ichtag = 1
+
 
       egmin  = 0.002d0
       thgmin = 0.d0
       thgmax = 180.d0
 
       iseed        = 10
-      iwriteout    = 100000
+      iwriteout    = 1000
       nsearch      = 40000000
-!      nsearch      = 1000000
+!      nsearch      = 50000
       iverbose     = 0
       eventlimiter = 'w'  ! 'unw' or 'w'
       store        = 'no'
@@ -344,11 +348,14 @@ c$$$      ammu = ammu/4.d0
 ******* 10 ->ISR
 ******* 01 ->FSR
 ******* 11 ->FULL
-      ifisrfsr =  11
+      ifisrfsr = 11
+
+
 
 *     option to switch off FSR dispersive corrections both to pp and pr
       iFSRdisp = 1
-      
+
+
 *     option to switch on the pion form factor [0/1]
       icoulomb = 0
       what_ffpi = 'cmd3'
@@ -595,7 +602,9 @@ c     .'123456789*123456789*123456789*123456789'
      .           c.eq.'nwrite'.or.
      .           c.eq.'verbose'.or.
      .           c.eq.'icoulomb'.or.
-     .           c.eq.'nphot') then
+     .           c.eq.'nphot'.or.
+     .           c.eq.'chtag' ) then
+
             ctmp = cinput(k+1:)
             kk = index(ctmp,'.')
             if (kk.gt.0) ctmp = ctmp(:kk-1)
@@ -606,6 +615,7 @@ c     .'123456789*123456789*123456789*123456789'
             if (c.eq.'verbose') iverbose = ix
             if (c.eq.'nphot')   nphotmode = ix
             if (c.eq.'icoulomb')   icoulomb = ix
+            if (c.eq.'chtag')   ichtag=ix
          else
             ctmp = cinput(k+1:)
             kk = index(ctmp,'.')
@@ -724,15 +734,14 @@ c     Here i take indexphires (x,y,z) and i take out three indexes ->Bremstrahlu
       indexdres   = mod(indexphires,10)    !z
       indexphires = mod(indexphires/10,10) !y
 
-c$$$
-c$$$      if (ord.eq.'born'.or.nphotmode.eq.0) then
-c$$$         thmin = 1.d0
-c$$$         thmax = pi - 1d0
-c$$$      else
-c$$$
-c$$$  thmin = 1.d0     - 0.25d0 ! to allow for acoll cut
-c$$$  thmax = pi - 1d0 + 0.25d0 ! to allow for acoll cut
-c$$$  endif
+
+*** PROTECTING EMIN
+      if (fs(1:1).eq.'e') emin = max(emin,ame)
+      if (fs(1:1).eq.'m') emin = max(emin,ammu)
+      if (fs(1:1).eq.'p') emin = max(emin,ampi)
+****
+
+
 
       ebeam = ecms/2.d0
 c
@@ -845,7 +854,7 @@ c      print*,setkey(36),'--> energy spread for positron beam (GeV)'
       print*,'           (*) for pi+pi+g only options 0 and 1'
 
       print*,setkey(38),'--> which FF to use [strong2020/cmd2/cmd3/'//
-     .     'bwsum2/bwsum3/snd/babar/besiii/kloe2/phokhara]'
+     .     'bwsum2/bwsum3/snd/babar/besiii/kloe2/phokhara/bern]'
       return
       end
 c

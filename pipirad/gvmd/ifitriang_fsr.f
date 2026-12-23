@@ -1,4 +1,3 @@
-
       Z1_=1/( - 2*kp2*kp3*kp4*me2*me4 + 4*kp2**2*kp3*kp4*me4 + 2*kp1**2
      & *kp2*kp3*kp4*me2 - 2*p1p2*kp2*kp3*kp4*me4 + 4*p1p2*kp2**2*kp3*
      & kp4*me2 - 4*p1p2*kp1*kp2*kp3*kp4*me2 + 2*p1p2*kp1**2*kp2*kp3*kp4
@@ -13,7 +12,7 @@
       Z4_=1/(kp3**2*kp4*me4 - p1p2**2*kp3**2*kp4)
       Z5_=1/( - kp2*kp3*kp4*me2*me4 + 2*kp2**2*kp3*kp4*me4 + kp1**2*kp2
      & *kp3*kp4*me2 - p1p2*kp2*kp3*kp4*me4 + 2*p1p2*kp2**2*kp3*kp4*me2
-     &  - 2*p1p2*kp1*kp2*kp3*kp4*me2 + p1p2*kp1**2*kp2*kp3*kp4 + 
+     &  - 2*p1p2*kp1*kp2*kp3*kp4*me2 + p1p2*kp1**2*kp2*kp3*kp4 +
      & p1p2**2*kp2*kp3*kp4*me2 - 2*p1p2**2*kp1*kp2*kp3*kp4 + p1p2**3*
      & kp2*kp3*kp4)
       Z6_=1/( - kp1*kp3*kp4*me2*me4 + kp1*kp2**2*kp3*kp4*me2 + 2*kp1**2
@@ -398,7 +397,7 @@
       Z16_= - Z1_*Z40_
       Z10_=Z10_ + Z16_
       elmat2=C0aex25x34m1em2*Z15_ + C0aex15x34m2em1*Z9_ + C0aeex12m1em2
-     & *Z14_ + B0ax34m1m2*Z7_ + B0ax25em2*Z8_ + B0ax15em1*Z11_ + 
+     & *Z14_ + B0ax34m1m2*Z7_ + B0ax25em2*Z8_ + B0ax15em1*Z11_ +
      & B0ax12m1m2*Z12_ + B0aeem2*Z13_ + B0aeem1*Z10_
 
 *** STATS: original	20P 10940M 1865A : 12845
@@ -574,8 +573,8 @@
       Z6_= - 4*Z4_
       Z4_=2*Z4_
       elmat2=elmat2+
-     & D3aex15ex250x34em1em2*Z7_ + D33aex15ex250x34em1em2*Z14_ + 
-     & D23aex15ex250x34em1em2*Z25_ + D1aex15ex250x34em1em2*Z8_ + 
-     & D13aex15ex250x34em1em2*Z2_ + D12aex15ex250x34em1em2*Z5_ + 
-     & D11aex15ex250x34em1em2*Z3_ + D00aex15ex250x34em1em2*Z6_ + 
+     & D3aex15ex250x34em1em2*Z7_ + D33aex15ex250x34em1em2*Z14_ +
+     & D23aex15ex250x34em1em2*Z25_ + D1aex15ex250x34em1em2*Z8_ +
+     & D13aex15ex250x34em1em2*Z2_ + D12aex15ex250x34em1em2*Z5_ +
+     & D11aex15ex250x34em1em2*Z3_ + D00aex15ex250x34em1em2*Z6_ +
      & C0ax15ex34m1em2*Z4_

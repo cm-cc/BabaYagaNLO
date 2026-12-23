@@ -1,0 +1,572 @@
+c ---- sv.F, righe 204-210
+c$$$      if(q2.ge.0.d0) then
+c$$$         vpolc = 0.d0
+c$$$         return
+c$$$      else
+c$$$         vpolc = 1.d0
+c$$$         return
+c$$$      endif
+
+c ---- sv.F, righe 213-222
+c$$$      if (q2.gt.15) then
+c$$$cc         vpolc = 1.d0 + 1d0*(0.d0,1.d0)
+c$$$         vpolc = 1.d0
+c$$$c         continue
+c$$$         return
+c$$$      else
+c$$$         vpolc = 0.d0
+c$$$c         continue
+c$$$         return
+c$$$      endif
+
+c ---- sv.F, righe 468-478
+c$$$               do i=1,6
+c$$$                  j = iresbh(i)
+c$$$                  AMC = AM(J) !- EAM(J)
+c$$$                  GEC = GE(J) !- EGE(J)
+c$$$                  GTC = GT(J) !- EGT(J)
+c$$$                  V   = 3.D0*GEC/AMC / ALPHA
+c$$$                  restm = restm +
+c$$$     .                 V * st(k) / ( st(k)-AMC*AMC+im*GTC*AMC )
+c$$$                  ressp = ressp -
+c$$$     .                 V * st(k) / (-st(k)-AMC*AMC+im*GTC*AMC )
+c$$$               enddo
+
+c ---- sv.F, righe 1072-1080
+c$$$#ifdef COLLIER
+c$$$         call Init_cll(5,3,path(1:len_trim(path))//'cll_out')
+c$$$         call SetMode_cll(1)    ! 1 is COLI, 2 DD, 3 both. 1 is faster
+c$$$         call InitCacheSystem_cll(1,5)
+c$$$         call SetDeltaUV_cll(deltauv)
+c$$$         call SetMuUV2_cll(mu2dim)
+c$$$         call SetmuIR2_cll(phmass*phmass)
+c$$$c         print*, 'cll phmass',phmass, mu2dim,deltauv
+c$$$#endif
+
+c ---- sv.F, righe 1189-1200
+c$$$                        if(eventlimitersv.eq.'unw') then
+c$$$                           call new_boost(p1,p1,p1br1,1)
+c$$$                           call new_boost(p1,p2,p2br1,1)
+c$$$                           beta_rel= dsqrt(1.d0-dot(p2br,p2br)
+c$$$     >                          /p2br1(0)**2)
+c$$$                           eta_c = 2d0*pi*alpha/(2d0*beta_rel/
+c$$$     >                          (1.d0+beta_rel**2))
+c$$$
+c$$$                           if(eta_c.ge.0.1d0) then
+c$$$                              sv = sv/eta_c
+c$$$                           endif
+c$$$                        endif
+
+c ---- sv.F, righe 1269-1279
+c$$$*-----------------COULOMB CORRECTION AT THRESHOLD TO UNWEIGHT
+c$$$               if(eventlimitersv.eq.'unw') then
+c$$$                  call new_boost(p1,p1,p1br1,1)
+c$$$                  call new_boost(p1,p2,p2br1,1)
+c$$$                  beta_rel= dsqrt(1.d0-dot(p2br,p2br)/p2br1(0)**2)
+c$$$                  eta_c = 2d0*pi*alpha/(2d0*beta_rel/(1.d0+beta_rel**2))
+c$$$
+c$$$                  if(eta_c.ge.0.1d0) then
+c$$$                     sv = sv*eta_c
+c$$$                  endif
+c$$$               endif
+
+c ---- sv.F, righe 1456-1466
+c$$$                    if(ng.eq.2) then
+c$$$                       x = (pin1(0) - qphmat(j,0))/pin1(0)
+c$$$                       P0ap = (1.d0 + x**2)/(1-x)
+c$$$
+c$$$                       P1oP0 = -alpha/2.d0/pi*(2.d0*log(x)*log(1.d0-x)+
+c$$$     >                      1.5d0*log(x) +((1.5d0+3.5d0*x)*log(x) +
+c$$$     >                      0.5d0*(1.d0+x)*log(x)**2 +
+c$$$     >                      5.d0*(1.d0-x))/P0ap)
+c$$$                       svpureoal = svpureoal +P1oP0
+c$$$                       
+c$$$                    endif
+
+c ---- sv.F, righe 1526-1533
+c$$$         print*,'deltasv',deltasv,ierrtc
+c$$$         if(deltasv.ge.1d5) then
+c$$$            print*,pin1br
+c$$$            print*,pin2br
+c$$$            print*,p1br
+c$$$            print*,p2br
+c$$$            print*,qbr
+c$$$         endif
+
+c ---- sv.F, righe 1635-1640
+c$$$               else
+c$$$                  call recola_ampl(0,pin1,pin2,p1,p2,p2,brcl,svrcl
+c$$$     .                           ,qphmat)
+c$$$                  sv=svrcl/brcl
+c$$$                  stop
+c$$$               endif
+
+c ---- sv.F, righe 1883-1894
+c$$$
+c$$$         sv= 1-arg+deltasv+arg**2/2.d0-arg*deltasv
+c$$$
+c$$$  print*,-arg+deltasv+arg**2/2.d0-arg*deltasv-
+c$$$     >        aopi*(2.d0*dlog(eps)*(dlog(s/ame**2)-1))-
+c$$$     >        (aopi**2)*(2.d0*(dlog(eps)*(dlog(s/ame**2)-1))**2+
+c$$$     >     2.d0*dlog(eps)*(dlog(s/ame**2)-1)*(3.d0/2.d0*dlog(s/ame**2)
+c$$$     >        +2.d0*pi**2/6.d0-2.d0))
+c$$$  print*,deltasv*arg
+c$$$         s=dot(pin1+pin2,pin1+pin2)
+c$$$         print*,2.d0*dlog(eps)*(dlog(s/ame**2)-1)*deltasv*aopi
+c$$$     >    +3.d0/2.d0*(dlog(s/ame**2)-1)*deltasv*aopi
+
+c ---- sv.F, righe 1975-2427
+c$$$      subroutine radiative_bhabha(p1,p2,p3,p4,q,virtuals,virtualt,qph,i)
+c$$$c ======================================================================
+c$$$c  e-(p1) e+(p2) -> e-(p3) e+(p4) gamma(q)
+c$$$c  Correzioni virtuali FOTONICHE dei diagrammi di canale s, interferite con
+c$$$c    - il Born di canale s  -> virtuals  (mes)
+c$$$c    - il Born di canale t  -> virtualt  (met)
+c$$$c
+c$$$c  File generati (in eerad/virtual):
+c$$$c    decl_collier.F, pv_collier.F   (collierCalls.m: funzioni di loop)
+c$$$c    decl.F, def_ciso.F, def_me.F   (fortranDefs.m: ciso(n), mes(i), met(i))
+c$$$c    bhkin.h                        (common /bhkin/: prodotti scalari e den)
+c$$$c  Tracce ts(a), tt(a): subroutine compilate a parte (FORM + splitTS.py +
+c$$$c    splitSub.py): bh_tstt_all(ts,tt) -> bh_tstt_001, bh_tstt_002, ...
+c$$$c ======================================================================
+c$$$#ifdef COLLIER
+c$$$      use collier
+c$$$#endif
+c$$$      implicit none
+c$$$      double precision p1(0:3),p2(0:3),p3(0:3),p4(0:3),q(0:3)
+c$$$      double precision qph(40,0:3)
+c$$$      double precision virtuals,virtualt
+c$$$      double precision deltauv,lambda2,mu2dim,m2min
+c$$$      common/loop/deltauv,lambda2,mu2dim,m2min
+c$$$      external dot
+c$$$      double precision dot,tmin
+c$$$
+c$$$c --- prodotti scalari, denominatori, /parameters/ (ame, alpha, pi):
+c$$$c     nel common, condiviso con le subroutine delle tracce
+c$$$      include 'eerad/virtual/bhkin.h'
+c$$$
+c$$$      double precision e2,e6,me2
+c$$$c --- invarianti x_ij (argomenti delle funzioni di loop)
+c$$$      double precision x12,x13,x14,x15,x23,x24,x25,x34,x35,x45
+c$$$c --- risultati
+c$$$      double complex summes,summet
+c$$$      
+c$$$c --- LT if needed
+c$$$      common/lt/ltint,quadevents,ilt
+c$$$      integer ltint,quadevents,ilt,i
+c$$$      double complex elt(348)
+c$$$
+c$$$c     -----Routing
+c$$$      integer irout
+c$$$      common/bhrout/irout
+c$$$      
+c$$$c --- generati da Mathematica (decl.F dichiara ciso, ts, tt, mes, met)
+c$$$      include 'eerad/virtual/decl_collier.F'
+c$$$      include 'eerad/virtual/decl.F'
+c$$$      include 'eerad/virtual/decl_ct.F'
+c$$$      include 'eerad/virtual/decl_wct.F'
+c$$$      
+c$$$c ----------------------------------------------------------------------
+c$$$c     costanti e cinematica
+c$$$c ----------------------------------------------------------------------
+c$$$      e2  = 4.d0*pi*alpha
+c$$$      e6  = e2*e2*e2
+c$$$      me2 = ame*ame
+c$$$
+c$$$      p1p2 = dot(p1,p2)
+c$$$      p1p3 = dot(p1,p3)
+c$$$      p1p4 = dot(p1,p4)
+c$$$      p2p3 = dot(p2,p3)
+c$$$      p2p4 = dot(p2,p4)
+c$$$      p3p4 = dot(p3,p4)
+c$$$      kp1  = dot(p1,q)
+c$$$      kp2  = dot(p2,q)
+c$$$      kp3  = dot(p3,q)
+c$$$      kp4  = dot(p4,q)
+c$$$
+c$$$c     tutte le masse = ame (Bhabha)
+c$$$      x12 = 2d0*me2 + 2d0*p1p2
+c$$$      x13 = 2d0*me2 - 2d0*p1p3
+c$$$      x14 = 2d0*me2 - 2d0*p1p4
+c$$$      x15 =     me2 - 2d0*kp1
+c$$$      x23 = 2d0*me2 - 2d0*p2p3
+c$$$      x24 = 2d0*me2 - 2d0*p2p4
+c$$$      x25 =     me2 - 2d0*kp2
+c$$$      x34 = 2d0*me2 + 2d0*p3p4
+c$$$      x35 =     me2 + 2d0*kp3
+c$$$      x45 =     me2 + 2d0*kp4
+c$$$
+c$$$c     propagatori fotonici: 1/x_ij
+c$$$      denp1p2 = 1d0/x12
+c$$$      denp1p3 = 1d0/x13
+c$$$      denp1p4 = 1d0/x14
+c$$$      denp2p3 = 1d0/x23
+c$$$      denp2p4 = 1d0/x24
+c$$$      denp3p4 = 1d0/x34
+c$$$c     propagatori dell'elettrone: 1/(x_ij - me2), scritti senza cancellazioni
+c$$$      denp1k  = -1d0/(2d0*kp1)
+c$$$      denp2k  = -1d0/(2d0*kp2)
+c$$$      denp3k  =  1d0/(2d0*kp3)
+c$$$      denp4k  =  1d0/(2d0*kp4)
+c$$$
+c$$$c ----------------------------------------------------------------------
+c$$$c     funzioni di loop: una chiamata Collier per struttura
+c$$$c ----------------------------------------------------------------------
+c$$$c      tmin = 10d0
+c$$$#ifdef COLLIER
+c$$$      if (irout.eq.3) then
+c$$$         include 'eerad/virtual/pv_collier_r3.F'
+c$$$      elseif(irout.eq.2) then
+c$$$         call SetMode_cll(2)
+c$$$         include 'eerad/virtual/pv_collier.F'
+c$$$         call SetMode_cll(1)
+c$$$      else
+c$$$         include 'eerad/virtual/pv_collier.F'
+c$$$      endif
+c$$$#endif
+c$$$c$$$      if(i.eq.1) then
+c$$$c$$$         include 'eerad/virtual/pv_collier.F'
+c$$$c$$$      elseif(i.eq.2) then
+c$$$c$$$         include 'eerad/virtual/rout15pt.F'
+c$$$c$$$      elseif(i.eq.3)	then
+c$$$c$$$         include 'eerad/virtual/rout25pt.F'
+c$$$c$$$      elseif(i.eq.4)	then
+c$$$c$$$         include 'eerad/virtual/rout35pt.F'
+c$$$c$$$      elseif(i.eq.5)	then
+c$$$c$$$         include 'eerad/virtual/rout45pt.F'
+c$$$c$$$      elseif(i.eq.6) then
+c$$$c$$$         include 'eerad/virtual/rout55pt.F'
+c$$$c$$$      elseif(i.eq.7) then
+c$$$c$$$         include 'eerad/virtual/rout65pt.F'
+c$$$c$$$      elseif(i.eq.8)	then
+c$$$c$$$         include 'eerad/virtual/rout75pt.F'
+c$$$c$$$      elseif(i.eq.9)	then
+c$$$c$$$         include 'eerad/virtual/rout85pt.F'
+c$$$c$$$      elseif(i.eq.10)	then
+c$$$c$$$         include 'eerad/virtual/rout95pt.F'
+c$$$c$$$
+c$$$c$$$      endif
+c$$$
+c$$$      
+c$$$c     ----------------------------------------------------------------------
+c$$$c     coefficienti ciso(n); tracce ts(a), tt(a) (subroutine a parte,
+c$$$c     legge prodotti scalari e den dal common /bhkin/); diagrammi
+c$$$c ----------------------------------------------------------------------
+c$$$      include 'eerad/virtual/def_ciso.F'
+c$$$      call bh_tstt_all(ts,tt)
+c$$$      include 'eerad/virtual/def_me.F'
+c$$$
+c$$$      summes = sum(mes)
+c$$$      summet = sum(met)
+c$$$
+c$$$c ----------------------------------------------------------------------
+c$$$c     controtermini:
+c$$$c ----------------------------------------------------------------------
+c$$$
+c$$$#ifdef COLLIER
+c$$$      call A0_cll(za0ct,dcmplx(me2))
+c$$$      call B0_cll(zb0ct,dcmplx(me2),dcmplx(0d0),dcmplx(me2))
+c$$$      call DB0_cll(zdb0ct,dcmplx(me2),dcmplx(0d0),dcmplx(me2))
+c$$$#endif
+c$$$      
+c$$$      dpsi = (4d0*me2**2*zdb0ct - za0ct + me2)/me2
+c$$$      dme  = -(me2*(2d0*zb0ct - 1d0) + za0ct)/me2
+c$$$      do ict = 1,nct
+c$$$         mects(ict) = 0d0
+c$$$         mectt(ict) = 0d0
+c$$$      enddo
+c$$$      include 'eerad/virtual/mect_opt.F'
+c$$$      summes = summes + sum(mects)
+c$$$      summet = summet + sum(mectt)
+c$$$      
+c$$$c ----------------------------------------------------------------------
+c$$$c     risultato (stessa normalizzazione di virtualISR_mur, senza VP)
+c$$$c ----------------------------------------------------------------------
+c$$$      virtuals = 4d0*real(summes)*e6*alpha/(2d0*pi)
+c$$$      virtualt = 4d0*real(summet)*e6*alpha/(2d0*pi)
+c$$$      return
+c$$$      end
+c$$$
+c$$$
+c$$$      subroutine radiative_bhabha_full(egmax,p1,p2,p3,p4,q,softvirtual,
+c$$$     >     born,qph,i)
+c$$$c ======================================================================
+c$$$c  e-(p1) e+(p2) -> e-(p3) e+(p4) gamma(q)
+c$$$c  Virtuale fotonico COMPLETO:
+c$$$c     virtual = 2 Re[ (V_s + V_t) (B_s + B_t)^* ]
+c$$$c
+c$$$c  radiative_bhabha calcola solo i diagrammi di loop di canale s:
+c$$$c     virtuals = 2 Re[V_s B_s^*] ,  virtualt = 2 Re[V_s B_t^*]
+c$$$c  I diagrammi di canale t sono quelli di canale s con
+c$$$c     p2 -> -p3 ,  p3 -> -p2        (crossing e+(in) <-> e-(out))
+c$$$c  che scambia B_s <-> B_t e V_s <-> V_t  Quindi,
+c$$$c  chiamando radiative_bhabha nel punto incrociato:
+c$$$c     virtuals(cross) = 2 Re[V_t B_t^*] ,  virtualt(cross) = 2 Re[V_t B_s^*]
+c$$$c  Gli invarianti si scambiano: x12<->x13, x34<->x24, x25<->x35, ...
+c$$$c  (radiative_bhabha usa solo prodotti scalari: momenti con energia
+c$$$c  negativa vanno bene).
+c$$$c ======================================================================
+c$$$      implicit none
+c$$$      double precision p1(0:3),p2(0:3),p3(0:3),p4(0:3),q(0:3)
+c$$$      double precision p1r(0:3),p2r(0:3),p3r(0:3),p4r(0:3)
+c$$$      double precision qph(40,0:3)
+c$$$      double precision virtual,softvirtual
+c$$$      double precision vss,vst,vtt,vts
+c$$$      double precision tp,te
+c$$$      double precision p2c(0:3),p3c(0:3)
+c$$$      common/parameters/ame,ammu,convfac,alpha,pi
+c$$$      double precision ame,ammu,convfac,alpha,pi
+c$$$      integer mu,i
+c$$$      double precision born,soft_integral_ee,egmax,dot
+c$$$      external soft_integral_ee,dot
+c$$$      integer nquadev,ncoll
+c$$$      common/bhquadcount/nquadev,ncoll
+c$$$      integer irout
+c$$$      common/bhrout/irout
+c$$$c --- soglia periferica (DD + quadrupla), in unita' di me^2
+c$$$      double precision tquad,tdd
+c$$$      parameter (tdd = 10d0)
+c$$$      parameter (tquad = 0.05d0) 
+c$$$c     --- soglia fotone collineare/soffice (COLI, routing r3), su min_i |2 p_i.q|
+c$$$      double precision xcoll,xk
+c$$$      parameter (xcoll = 3d4)
+c$$$      double precision softq
+c$$$      integer iqbs
+c$$$      data iqbs /0/
+c$$$      double precision epsr,argr,eikonalintegral
+c$$$      double precision chgr(4),amsr(4)
+c$$$      external eikonalintegral
+c$$$      logical bhsvbad
+c$$$      external bhsvbad
+c$$$      real*16 dkq(3),gb1(0:3),gb2(0:3),gf3(0:3),gf4(0:3),gfk(0:3)
+c$$$      real*16 gramq,bhqgram,gramdq
+c$$$      external bhqgram
+c$$$      parameter (gramdq = 1q-10)
+c$$$      integer ncollq
+c$$$      common/bhcollq/ncollq
+c$$$      double precision svrcl,brcl
+c$$$c$$$  te = abs(dot(p1-p3,p1-p3))
+c$$$c$$$      tp = abs(dot(p2-p4,p2-p4))
+c$$$c$$$
+c$$$c$$$      if (tp.lt.te) then
+c$$$c$$$         p1r = p2
+c$$$c$$$         p2r = p1
+c$$$c$$$         p3r = p4
+c$$$c$$$         p4r = p3
+c$$$c$$$      else
+c$$$c$$$         p1r = p1
+c$$$c$$$         p2r = p2
+c$$$c$$$         p3r = p3
+c$$$c$$$         p4r = p4
+c$$$c$$$      endif
+c$$$c$$$c --- diagrammi di canale s: V_s B_s^*, V_s B_t^*
+c$$$c$$$      call radiative_bhabha(p1r,p2r,p3r,p4r,q,vss,vst,qph,i)
+c$$$c$$$
+c$$$c$$$c --- diagrammi di canale t, per crossing: V_t B_t^*, V_t B_s^*
+c$$$c$$$      do mu = 0,3
+c$$$c$$$         p2c(mu) = -p3r(mu)
+c$$$c$$$         p3c(mu) = -p2r(mu)
+c$$$c$$$      enddo
+c$$$c$$$      call radiative_bhabha(p1r,p2c,p3c,p4r,q,vtt,vts,qph,i)
+c$$$c$$$
+c$$$c$$$      virtual = vss + vst + vtt + vts
+c$$$
+c$$$c --- evento (quasi) degenere: Gram normalizzato dei 4 impulsi
+c$$$c     indipendenti piccolo (fotone collineare a un leptone finale,
+c$$$c     Gram ~ theta^2, o evento quasi planare). Collier in doppia e'
+c$$$c     instabile sotto ~1d-10 -> tutto in quadrupla con LoopTools.
+c$$$c     Sotto gramfl (bhquad.F) bhquad0 applica la spinta minima.
+c$$$      dkq = 0
+c$$$      call bhqrec(p1,p2,p3,p4,q,dkq,0,gb1,gb2,gf3,gf4,gfk)
+c$$$      gramq = bhqgram(gb1,gb2,gf3,gfk)
+c$$$      if (gramq.lt.gramdq) then
+c$$$         ncollq = ncollq + 1
+c$$$         te = abs(dot(p1-p3,p1-p3))
+c$$$         tp = abs(dot(p2-p4,p2-p4))
+c$$$         if (tp.lt.te) then
+c$$$            call radiative_bhabha_quadlt(p2,p1,p4,p3,q,egmax,virtual,
+c$$$     >           born,softq)
+c$$$         else
+c$$$            call radiative_bhabha_quadlt(p1,p2,p3,p4,q,egmax,virtual,
+c$$$     >           born,softq)
+c$$$         endif
+c$$$         softvirtual = virtual + born*(1.d0+softq)
+c$$$         return
+c$$$      endif
+c$$$      
+c$$$      te = abs(dot(p1-p3,p1-p3))
+c$$$      tp = abs(dot(p2-p4,p2-p4))
+c$$$
+c$$$      if (tp.lt.te) then
+c$$$         p1r = p2
+c$$$         p2r = p1
+c$$$         p3r = p4
+c$$$         p4r = p3
+c$$$      else
+c$$$         p1r = p1
+c$$$         p2r = p2
+c$$$         p3r = p3
+c$$$         p4r = p4
+c$$$      endif
+c$$$
+c$$$      xk = 2d0*min(abs(dot(p1,q)),abs(dot(p2,q)),abs(dot(p3,q)),
+c$$$     >     abs(dot(p4,q)))
+c$$$
+c$$$      if (min(te,tp).lt.tdd*ame**2) then
+c$$$         if(min(tp,te).le.tquad*ame**2) then
+c$$$            call radiative_bhabha_quad(p1r,p2r,p3r,p4r,q,egmax,virtual,
+c$$$     >           born,softq)
+c$$$            iqbs = 1
+c$$$         else
+c$$$c     --- regione periferica: Collier DD
+c$$$            irout = 2
+c$$$            call radiative_bhabha(p1r,p2r,p3r,p4r,q,vss,vst,qph,i)
+c$$$
+c$$$            do mu = 0,3
+c$$$               p2c(mu) = -p3r(mu)
+c$$$               p3c(mu) = -p2r(mu)
+c$$$            enddo
+c$$$            call radiative_bhabha(p1r,p2c,p3c,p4r,q,vtt,vts,qph,i)
+c$$$            virtual = vss + vst + vtt + vts
+c$$$            irout = 0
+c$$$         endif
+c$$$c         call radiative_bhabha_quad(p1r,p2r,p3r,p4r,q,virtual)
+c$$$c         nquadev = nquadev + 1
+c$$$      else
+c$$$c     --- COLI in doppia; fotone collineare/soffice -> routing r3
+c$$$         irout = 0
+c$$$         if (xk.lt.xcoll*ame**2) then
+c$$$            irout = 3
+c$$$            ncoll = ncoll + 1
+c$$$         endif
+c$$$c     --- diagrammi di canale s: V_s B_s^*, V_s B_t^*
+c$$$         call radiative_bhabha(p1r,p2r,p3r,p4r,q,vss,vst,qph,i)
+c$$$c     --- diagrammi di canale t, per crossing: V_t B_t^*, V_t B_s^*
+c$$$         do mu = 0,3
+c$$$            p2c(mu) = -p3r(mu)
+c$$$            p3c(mu) = -p2r(mu)
+c$$$         enddo
+c$$$         call radiative_bhabha(p1r,p2c,p3c,p4r,q,vtt,vts,qph,i)
+c$$$         virtual = vss + vst + vtt + vts
+c$$$         irout = 0
+c$$$      endif
+c$$$      
+c$$$
+c$$$      if (iqbs.eq.1) then
+c$$$         softvirtual = virtual + born*(1.d0+softq)
+c$$$         iqbs = 0
+c$$$      else
+c$$$         call formme(p1r,p2r,p3r,p4r,q,born)
+c$$$         softvirtual = virtual + born*(1.d0+
+c$$$     >        1.d0*soft_integral_ee(egmax,p1r,p2r,p3r,p4r))
+c$$$      endif
+c$$$!      print*,'vss,vst,vtt,vts',vss,vst,vtt,vts
+c$$$c-----soft part
+c$$$!      call bhalltest(p1r,p2r,p3r,p4r,q,egmax,qph,softvirtual,born)
+c$$$!      call recola_ampl(1,p1r,p2r,p3r,p4r,q,brcl,
+c$$$!     >                       svrcl, qph)
+c$$$      
+c$$$!      print*,'recola',svrcl/brcl
+c$$$!      stop
+c$$$
+c$$$c --- CONTROLLO: sv vicino all'approssimazione PS 1-arg (come in svfactor);
+c$$$c     se |sv-(1-arg)| >= 0.5d0 o sv non finito -> tutto in quadrupla (LT)
+c$$$      chgr = -1.d0
+c$$$      amsr = ame
+c$$$
+c$$$      epsr = 2.d0*egmax/sqrt(dot(p1r+p2r,p1r+p2r))
+c$$$      argr = 2.d0*alpha/pi*eikonalintegral(p1r,p2r,p3r,p4r,chgr,amsr)
+c$$$     >     *(-2.d0*dlog(epsr)-1.5d0+2.d0*epsr-0.5d0*epsr**2)
+c$$$      if (bhsvbad(softvirtual/born-(1.d0-argr),0.5d0)) then
+c$$$         call radiative_bhabha_quadlt(p1r,p2r,p3r,p4r,q,egmax,virtual,
+c$$$     >        born,softq)
+c$$$         softvirtual = virtual + born*(1.d0+softq)
+c$$$      endif
+c$$$
+c$$$      return
+c$$$      end
+c$$$
+c$$$
+c$$$      subroutine bhalltest(p1r,p2r,p3r,p4r,q,egmax,qph,svprod,bprod)
+c$$$c ======================================================================
+c$$$c  TEST: sullo stesso evento (orientamento canonico) calcola sv con TUTTE
+c$$$c  le opzioni e le stampa (righe 'ALLOPT'), per i primi nalltest eventi.
+c$$$c    1 COLI  routing std      2 COLI  routing r3
+c$$$c    3 DD    routing std      4 DD    routing r3
+c$$$c    5 quad + Collier DD      6 quad + LoopTools quad
+c$$$c  1-4: Born e soft in doppia (formme, soft_integral_ee)
+c$$$c  5-6: Born e soft in quadrupla (dall'evento ricostruito)
+c$$$c  'PROD' = quello che ha scelto radiative_bhabha_full.
+c$$$c  Non cambia nulla del risultato: va chiamata DOPO softvirtual.
+c$$$c  Ripristina il modo di Collier e irout.
+c$$$c ======================================================================
+c$$$#ifdef COLLIER
+c$$$      use collier
+c$$$#endif
+c$$$      implicit none
+c$$$      double precision p1r(0:3),p2r(0:3),p3r(0:3),p4r(0:3),q(0:3)
+c$$$      double precision qph(40,0:3),egmax,svprod,bprod
+c$$$      double precision p2c(0:3),p3c(0:3),vss,vst,vtt,vts
+c$$$      double precision bd,sd,v(6),b(6),s(6),dot,soft_integral_ee
+c$$$      double precision te,tp
+c$$$      external dot,soft_integral_ee
+c$$$      double precision ame,ammu,convfac,alpha,pi
+c$$$      common/parameters/ame,ammu,convfac,alpha,pi
+c$$$      integer irout
+c$$$      common/bhrout/irout
+c$$$      integer nalltest,nev,i,mu,mold
+c$$$      parameter (nalltest = 20)
+c$$$      save nev
+c$$$      data nev /0/
+c$$$      character*22 lab(6)
+c$$$      data lab /'COLI  routing std     ','COLI  routing r3      ',
+c$$$     &          'DD    routing std     ','DD    routing r3      ',
+c$$$     &          'quad + Collier DD     ','quad + LoopTools quad '/
+c$$$
+c$$$      nev = nev + 1
+c$$$      if (nev.gt.nalltest) return
+c$$$#ifdef COLLIER
+c$$$      call GetMode_cll(mold)
+c$$$#endif
+c$$$      do mu = 0,3
+c$$$         p2c(mu) = -p3r(mu)
+c$$$         p3c(mu) = -p2r(mu)
+c$$$      enddo
+c$$$      call formme(p1r,p2r,p3r,p4r,q,bd)
+c$$$      sd = soft_integral_ee(egmax,p1r,p2r,p3r,p4r)
+c$$$      do i = 1,4
+c$$$#ifdef COLLIER
+c$$$         if (i.le.2) call SetMode_cll(1)
+c$$$         if (i.ge.3) call SetMode_cll(2)
+c$$$#endif
+c$$$         irout = 0
+c$$$         if (i.eq.2.or.i.eq.4) irout = 3
+c$$$         call radiative_bhabha(p1r,p2r,p3r,p4r,q,vss,vst,qph,1)
+c$$$         call radiative_bhabha(p1r,p2c,p3c,p4r,q,vtt,vts,qph,1)
+c$$$         v(i) = vss+vst+vtt+vts
+c$$$         b(i) = bd
+c$$$         s(i) = sd
+c$$$      enddo
+c$$$      irout = 0
+c$$$#ifdef COLLIER
+c$$$      call SetMode_cll(1)
+c$$$#endif
+c$$$      call bhquad0(p1r,p2r,p3r,p4r,q,egmax,v(5),b(5),s(5),0)
+c$$$      call bhquad0(p1r,p2r,p3r,p4r,q,egmax,v(6),b(6),s(6),1)
+c$$$#ifdef COLLIER
+c$$$      call SetMode_cll(mold)
+c$$$#endif
+c$$$
+c$$$      te = abs(dot(p1r-p3r,p1r-p3r))/ame**2
+c$$$      tp = abs(dot(p2r-p4r,p2r-p4r))/ame**2
+c$$$      write(*,'(a,i4,a,1p,2e11.3)') ' ALLOPT evento',nev,
+c$$$     &     '  te,tp/me2 =',te,tp
+c$$$      write(*,'(a,1p,3e24.15)') ' ALLOPT PROD                   sv =',
+c$$$     &     svprod/bprod
+c$$$      do i = 1,6
+c$$$         write(*,'(a,a22,a,1p,e24.15,a,e24.15)') ' ALLOPT ',lab(i),
+c$$$     &        ' sv =',(v(i)+b(i)*(1d0+s(i)))/b(i),'  Born =',b(i)
+c$$$      enddo
+c$$$      end
+

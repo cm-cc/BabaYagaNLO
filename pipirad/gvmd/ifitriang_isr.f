@@ -414,7 +414,7 @@
       Z8_= - Z43_ + Z8_
       Z8_=Z1_*Z8_
       Z8_= - Z24_ + Z8_
-      elmat1=C0aex25x34m1em2*Z14_ + C0aex15x34m2em1*Z13_ + 
+      elmat1=C0aex25x34m1em2*Z14_ + C0aex15x34m2em1*Z13_ +
      & C0aeex12m1em2*Z26_ + B0ax34m1m2*Z7_ + B0ax25em2*Z9_ + B0ax15em1*
      & Z10_ + B0ax12m1m2*Z11_ + B0aeem2*Z12_ + B0aeem1*Z8_
 
@@ -572,7 +572,7 @@
       Z5_=2*Z5_
       elmat1=elmat1+
      & D3aex15ex250x34em1em2*Z10_ + D33aex15ex250x34em1em2*Z14_
-     &  + D23aex15ex250x34em1em2*Z21_ + D1aex15ex250x34em1em2*Z2_ + 
-     & D13aex15ex250x34em1em2*Z15_ + D12aex15ex250x34em1em2*Z3_ + 
-     & D11aex15ex250x34em1em2*Z4_ + D00aex15ex250x34em1em2*Z6_ + 
+     &  + D23aex15ex250x34em1em2*Z21_ + D1aex15ex250x34em1em2*Z2_ +
+     & D13aex15ex250x34em1em2*Z15_ + D12aex15ex250x34em1em2*Z3_ +
+     & D11aex15ex250x34em1em2*Z4_ + D00aex15ex250x34em1em2*Z6_ +
      & C0ax15ex34m1em2*Z5_

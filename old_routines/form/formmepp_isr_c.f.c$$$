@@ -1,0 +1,7 @@
+c ---- form/formmepp_isr_c.f, righe 21-25
+c$$$      cfsr2 = abs((-im)*2.d0*1.d0/qppqmpk2)                 !c5 phase: -i
+c$$$      cfsrp2= abs((+im)*1.d0/qppk2mmpi2/qppqmpk2)           !c3 phase: +i
+c$$$      cfsrm2= abs((+im)*1.d0/qmpk2mmpi2/qppqmpk2)           !c4 phase: +i
+c$$$      cisrp2= abs((+im)*1.d0/ppmk2mme2/qppqm2)              !c1 phase: +i
+c$$$      cisrm2= abs((+im)*1.d0/pmmk2mme2/qppqm2)              !c2 phase: +i
+

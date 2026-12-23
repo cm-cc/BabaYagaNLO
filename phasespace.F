@@ -888,7 +888,7 @@ c         print*,'6 -- '
       external lambda
       real strtm,endtm
       common/expcuts/thmin,thmax,emin,zmax,egmin,thgmin,thgmax
-      common/massainv/amassainvmin,amassainvmax
+      common/massainv/,amassainvmax
       double precision prob_q2(20)
       common/q2samplingprobabilities/prob_q2
       common/todistribute/alford
@@ -1153,7 +1153,7 @@ c      klast = -10
 c     q2mincut = 2.d0*m1*m1+2.d0*emin*emin*(1.d0-bmin*bmin*cos(zmax)) ! bug
 c     q2mincut = 2.d0*m1*m1+2.d0*emin*emin*(1.d0+bmin*bmin*cos(zmax)) ! another bug!
          q2mincut = 0.d0
-         q2min    = max(q2min,q2mincut,amassainvmin**2)
+         q2min    = max(q2min,q2mincut,**2)
 
          q2max = ro - eps*2.d0*Emaxgamma*alam
 ! i.e.         q2max = ro - esoft*2.d0*alam !
@@ -1521,7 +1521,7 @@ c     cis = cis * (regf(1,k) + regf(2,k))
       external lambda
       real strtm,endtm
       common/expcuts/thmin,thmax,emin,zmax,egmin,thgmin,thgmax
-      common/massainv/amassainvmin,amassainvmax
+      common/massainv/,amassainvmax
       double precision prob_q2(20),lim2,lim1
       common/q2samplingprobabilities/prob_q2
       common/todistribute/alford
@@ -1851,7 +1851,7 @@ c      klast = -10
             bmin     = pmodmin/emin
             q2mincut = 0.d0
 
-            q2min    = max(q2min,amassainvmin**2,q2mincut)
+            q2min    = max(q2min,**2,q2mincut)
 
             q2max = ro - eps*2.d0*Emaxgamma*alam
 !     i.e.         q2max = ro - esoft*2.d0*alam !
@@ -4199,8 +4199,8 @@ c     phase space with schan sampling).
       external tmaxabs
       real*8 phsp2,wcos,mq2,EP,beta,modq,r,cmin,c0,aa,LL,gflat,glog
       real*8 omst,gam,Eq,c
-      real*8 amassainvmin,amassainvmax
-      common/massainv/amassainvmin,amassainvmax
+      real*8 ,amassainvmax
+      common/massainv/,amassainvmax
       real*8 pfl
       parameter (pfl=0.1d0)
       real*8 c2pi3,cdl
@@ -4396,7 +4396,7 @@ c              hot-spot channel: also when the recoil axis has l0<=0
      >        -(P(3)-kn(3))**2
          q2   = zm2
          q2min = max((m1+m2)**2,ro-2.d0*emaxg*alam)
-         q2min = max(q2min,amassainvmin,0.d0)
+         q2min = max(q2min,amassainvmin**2,0.d0)
          q2max = ro-2.d0*esoft*alam
          if (q2max.le.q2min) return
          if (q2.lt.q2min.or.q2.gt.q2max) return

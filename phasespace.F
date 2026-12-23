@@ -888,7 +888,7 @@ c         print*,'6 -- '
       external lambda
       real strtm,endtm
       common/expcuts/thmin,thmax,emin,zmax,egmin,thgmin,thgmax
-      common/massainv/,amassainvmax
+      common/massainv/amassainvmin,amassainvmax
       double precision prob_q2(20)
       common/q2samplingprobabilities/prob_q2
       common/todistribute/alford
@@ -1521,7 +1521,7 @@ c     cis = cis * (regf(1,k) + regf(2,k))
       external lambda
       real strtm,endtm
       common/expcuts/thmin,thmax,emin,zmax,egmin,thgmin,thgmax
-      common/massainv/,amassainvmax
+      common/massainv/amassainvmin,amassainvmax
       double precision prob_q2(20),lim2,lim1
       common/q2samplingprobabilities/prob_q2
       common/todistribute/alford
@@ -4199,8 +4199,8 @@ c     phase space with schan sampling).
       external tmaxabs
       real*8 phsp2,wcos,mq2,EP,beta,modq,r,cmin,c0,aa,LL,gflat,glog
       real*8 omst,gam,Eq,c
-      real*8 ,amassainvmax
-      common/massainv/,amassainvmax
+      real*8 amassainvmin,amassainvmax
+      common/massainv/amassainvmin,amassainvmax
       real*8 pfl
       parameter (pfl=0.1d0)
       real*8 c2pi3,cdl
@@ -4761,7 +4761,7 @@ c     (zero outside the support)
      >     -(ptot(2)-kn(2))**2-(ptot(3)-kn(3))**2
       q2   = zm2
       q2min = max((m1+m2)**2,ro-2.d0*emaxg*alam)
-      q2min = max(q2min,amassainvmin,0.d0)
+      q2min = max(q2min,amassainvmin**2,0.d0)
       q2max = ro-2.d0*esoft*alam
       if (q2max.le.q2min) return
       if (q2.lt.q2min.or.q2.gt.q2max) return

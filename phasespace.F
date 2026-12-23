@@ -1851,7 +1851,7 @@ c      klast = -10
             bmin     = pmodmin/emin
             q2mincut = 0.d0
 
-            q2min    = max(q2min,amassainvmin,q2mincut)
+            q2min    = max(q2min,amassainvmin**2,q2mincut)
 
             q2max = ro - eps*2.d0*Emaxgamma*alam
 !     i.e.         q2max = ro - esoft*2.d0*alam !
